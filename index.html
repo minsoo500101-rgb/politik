@@ -333,7 +333,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1352114558631968"
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/assets/app.css?v=66175a83">
-<script defer src="/_vercel/insights/script.js"></script><style id="ko-type">body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}h1,h2,h3,h4,h5,h6,button{text-wrap:balance}p,li,td,dd,blockquote,figcaption{text-wrap:pretty}.nw{white-space:nowrap}</style><!--HUD--><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="/assets/hud.css?v=3983cb87" id="hud"><script>try{var d=document.documentElement;if(localStorage.getItem('politik:ui')==='light')d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><script defer src="/assets/hud.js?v=27af1a6b"></script><!--/HUD--></head>
+<script defer src="/_vercel/insights/script.js"></script><style id="ko-type">body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}h1,h2,h3,h4,h5,h6,button{text-wrap:balance}p,li,td,dd,blockquote,figcaption{text-wrap:pretty}.nw{white-space:nowrap}</style><!--HUD--><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="/assets/hud.css?v=fcef5e21" id="hud"><script>try{var d=document.documentElement;if(localStorage.getItem('politik:ui')==='light')d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><script defer src="/assets/hud.js?v=9d31c258"></script><!--/HUD--></head>
 <body>
 
 <!-- V29.0 — 키보드 사용자용 본문 바로가기 -->
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V32.6</a>
+      <a href="/changelog" id="foot-year">V33.0</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -7065,6 +7065,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.0', date: '2026-12-09', title: '새 디자인 — 홈과 사이트 전체', items: [
+    "홈(patchkr.com)을 새 디자인으로 바꿨다. 첫 화면에 가장 최근 사안과 핵심 숫자 네 개(22대 통과 법안, 30일 안에 시행되는 법령, 윤석열 형사사건 확정 건수, 위기 지표 적색 개수)를 두고, 그 아래에 최근 사안, 시행이 임박한 법령, 국회 의석, 위기 지표를 카드로 모았다. 숫자와 목록은 매일 자동으로 갱신되는 데이터에서 읽는다. 예전 관제 화면의 입체 지도와 계기판은 뺐다.",
+    "사이트 전체(법안·인물·경제 같은 앱 화면, 기사, 법령 신구표, 곧 시행 레이더, 위기 지표판)의 색과 글꼴도 같은 결로 맞췄다. 거의 검정에 가까운 바탕, 밝은 회백 글자, 라벤더 강조색 하나, 둥근 카드와 가는 선이다. 예전 화면의 주사선, 오방색 띠, 네온 빛 같은 장식은 걷어냈다. 밝은 화면은 오른쪽 위 버튼으로 계속 고를 수 있다."
+  ]},
   { v: 'V32.6', date: '2026-10-22', title: '🔒 위키 데이터 안전장치', items: [
     "위키백과에서 받아 오는 링크와 사진 주소를 검사하도록 바꿨다. '한국어 위키에서 더 보기' 같은 링크는 위키백과 https 주소일 때만, 인물·법안 사진은 위키미디어 https 주소일 때만 쓴다. 위키 쪽 데이터가 오염되더라도 링크나 사진을 통해 코드가 실행되지 않는다. 브라우저에 저장해 둔 예전 사진 정보도 같은 기준으로 거른다.",
     "도감 약력을 위키백과에서 매일 자동으로 채워 넣던 방식을 멈췄다. 위키 문서가 잠깐 훼손된 순간에 동기화가 돌면 거짓 약력이 검토 없이 실릴 수 있었기 때문이다. 이제 자동 동기화는 '약력 제안'만 모아 두고, 사람이 내용을 읽고 승인한 것만 도감에 반영한다. 승인 직전에 위키를 다시 확인해, 제안 뒤 문서가 바뀌었으면 승인을 멈춘다."

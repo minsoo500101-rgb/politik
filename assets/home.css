@@ -1,0 +1,107 @@
+/* patchkr 홈 — 시안 C(Linear 결, 2026-12-09 선택)
+   거의 검정 바탕 · 밝은 회백 글자 · 라벤더 강조 하나 · 가는 선과 둥근 카드. 장식(주사선·네온·이모지) 없음.
+   토큰은 :root 에만 — 화면에 색 값을 직접 쓰지 않는다. 어두운 단일 테마. */
+:root{
+  --bg:#010102; --surface:#0b0c0e; --tint:#13142a;
+  --line:#23252a; --line-2:#34343a;
+  --ink:#f7f8f8; --ink-2:#d0d6e0; --muted:#8a8f98; --dim:#62666d;
+  --accent:#5e6ad2; --accent-hi:#828fff; --ok:#27a644; --warn:#e2a336; --bad:#eb5757;
+  --r:12px; --r-sm:8px;
+  --sans:Inter,'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-hi)}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.num{font-variant-numeric:tabular-nums}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;min-height:56px}
+.brand{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;font-size:14px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:var(--r-sm);white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--surface)}
+.nav a[aria-current]{color:var(--ink)}
+.live{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:99px;background:var(--ok)}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end;padding-block:56px 32px}
+.hero .when{font-size:14px;color:var(--muted)}
+.hero h1{margin:10px 0 0;font-size:clamp(32px,4.2vw,52px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.hero p{margin:16px 0 0;font-size:17px;color:var(--ink-2);max-width:60ch}
+.hero .go{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:14px;font-weight:500;text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s}
+.kpi:hover{border-color:var(--line-2);color:var(--ink)}
+.kpi b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi.hot{background:var(--tint);border-color:var(--line-2)}
+.kpi.hot b{color:var(--accent-hi)}
+
+/* 본문 격자 */
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;padding-block:8px 48px}
+.side{display:flex;flex-direction:column;gap:20px}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 20px;font-size:13px;color:var(--muted)}
+.card-h h2{margin:0;font-size:13px;font-weight:500;color:var(--muted)}
+.card-h a{font-size:13px;text-decoration:none;white-space:nowrap}
+.card-b{padding:4px 20px 18px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-top:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:13px 20px;color:var(--ink);text-decoration:none;font-size:15px}
+.rows a:hover{background:color-mix(in srgb,var(--surface) 60%,var(--line))}
+.rows .d{color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.rows .t{line-height:1.45}
+.rows .t small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.rows .v{font-size:13px;color:var(--accent-hi);white-space:nowrap;font-variant-numeric:tabular-nums}
+.laws{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.laws li{display:flex;justify-content:space-between;gap:12px}
+.laws .dom{color:var(--dim);white-space:nowrap;font-size:13px}
+.seatbar{display:flex;gap:3px;height:10px;margin-top:4px}
+.seatbar i{border-radius:3px}
+.seatlist{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.ind{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;font-size:13px;color:var(--muted)}
+.ind b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.ind .red b{color:var(--bad)}
+.ind .yellow b{color:var(--warn)}
+.ind .green b{color:var(--ok)}
+.cta{display:flex;justify-content:center;padding:13px;border-radius:var(--r-sm);background:var(--accent);color:#fff;text-decoration:none;font-size:14px;font-weight:500}
+.cta:hover{background:var(--accent-hi);color:#fff}
+
+/* 전체 기능 */
+.dir{border-top:1px solid var(--line);padding-block:40px 24px}
+.dir h2{margin:0 0 20px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.dirg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.dirg h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--muted)}
+.dirg ul{list-style:none;margin:0;padding:0}
+.dirg li{border-top:1px solid var(--line)}
+.dirg a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;font-size:15px}
+.dirg a:hover{color:var(--accent-hi)}
+.dirg small{display:block;font-size:13px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding-block:24px 40px;font-size:13px;color:var(--dim)}
+.foot a{color:var(--muted)}
+.skel{color:var(--dim)}
+
+@media (max-width:900px){
+  .hero,.grid{grid-template-columns:1fr}
+  .hero{gap:28px;padding-block:36px 24px}
+  .dirg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .top .wrap{gap:12px;flex-wrap:wrap;padding-block:8px}
+  .live{display:none}
+  .nav{order:3;flex:1 0 100%;margin-inline:-10px}
+  .kpi b{font-size:26px}
+  .rows a{grid-template-columns:44px minmax(0,1fr);padding:13px 16px}
+  .rows .v{grid-column:2}
+  .card-h,.card-b{padding-inline:16px}
+  .dirg{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

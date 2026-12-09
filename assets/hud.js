@@ -16,7 +16,7 @@
   if (h2s.length >= 3) {
     h2s.forEach(function (h, i) { if (!h.id) h.id = 's' + (i + 1); });
     var nav = document.createElement('nav'); nav.className = 'hud-rail'; nav.setAttribute('aria-label', '이 글의 목차');
-    nav.innerHTML = '<div class="hr-h">TRACE · 목차 <button type="button" class="hr-x" aria-label="목차 닫기">×</button></div><ol>' + h2s.map(function (h, i) {
+    nav.innerHTML = '<div class="hr-h">목차 <button type="button" class="hr-x" aria-label="목차 닫기">×</button></div><ol>' + h2s.map(function (h, i) {
       return '<li><a href="#' + h.id + '"><span>' + String(i + 1).padStart(2, '0') + '</span>' + h.textContent.trim().replace(/[<>&]/g, '') + '</a></li>';
     }).join('') + '</ol>';
     document.body.appendChild(nav);

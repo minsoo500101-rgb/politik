@@ -61,6 +61,7 @@ function fetchJson(url) {
     [/(본회의 처리 의안 )([\d,]+)(건)/g, fmt],
     [/(본회의 통과 법안 )([\d,]+)(건)/g, fmt],                // 법안 화면 로딩 문구·route desc
     [/(about-stat-n">)([\d,]+)(<\/div><div class="about-stat-l">22대 통과 법안)/g, fmt],
+    [/(<b data-bills="">)([\d,]+)(<\/b>)/g, fmt],                      // 홈(eye.html) 숫자 카드 — 2026-12 시안 C
     [/(, )(\d{3,5})(건 법안)/g, plain],                         // <meta keywords> 의 "1595건 법안"
   ];
   const FILES = ['index.html', 'eye.html', 'llms.txt', 'llms-full.txt'];   // eye.html = 홈(/) — V32.1

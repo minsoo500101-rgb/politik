@@ -1,98 +1,89 @@
-/* PATCH//EYE 공통 테마 (UI 개편 2단계)
-   관제 화면(eye.css)의 색·글꼴·머리말을 앱(index.html)과 정적 페이지 전체에 입힌다. 화면 구조는 건드리지 않는다.
+/* patchkr 공통 테마 — 시안 C(Linear 결, 2026-12-09 선택)
+   홈(home.css)과 같은 색·글꼴을 앱(index.html)과 정적 페이지 전체에 입힌다. 화면 구조는 건드리지 않는다.
    - 앱 토큰(--bg --bg-card --text --brand …)과 정적 페이지 토큰(--bg --card --tx --ac …)을 함께 덮는다.
    - html[...] 로 써서 각 페이지의 :root / [data-theme=dark] 정의(0,1,0)보다 한 단계 세게 이긴다.
-   - 기본은 어두운 HUD. 밝은 화면을 고른 사람에게는 같은 청록 계열 밝은 판을 준다.
+   - 기본은 어두운 판(거의 검정 + 라벤더). 밝은 화면을 고른 사람에게는 같은 라벤더의 밝은 판.
+   - 예전 HUD 장식(주사선·오방색 띠·PATCH//EYE 표지·네온 그림자)은 걷어냈다.
    scripts/apply-hud.js 가 모든 HTML 의 </head> 앞에 이 파일을 링크한다(생성기 수정 없이 CI 후처리). */
 html{
-  --f-han:'Black Han Sans','IBM Plex Sans KR','Malgun Gothic',sans-serif;
-  --f-body:'IBM Plex Sans KR','Pretendard','Malgun Gothic',-apple-system,system-ui,sans-serif;
-  --f-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
-  --hud-cheong:#3fe0c8; --hud-jeok:#ff4d3a; --hud-hwang:#f2c14e;
-  --dan:linear-gradient(90deg,#3fe0c8 0 20%,#ff4d3a 20% 40%,#f2c14e 40% 60%,#eef3ef 60% 80%,#1d7f72 80%);
-  /* 모서리: 관제 화면처럼 각지게 */
-  --rd-sm:0px; --rd-md:2px; --rd-lg:2px; --rd-xl:3px; --rd-2xl:4px;
+  /* 변수 이름은 예전 그대로(앱 CSS 가 참조) — 값만 바꾼다 */
+  --f-han:Inter,'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  --f-body:Inter,'Noto Sans KR','Malgun Gothic',-apple-system,system-ui,sans-serif;
+  --f-mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --dan:var(--brand);
+  --rd-sm:4px; --rd-md:6px; --rd-lg:8px; --rd-xl:12px; --rd-2xl:16px;
 }
 
-/* ── 어두운 HUD (기본) ── */
+/* ── 어두운 판 (기본) ── */
 html[data-theme=dark]{
   color-scheme:dark;
   /* 정적 페이지 */
-  --bg:#05080a; --card:#0a1517; --bd:#173331; --tx:#e8f4f1; --dim:#8aaaa3;
-  --ac:#3fe0c8; --red:#ff6a5a; --grn:#5fd38a; --amb:#f2c14e; --ins:#7cc4ff; --del:#ff6a5a; /* 법령 신구표: 새 조문 파랑·옛 조문 빨강 의미 유지 */
+  --bg:#010102; --card:#0b0c0e; --bd:#23252a; --tx:#f7f8f8; --dim:#8a8f98;
+  --ac:#828fff; --red:#eb5757; --grn:#27a644; --amb:#e2a336; --ins:#7cc4ff; --del:#eb5757; /* 법령 신구표: 새 조문 파랑·옛 조문 빨강 의미 유지 */
   /* 앱 */
-  --bg-card:#0a1517; --bg-elev:#0e1d20; --border:#173331; --border-strong:#24504b;
-  --text:#e8f4f1; --text-2:#b5cdc8;
-  --accent:#3fe0c8; --accent-strong:#7ff0de; --link:#6fe6d4;
-  --danger:#ff6a5a; --ok:#5fd38a; --warn:#f2c14e;
-  --brand:#3fe0c8; --brand-soft:#7ff0de; --brand-deep:#1d7f72; --brand-pale:#0b2522;
-  --sh-sm:0 1px 2px rgba(0,0,0,.4); --sh-md:0 2px 8px rgba(0,0,0,.5); --sh-lg:0 10px 30px rgba(0,0,0,.6);
-  --sh-brand:0 0 14px rgba(63,224,200,.25); --ring:0 0 0 3px rgba(63,224,200,.42);
-  --hover:rgba(63,224,200,.06); --primary:#3fe0c8;
+  --bg-card:#0b0c0e; --bg-elev:#13141a; --border:#23252a; --border-strong:#34343a;
+  --text:#f7f8f8; --text-2:#d0d6e0;
+  --accent:#828fff; --accent-strong:#a7afff; --link:#828fff;
+  --danger:#eb5757; --ok:#27a644; --warn:#e2a336;
+  --brand:#5e6ad2; --brand-soft:#828fff; --brand-deep:#4c56b8; --brand-pale:#13142a;
+  --sh-sm:0 1px 2px rgba(0,0,0,.4); --sh-md:0 2px 8px rgba(0,0,0,.45); --sh-lg:0 10px 30px rgba(0,0,0,.55);
+  --sh-brand:none; --ring:0 0 0 3px rgba(130,143,255,.4);
+  --hover:rgba(255,255,255,.04); --primary:#5e6ad2;
 }
-html[data-theme=dark] body{
-  background:radial-gradient(1100px 620px at 50% -120px,#0b1c1d 0%,#05080a 70%) fixed,#05080a;
-}
-/* 아주 옅은 주사선 — 읽기를 방해하지 않을 정도 */
-html[data-theme=dark] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:repeating-linear-gradient(0deg,rgba(63,224,200,.016) 0 1px,transparent 1px 3px)}
-html[data-theme=dark] ::selection{background:rgba(63,224,200,.28)}
+html[data-theme=dark] body{background:#010102}
+html[data-theme=dark] ::selection{background:rgba(94,106,210,.45)}
 
 /* ── 밝은 판 (직접 고른 경우) ── */
 html:not([data-theme=dark]){
-  --ac:#0f766e; --accent:#0f766e; --accent-strong:#115e59; --link:#0e7490;
-  --brand:#0f766e; --brand-soft:#14b8a6; --brand-deep:#134e4a; --brand-pale:#e6f6f4;
-  --sh-brand:0 4px 14px rgba(15,118,110,.22); --ring:0 0 0 3px rgba(15,118,110,.35); --primary:#0f766e;
+  --ac:#4c56b8; --accent:#4c56b8; --accent-strong:#3b4499; --link:#4c56b8;
+  --brand:#5e6ad2; --brand-soft:#828fff; --brand-deep:#4c56b8; --brand-pale:#eef0fb;
+  --sh-brand:none; --ring:0 0 0 3px rgba(94,106,210,.3); --primary:#5e6ad2;
 }
 
 /* ── 글꼴 ── */
-html body{font-family:var(--f-body)}
-html h1{font-family:var(--f-han);font-weight:400;letter-spacing:.01em}
+html body{font-family:var(--f-body);-webkit-font-smoothing:antialiased}
+html h1{font-family:var(--f-han);font-weight:600;letter-spacing:-.02em}
 html code,html kbd,html .mono{font-family:var(--f-mono)}
 
-/* ── 정적 페이지 머리말(.top) → 관제 띠 ── */
-.wrap > .top,body > .top{position:relative;padding:4px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--bd);font-family:var(--f-mono)}
-.wrap > .top::after,body > .top::after{content:"";position:absolute;left:0;bottom:-1px;width:60px;height:3px;background:var(--dan)}
-.wrap > .top > a[href="/"]:first-child,body > .top > a[href="/"]:first-child{font-family:var(--f-han);font-weight:400;font-size:17px;letter-spacing:.02em;color:var(--tx)}
-.wrap > .top > a[href="/"]:first-child::after,body > .top > a[href="/"]:first-child::after{content:"PATCH//EYE";font-family:var(--f-mono);font-size:10px;letter-spacing:.3em;color:var(--ac);margin-left:9px;vertical-align:2px}
-.top .tt{border-radius:0;border-color:var(--bd)}
-/* 기사 표지(키커·핵심 숫자)도 관제 톤으로 */
-html .kicker{border-radius:0;font-family:var(--f-mono);letter-spacing:.14em;background:transparent;color:var(--ac);border:1px solid var(--ac);padding:3px 10px}
-html .kpi .n{font-family:var(--f-mono);letter-spacing:0;font-weight:700}
-html .lead,html[data-theme=dark] .lead{border-left-color:var(--ac)}
-html[data-theme=dark] .lead,html[data-theme=dark] .kpi,html[data-theme=dark] .side,html[data-theme=dark] .hax{background:rgba(10,24,26,.72)}
+/* ── 정적 페이지 머리말(.top) ── */
+.wrap > .top,body > .top{padding:4px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--bd)}
+.wrap > .top > a[href="/"]:first-child,body > .top > a[href="/"]:first-child{font-weight:600;font-size:15px;color:var(--tx);white-space:nowrap}
+.top .tt{border-radius:6px;border-color:var(--bd)}
+/* 기사 표지(분류·핵심 숫자) */
+html .kicker{border-radius:6px;background:transparent;color:var(--ac);border:1px solid var(--bd);padding:3px 10px;letter-spacing:0}
+html .kpi .n{letter-spacing:-.02em;font-weight:600;font-variant-numeric:tabular-nums}
+html .lead,html[data-theme=dark] .lead{border-left-color:var(--brand)}
+html[data-theme=dark] .lead,html[data-theme=dark] .kpi,html[data-theme=dark] .side,html[data-theme=dark] .hax{background:#0b0c0e}
+html .lead,html .kpi,html .side,html .hax,html .note,html .art,html .nx a{border-radius:10px}
 
-/* ── 앱 머리말(header) → 관제 띠 ── */
-html[data-theme=dark] header:not([class]){background:rgba(5,10,12,.84);border-bottom-color:rgba(63,224,200,.22)}
-header:not([class])::after{content:"";position:absolute;left:24px;bottom:-1px;width:60px;height:3px;background:var(--dan)}
-header .brand{font-family:var(--f-han);font-weight:400;letter-spacing:.02em}
-header .brand-logo{background:transparent!important;border:1.5px solid var(--brand);color:var(--brand);box-shadow:var(--sh-brand);border-radius:0;font-family:var(--f-mono);font-weight:700}
-header .brand-sub{font-family:var(--f-mono);letter-spacing:.14em;font-size:10px}
+/* ── 앱 머리말(header) ── */
+html[data-theme=dark] header:not([class]){background:rgba(1,1,2,.86);border-bottom-color:#23252a}
+header .brand{letter-spacing:-.01em}
+header .brand-logo{background:var(--brand)!important;color:#fff;box-shadow:none;border-radius:6px}
+header .brand-sub{letter-spacing:0;font-size:11px}
+.hud-console::before{display:none}
 /* 법령 4,930쪽: 흰 바탕·연보라 상자 리터럴 */
-html[data-theme=dark] .cta{color:#05080a}
-html[data-theme=dark] .art{background:rgba(10,24,26,.6)}
-@media (prefers-reduced-motion:reduce){html[data-theme=dark] body::after{display:none}}
-/* 정적 페이지 상자: 관제 화면처럼 각지게 · 폰에서 머리말 브랜드가 두 줄로 깨지지 않게 */
-html .lead,html .kpi,html .side,html .hax,html .note,html .art,html .nx a,html .tt{border-radius:2px}
-.wrap > .top > a[href="/"]:first-child,body > .top > a[href="/"]:first-child{white-space:nowrap}
-@media(max-width:420px){.wrap > .top > a[href="/"]:first-child::after,body > .top > a[href="/"]:first-child::after{display:none}}
+html[data-theme=dark] .cta{color:#fff;background:var(--brand)}
+html[data-theme=dark] .art{background:#0b0c0e}
+
 /* ── 기사 계기(assets/hud.js): 진행선 · 목차 레일 · 표 줄 강조 ── */
-.hud-prog{position:fixed;left:0;right:0;top:0;height:2px;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:2147483001;pointer-events:none;box-shadow:0 0 8px var(--ac)}
-.hud-rail{position:fixed;z-index:2147482000;right:0;left:0;bottom:0;max-height:60vh;overflow:auto;background:var(--card,#0a1517);border-top:3px solid var(--amb,#f2c14e);padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .2s;font-size:13.5px}
+.hud-prog{position:fixed;left:0;right:0;top:0;height:2px;background:var(--brand);transform-origin:0 50%;transform:scaleX(0);z-index:2147483001;pointer-events:none}
+.hud-rail{position:fixed;z-index:2147482000;right:0;left:0;bottom:0;max-height:60vh;overflow:auto;background:var(--card,#0b0c0e);border-top:1px solid var(--bd);border-radius:14px 14px 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(0,0,0,.45);transform:translateY(105%);transition:transform .2s;font-size:13.5px}
 .hud-rail.open{transform:none}
-.hud-rail .hr-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--dim);margin-bottom:6px}
+.hud-rail .hr-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);margin-bottom:6px}
 .hud-rail .hr-x{background:none;border:0;color:var(--dim);font-size:22px;width:44px;height:36px;cursor:pointer}
 .hud-rail ol{list-style:none;margin:0;padding:0}
 .hud-rail li{border-top:1px solid var(--bd)}
 .hud-rail a{display:grid;grid-template-columns:26px 1fr;gap:6px;padding:9px 0;color:var(--tx);text-decoration:none;line-height:1.4}
-.hud-rail a span{font-family:var(--f-mono);font-size:11px;color:var(--dim);padding-top:2px}
+.hud-rail a span{font-size:12px;color:var(--dim);padding-top:2px;font-variant-numeric:tabular-nums}
 .hud-rail a.on{color:var(--ac)}
 .hud-rail a.on span{color:var(--ac)}
-.hud-toc{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481999;min-height:42px;padding:0 14px;background:var(--card,#0a1517);color:var(--ac);border:1px solid var(--ac);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hud-toc{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147481999;min-height:42px;padding:0 16px;background:var(--card,#0b0c0e);color:var(--tx);border:1px solid var(--bd);border-radius:999px;font-size:13px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 html.hud-wide .hud-toc{display:none}
-html.hud-wide .hud-rail{transform:none;left:auto;right:18px;top:96px;bottom:auto;width:230px;max-height:calc(100vh - 130px);border-top:0;border-left:1px solid var(--bd);box-shadow:none;background:transparent;padding:4px 0 4px 14px;font-size:12.5px}
+html.hud-wide .hud-rail{transform:none;left:auto;right:18px;top:96px;bottom:auto;width:230px;max-height:calc(100vh - 130px);border-top:0;border-radius:0;border-left:1px solid var(--bd);box-shadow:none;background:transparent;padding:4px 0 4px 14px;font-size:12.5px}
 html.hud-wide .hud-rail .hr-x{display:none}
 html.hud-wide .hud-rail a{padding:6px 0}
 html.hud-wide .hud-rail li{border-top:0}
 html.hud-wide .hud-rail a.on{box-shadow:-15px 0 0 -13px var(--ac)}
 html .wrap h2[id]{scroll-margin-top:16px}
-html table tr:hover td{background:rgba(63,224,200,.06)}
+html table tr:hover td{background:rgba(255,255,255,.03)}
