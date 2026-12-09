@@ -5,7 +5,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '../..');
 const [changesPath, date] = process.argv.slice(2);
 const r = JSON.parse(fs.readFileSync(changesPath, 'utf8'));
-const unesc = (t) => t.replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+// 글자 그대로의 백슬래시+n(에이전트가 만든 변경 목록에 두 번 섞여 들어와 본문에 '\n' 이 찍혔다: 10/23·12/9)은 실제 줄바꿈으로
+const unesc = (t) => t.replace(/&lt;(\/?)b&gt;/g, '<$1b>').split(String.fromCharCode(92) + 'n').join('\n');
 const ch = r.upd.changes.map((c) => ({ find: unesc(c.find), replace: unesc(c.replace) }));
 for (const p of (r.chk?.problems || []).filter((x) => x && typeof x === 'object')) { // 글로만 된 지적(문자열)은 적용 대상이 아니다
   if (p.index >= 0 && p.index < ch.length && !/^Add a change/i.test(p.fix)) {
