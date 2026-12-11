@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.0</a>
+      <a href="/changelog" id="foot-year">V33.1</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -7065,6 +7065,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.1', date: '2026-12-11', title: 'AI 비서용 데이터 창구(MCP) 시제품 · 홈 중요 사안 고정', items: [
+    "Claude·ChatGPT 같은 AI 비서가 patchkr 데이터를 직접 조회할 수 있는 창구(MCP 서버)를 시험 공개했다. 주소는 https://patchkr.com/api/mcp 이다. 곧 시행되는 법령 찾기, 법령의 개정 전·후 조문, 22대 국회의원, 경제·위기 지표, 윤석열 전 대통령 재판 상태, patchkr 기사 검색 6가지를 읽기 전용으로 제공한다. 매일 자동 갱신되는 사이트 데이터를 그대로 쓰고, 모든 답에 기준일과 출처를 붙인다.",
+    "홈 첫 화면에 중요한 사안을 기한을 정해 고정할 수 있게 했다. 기한이 지나면 자동으로 날짜순으로 돌아간다. 첫 고정은 대법원장 탄핵소추안 가결(12월 18일까지)이다."
+  ]},
   { v: 'V33.0', date: '2026-12-09', title: '새 디자인 — 홈과 사이트 전체', items: [
     "홈(patchkr.com)을 새 디자인으로 바꿨다. 첫 화면에 가장 최근 사안과 핵심 숫자 네 개(22대 통과 법안, 30일 안에 시행되는 법령, 윤석열 형사사건 확정 건수, 위기 지표 적색 개수)를 두고, 그 아래에 최근 사안, 시행이 임박한 법령, 국회 의석, 위기 지표를 카드로 모았다. 숫자와 목록은 매일 자동으로 갱신되는 데이터에서 읽는다. 예전 관제 화면의 입체 지도와 계기판은 뺐다.",
     "사이트 전체(법안·인물·경제 같은 앱 화면, 기사, 법령 신구표, 곧 시행 레이더, 위기 지표판)의 색과 글꼴도 같은 결로 맞췄다. 거의 검정에 가까운 바탕, 밝은 회백 글자, 라벤더 강조색 하나, 둥근 카드와 가는 선이다. 예전 화면의 주사선, 오방색 띠, 네온 빛 같은 장식은 걷어냈다. 밝은 화면은 오른쪽 위 버튼으로 계속 고를 수 있다."
