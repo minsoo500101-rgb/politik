@@ -20,6 +20,12 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # 색인 가능한 실제 페이지 (클린 경로). 구 #/그룹·#/history 도 클린으로 전환.
 STATIC_PAGES = [
+    {"path": "/chief-justice-cho-impeachment-passed-2026-12-10.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/csat-cheating-10-year-ban-higher-education-act-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/kim-manbae-journalists-ruling-2026-12-11.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/north-korea-missile-second-day-ncg-backlash-dec-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/exports-dec-1-10-2026-record.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/csat-2027-score-results-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/cho-hee-dae-impeachment-motion-reported-2026-12-09.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/budget-2027-passed-825trillion-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/pyongyang-drone-appeal-yoon-23-years-2026.html", "priority": "0.9", "freq": "weekly"},
