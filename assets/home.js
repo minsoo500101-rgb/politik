@@ -18,9 +18,9 @@
 
   function fillEye(e) {
     var issues = (e.issues || []).slice(0, 8);
-    var lead = issues[0];
+    var lead = e.lead || issues[0]; // e.lead = data/home-pin.json 으로 고정한 중요 사안(기한 내일 때만 들어 있다)
     if (lead) {
-      $('#h-when').textContent = mdKo(lead.d) + ' · 가장 최근 사안';
+      $('#h-when').textContent = mdKo(lead.d) + (e.lead ? ' · 중요 사안' : ' · 가장 최근 사안');
       $('#h-title').textContent = lead.tt;
       $('#h-sub').textContent = lead.sub || '';
       $('#h-go').href = lead.href;
@@ -33,7 +33,7 @@
     issues.forEach(function (it) {
       var li = el('li'), a = el('a'); a.href = it.href;
       a.appendChild(el('span', 'd', md(it.d)));
-      var t = el('span', 't', it.tt); if (it.sub) t.appendChild(el('small', null, it.sub)); a.appendChild(t);
+      var t = el('span', 't', it.tt); if (it.pin) t.insertBefore(el('em', 'pin', '중요'), t.firstChild); if (it.sub) t.appendChild(el('small', null, it.sub)); a.appendChild(t);
       a.appendChild(el('span', 'v', it.big || ''));
       li.appendChild(a); ul.appendChild(li);
     });

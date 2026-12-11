@@ -59,9 +59,26 @@ const eco = read('data/economy.json');
 const last = (id) => { const ind = eco.indicators.find((x) => x.id === id); const pts = (ind && (ind.series || ind.values || ind.data)) || []; const p = pts.filter((q) => q.value != null).slice(-1)[0]; return p ? p.value : null; };
 const economy = { updatedAt: eco.updatedAt, usd_krw: last('usd_krw'), base_rate: last('base_rate'), kospi: last('kospi'), household_debt: last('household_debt_ratio') };
 
+// 5-1) 중요 사안 고정(data/home-pin.json) — 홈 첫 화면 제목을 날짜순 맨 앞 대신 고정한 기사로.
+//   기한(until, KST 날짜)이 지나면 자동으로 날짜순으로 돌아간다: 손을 놓아도 오래된 고정이 남지 않게.
+//   고정: node scripts/pin-home.js <기사 slug 또는 /경로.html> [일수, 기본 7]
+const todayKst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+let lead = null;
+try {
+  const pins = (read('data/home-pin.json').pins || []).filter((p) => p && p.href && String(p.until || '') >= todayKst);
+  for (const p of pins) {
+    const it = items.find((x) => x.href === p.href);
+    if (!it) { console.warn(`⚠️ 고정 대상이 최근 사안 목록에 없음: ${p.href} — 고정 무시`); continue; }
+    lead = { d: it.d, tt: strip(it.tt), sub: strip(it.sub), big: (String(it.sub).match(/<b>([^<]+)<\/b>/) || [])[1] || '', href: it.href, until: p.until };
+    if (!issues.some((x) => x.href === it.href)) issues.push({ ...lead, r: regionOf(lead.tt + ' ' + lead.sub) });
+    issues.forEach((x) => { if (x.href === it.href) x.pin = true; });
+    break; // 첫 화면 제목은 하나
+  }
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
+
 const out = {
   generatedAt: new Date().toISOString().slice(0, 10),
-  issues, governors, seats, laws, economy,
+  lead, issues, governors, seats, laws, economy,
   yoon: read('data/yoon-cases.json'),
   counts: { articles: (() => { const x = read('data/articles.json'); return (Array.isArray(x) ? x : x.articles || x.items).length; })(), members: Object.values(seats).reduce((s, n) => s + n, 0) },
 };
