@@ -9256,6 +9256,29 @@ curl "https://patchkr.com/api/nec?endpoint=candidates&sgId=20260603&sgTypecode=3
 curl "https://patchkr.com/api/quote?symbols=^KS11,^KQ11,KRW=X"</code></pre>
       </section>
 
+      <section class="dev-section" id="mcp">
+        <h2>AI 비서 연결 (MCP 서버)</h2>
+        <p style="font-size:13px;color:var(--text-2);line-height:1.7">
+          Claude·ChatGPT 같은 AI 비서에 patchkr 데이터를 도구로 연결할 수 있습니다. 설정의 <b>사용자 지정 커넥터</b>에 아래 주소를 넣으면, AI가 질문에 맞춰 법령·법안·의원·지표를 직접 조회하고 기준일과 출처를 함께 답합니다. 인증 없음, 읽기 전용.
+        </p>
+        <pre class="dev-code"><code>https://patchkr.com/api/mcp</code></pre>
+        <table class="dev-table">
+          <thead><tr><th>도구</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td><code class="dev-path">upcoming_laws</code></td><td>곧 시행되는 법령 — 기간·업무 분야·이름으로 찾기</td></tr>
+            <tr><td><code class="dev-path">law_changes</code></td><td>법령의 개정 전·후 조문 비교</td></tr>
+            <tr><td><code class="dev-path">passed_bills</code></td><td>22대 국회 본회의 처리 의안과 표결 수</td></tr>
+            <tr><td><code class="dev-path">assembly_members</code></td><td>22대 국회의원 — 이름·지역구·위원회·정당</td></tr>
+            <tr><td><code class="dev-path">indicators</code></td><td>경제 지표와 국가 위기 지표 8종</td></tr>
+            <tr><td><code class="dev-path">yoon_trials</code></td><td>윤석열 전 대통령 형사사건 진행 상태</td></tr>
+            <tr><td><code class="dev-path">search_articles</code></td><td>patchkr 해설 기사 검색</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;color:var(--text-3);line-height:1.7;margin-top:10px">
+          예: “patchkr로 다음 달 시행되는 노동 관련 법 알려줘”. 한도는 같은 IP 기준 분당 60회·하루 2,000회입니다. 호출 기록은 IP 원문 없이 날마다 바뀌는 해시로 집계하고 90일 뒤 삭제합니다(<a href="/privacy.html">개인정보 처리방침</a>). 시험 운영 중이라 도구 구성이 바뀔 수 있습니다.
+        </p>
+      </section>
+
       <section class="dev-section">
         <h2>🤖 LLM·AI 친화 안내</h2>
         <p style="font-size:13px;color:var(--text-2);line-height:1.7">

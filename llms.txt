@@ -216,6 +216,14 @@
 
 <!-- ARTICLES:END -->
 
+## AI 비서 연결 (MCP 서버)
+
+- 주소: `https://patchkr.com/api/mcp` — Model Context Protocol(Streamable HTTP, 상태 없음). 인증 없음, 읽기 전용.
+- Claude·ChatGPT 등에서 '사용자 지정 커넥터'로 이 주소를 추가하면 AI가 아래 도구로 patchkr 데이터를 직접 조회한다.
+- 도구 7종: `upcoming_laws`(곧 시행되는 법령, 기간·업무 분야·이름) · `law_changes`(법령 개정 전·후 조문) · `passed_bills`(22대 본회의 처리 의안·표결 수) · `assembly_members`(22대 국회의원) · `indicators`(경제·국가 위기 지표) · `yoon_trials`(윤석열 전 대통령 형사사건 진행) · `search_articles`(patchkr 기사 검색)
+- 모든 결과에 기준일(asOf)과 출처가 붙는다. 결과에 없는 내용은 이 도구로 확인되지 않은 것이다. 법률 자문이 아니다.
+- 한도: 같은 IP 기준 도구 호출 분당 60회·하루 2,000회, 묶음 요청 최대 10개. 브라우저로 주소를 열면(GET) 서버 정보가 JSON으로 나온다.
+
 ## 공개 API
 
 > **2026-08 변경 안내** — 함수형 API(`/api/*`)는 이제 **patchkr.com 도메인에서만 브라우저 호출**이 가능합니다(CORS 제한). 서버 간 호출·크롤러는 영향 없습니다. 데이터를 그대로 활용하려면 아래 **정적 JSON**을 쓰세요 — CORS 전면 개방·인증 불필요·CDN 서빙이라 더 빠릅니다.
