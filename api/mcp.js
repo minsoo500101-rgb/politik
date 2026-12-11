@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 // patchkr MCP 서버(시제품) — AI 비서(Claude·ChatGPT 등)가 patchkr 데이터를 도구로 조회하는 창구.
 //
 // 전송: MCP Streamable HTTP, 상태 없음(stateless). POST /api/mcp 로 JSON-RPC 2.0 을 받아 JSON 으로 답한다.
@@ -7,7 +8,7 @@
 //
 // 연결 예: Claude 등의 '사용자 지정 커넥터'에 https://patchkr.com/api/mcp
 
-const SERVER = { name: 'patchkr', title: '대한민국 패치노트', version: '0.2.0' };
+const SERVER = { name: 'patchkr', title: '대한민국 패치노트', version: '0.3.0' };
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const TTL = 10 * 60 * 1000;
 const cache = new Map();
@@ -233,8 +234,45 @@ const TOOLS = [
 
 const INSTRUCTIONS = 'patchkr(대한민국 패치노트)의 공개 데이터 조회 도구다. 한국 법령 시행·개정, 22대 국회 본회의 처리 의안, 22대 국회의원, 경제·위기 지표, 윤석열 전 대통령 재판 상태, patchkr 기사를 돌려준다. 모든 결과에 기준일과 출처가 있으니 답할 때 함께 밝혀라. 결과에 없는 내용은 이 도구로 확인되지 않은 것이다. 법률 자문이 아니다.';
 
+// ── 사용량 계측 + 호출 제한 ─────────────────────────────────────────────
+// Supabase RPC mcp_hit 가 호출을 기록하고 한도(같은 IP 기준 분당 60회·하루 2,000회, tools/call 만)를 판정한다.
+// IP 는 원문을 저장하지 않는다: sha256(IP + KST 날짜 + salt) 앞 16자 — 날짜가 바뀌면 값도 바뀐다.
+// Supabase 가 느리거나 죽으면 막지 않고(fail-open) 인스턴스 메모리 한도(분당 120회)만 적용한다.
+const SB_URL = 'https://oaivxaniwvxclzigiswr.supabase.co';
+const SB_ANON = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9haXZ4YW5pd3Z4Y2x6aWdpc3dyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NzY1NjYsImV4cCI6MjA5NTQ1MjU2Nn0.CEgk464VOiU7WG4AjhHeWDkSTk0A39_MBAWWZfIbw1U'; // 공개 anon 키(사이트 프런트와 동일). 테이블 직접 권한 없음, RPC 만.
+const SALT = process.env.MCP_IP_SALT || 'patchkr-mcp';
+const BATCH_MAX = 10;
+const memHits = new Map();
+function clientOf(req) {
+  const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const day = todayKst();
+  return { ip: createHash('sha256').update(ip + '|' + day + '|' + SALT).digest('hex').slice(0, 16), ua: String(req.headers['user-agent'] || '').slice(0, 60) };
+}
+function memLimited(ip) {
+  const now = Date.now(), xs = (memHits.get(ip) || []).filter((t) => now - t < 60000);
+  xs.push(now); memHits.set(ip, xs);
+  if (memHits.size > 5000) memHits.clear();
+  return xs.length > 120;
+}
+async function meter(c, method, tool) {
+  if (process.env.PATCHKR_MCP_NO_METER) return { allowed: true, retry_after: 0 };
+  if (method === 'tools/call' && memLimited(c.ip)) return { allowed: false, retry_after: 60 };
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/mcp_hit', {
+      method: 'POST', signal: AbortSignal.timeout(1500),
+      headers: { apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_method: method, p_tool: tool && /^[a-z_]{1,40}$/.test(tool) ? tool : null, p_client: c.ua, p_ip: c.ip }),
+    });
+    if (!r.ok) throw new Error('mcp_hit ' + r.status);
+    return await r.json();
+  } catch (e) {
+    console.warn('[mcp] 계측 실패(통과시킴):', e.message);
+    return { allowed: true, retry_after: 0 };
+  }
+}
+
 // ── JSON-RPC ─────────────────────────────────────────────────────────────
-async function handle(msg, base) {
+async function handle(msg, base, c) {
   const { id, method, params = {} } = msg || {};
   const isNote = id === undefined || id === null;
   const ok = (result) => ({ jsonrpc: '2.0', id, result });
@@ -243,6 +281,7 @@ async function handle(msg, base) {
   if (method.startsWith('notifications/')) return null;
   switch (method) {
     case 'initialize': {
+      await meter(c, 'initialize', null);
       const want = params.protocolVersion;
       return ok({ protocolVersion: PROTOCOLS.includes(want) ? want : PROTOCOLS[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER, instructions: INSTRUCTIONS });
     }
@@ -252,6 +291,11 @@ async function handle(msg, base) {
     case 'tools/call': {
       const t = TOOLS.find((x) => x.name === params.name);
       if (!t) return err(-32602, `없는 도구: ${params.name}`);
+      const m = await meter(c, 'tools/call', t.name);
+      if (m && m.allowed === false) {
+        const wait = m.retry_after >= 3600 ? '내일(한국 시간 자정 이후)' : `${m.retry_after}초 뒤`;
+        return ok({ content: [{ type: 'text', text: `호출 한도를 넘었다(같은 IP 기준 분당 60회·하루 2,000회). ${wait} 다시 시도하라.` }], isError: true });
+      }
       try {
         const out = await t.run(params.arguments || {}, base);
         return ok({ content: [{ type: 'text', text: JSON.stringify(out, null, 1) }], structuredContent: out, isError: false });
@@ -271,7 +315,7 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method === 'GET') {
     // 사람이 주소를 열었을 때를 위한 안내. MCP 스트림(SSE)은 제공하지 않는다.
-    if (!/text\/event-stream/.test(req.headers.accept || '')) return res.status(200).json({ ...SERVER, transport: 'streamable-http (stateless, JSON responses)', endpoint: 'POST /api/mcp', tools: TOOLS.map((t) => t.name) });
+    if (!/text\/event-stream/.test(req.headers.accept || '')) return res.status(200).json({ ...SERVER, transport: 'streamable-http (stateless, JSON responses)', endpoint: 'POST /api/mcp', tools: TOOLS.map((t) => t.name), limits: '같은 IP 기준 도구 호출 분당 60회 · 하루 2,000회, 묶음 요청 최대 10개' });
     return res.status(405).setHeader('Allow', 'POST').end();
   }
   if (req.method !== 'POST') return res.status(405).setHeader('Allow', 'POST, GET').end();
@@ -279,7 +323,9 @@ export default async function handler(req, res) {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }); } }
   const base = baseOf(req);
   const batch = Array.isArray(body);
-  const outs = (await Promise.all((batch ? body : [body]).map((m) => handle(m, base)))).filter(Boolean);
+  if (batch && body.length > BATCH_MAX) return res.status(400).json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: `한 번에 최대 ${BATCH_MAX}개 요청` } });
+  const c = clientOf(req);
+  const outs = (await Promise.all((batch ? body : [body]).map((m) => handle(m, base, c)))).filter(Boolean);
   if (!outs.length) return res.status(202).end();
   return res.status(200).json(batch ? outs : outs[0]);
 }
