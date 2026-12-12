@@ -114,6 +114,7 @@ window.epReady = fetch('/daepae/episodes.json').then((r) => r.json()).then((list
     $('epList').append(li);
   });
   window.EP_LABEL = ep.title + ' 편 · ' + ep.asOf + ' 기준';
+  if (ep.render) window.renderCfg = Object.assign({ ep: ep.no + '화', topic: ep.title }, ep.render);
   return ep;
 });
 </script>
@@ -468,7 +469,7 @@ window.epReady = fetch('/daepae/episodes.json').then((r) => r.json()).then((list
     const playing = vT !== null || !au.paused;
     // 영상 굽기: 인트로·아웃트로 구간 처리 (renderCfg = {intro, outro, epLen, ep, topic})
     const C = window.renderCfg; let phase = 'ep', pT = 0, tAdj = vT !== null ? vT : (au.currentTime || 0);
-    if (C && vT !== null) {
+    if (C && (vT !== null || au.currentTime > 0)) {
       if (tAdj < C.intro) { phase = 'intro'; pT = tAdj; tAdj = -1; }
       else if (tAdj >= C.intro + C.epLen) { phase = 'outro'; pT = tAdj - C.intro - C.epLen; tAdj = 1e9; }
       else tAdj -= C.intro;
@@ -534,7 +535,7 @@ window.epReady = fetch('/daepae/episodes.json').then((r) => r.json()).then((list
 
     if (phase === 'intro') drawIntro(pT, C);
     if (phase === 'outro') drawOutro(pT, C);
-    if (au.duration) { seek.value = Math.round((t / au.duration) * 1000); timeEl.textContent = `${fmt(t)} / ${fmt(au.duration)}`; }
+    if (au.duration) { const rt = vT !== null ? vT : au.currentTime; seek.value = Math.round((rt / au.duration) * 1000); timeEl.textContent = `${fmt(rt)} / ${fmt(au.duration)}`; }
     if (vT === null) requestAnimationFrame(frame);
   }
   au.onended = () => { btn.textContent = '재생'; };
@@ -549,7 +550,7 @@ window.epReady = fetch('/daepae/episodes.json').then((r) => r.json()).then((list
   const tick = () => {
     window.noCanvasSub = mq.matches;
     if (mq.matches && window._lineAt) {
-      const ln = window._lineAt(au.currentTime);
+      const ln = window._lineAt(au.currentTime - ((window.renderCfg && window.renderCfg.intro) || 0));
       if (ln !== last) {
         last = ln; cap.textContent = '';
         if (ln) { const c = window._CHARS[ln.who], b = document.createElement('b'); b.textContent = c.name; b.style.background = c.col; cap.append(b, document.createTextNode(ln.text)); }
