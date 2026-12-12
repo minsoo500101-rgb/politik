@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>대패쇼 — 대한민국 패치노트 쇼 | 대한민국 패치노트</title>
+<meta name="description" content="AI 진행자 셋이 이번 주 정치 이슈를 정리하는 토크쇼. MC가 사실을 확인하고, 패널이 양쪽 입장을 가볍게 풀어 봅니다. 출처 없으면 삐—">
+<link rel="canonical" href="https://patchkr.com/daepae.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="대패쇼 — 대한민국 패치노트 쇼">
+<meta property="og:description" content="AI 진행자 셋의 시사 토크쇼. 출처 없으면 삐—">
+<meta property="og:url" content="https://patchkr.com/daepae.html">
+<meta property="og:site_name" content="대한민국 패치노트">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+  :root { --bg:#010102; --card:#0b0c0e; --line:#23252a; --ink:#f7f8f8; --muted:#8a8f98; --accent:#5e6ad2; --hi:#828fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Noto Sans KR', system-ui, sans-serif; }
+  .wrap { max-width:1280px; margin:0 auto; padding:20px 16px 40px; display:grid; gap:16px; grid-template-columns:minmax(0,1fr) 320px; }
+  @media (max-width:960px) { .wrap { grid-template-columns:minmax(0,1fr); } }
+  .stage { position:relative; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  canvas { display:block; width:100%; height:auto; aspect-ratio:16/9; }
+  .bar { display:flex; gap:12px; align-items:center; padding:12px 14px; border-top:1px solid var(--line); }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:8px 16px; font:600 14px inherit; cursor:pointer; }
+  input[type=range] { flex:1; min-width:0; accent-color:var(--accent); }
+  button { white-space:nowrap; }
+  .cap { display:none; min-height:84px; padding:12px 14px; border-top:1px solid var(--line); font-size:17px; line-height:1.55; text-wrap:pretty; }
+  .cap b { display:inline-block; margin-right:8px; padding:1px 10px; border-radius:999px; color:#1b1530; font-size:13px; vertical-align:2px; }
+  @media (max-width:700px) { .cap { display:block; } .head h1 { font-size:20px; } }
+  .t { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; min-width:92px; text-align:right; }
+  .side { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px; min-height:300px; }
+  .side h2 { margin:0; font-size:15px; }
+  .side p { margin:0; font-size:13px; color:var(--muted); line-height:1.6; }
+  .side { max-height: 640px; }
+  .log { flex:1; min-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:4px 2px; font-size:14px; line-height:1.5; }
+  .log .m { overflow-wrap:anywhere; }
+  .log .m b { color:var(--hi); font-weight:600; margin-right:6px; }
+  .log .m.me b { color:#2bb5a0; }
+  .log .sys { color:var(--muted); font-size:12px; }
+  form { display:flex; flex-direction:column; gap:6px; }
+  .row { display:flex; gap:6px; }
+  input[type=text] { flex:1; min-width:0; background:#010102; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:8px 10px; font:14px inherit; }
+  #nick { flex:0 0 96px; }
+  .err { color:#eb5757; font-size:12px; min-height:16px; }
+  .rules { font-size:11px; color:var(--muted); line-height:1.5; }
+  .top { border-bottom:1px solid var(--line); background:var(--card); }
+  .top .in { max-width:1280px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .top a { color:var(--muted); text-decoration:none; font-size:13px; }
+  .top a:hover { color:var(--ink); }
+  .head { grid-column:1/-1; display:flex; flex-direction:column; gap:6px; }
+  .head h1 { margin:0; font-size:22px; font-weight:800; text-wrap:balance; }
+  .head .ep { color:#f5b84a; font-weight:700; font-size:14px; }
+  .head p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:70ch; }
+  .notice { font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }
+  .info { grid-column:1/-1; display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+  .box h2 { margin:0 0 10px; font-size:15px; }
+  .box ul { margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:14px; line-height:1.5; }
+  .box a { color:var(--hi); }
+  .box .cur { color:var(--ink); font-weight:700; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/">← 대한민국 패치노트</a><a href="/privacy.html">개인정보처리방침</a></div></header>
+<div class="wrap">
+  <div class="head">
+    <span class="ep" id="epNo">대패쇼</span>
+    <h1 id="epTitle">대패쇼 — 대한민국 패치노트 쇼</h1>
+    <p id="epSummary"></p>
+    <div class="notice">진행자 셋(패치·진이·보리)은 AI가 만든 가상 인물이고 목소리도 합성입니다. 실존 인물이 아니며, 특정 정당이나 후보를 지지하거나 반대하지 않습니다. 사실과 출처는 아래 기사에서 확인하세요.</div>
+  </div>
+  <div>
+    <div class="stage">
+      <canvas id="cv" width="1280" height="720"></canvas>
+      <div class="cap" id="cap"></div>
+      <div class="bar">
+        <button id="play">재생</button>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="재생 위치">
+        <span class="t" id="time">0:00 / 0:00</span>
+      </div>
+    </div>
+  </div>
+  <aside class="side">
+    <h2>시청자 채팅 <small id="live" style="font-weight:400;color:var(--muted);font-size:12px">연결 중…</small></h2>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form id="cf">
+      <div class="row"><input type="text" id="nick" maxlength="12" placeholder="닉네임" aria-label="닉네임"><input type="text" id="msg" maxlength="200" placeholder="채팅 입력 (200자)" aria-label="채팅 입력" autocomplete="off"></div>
+      <div class="row"><button type="submit">보내기</button><span class="err" id="err"></span></div>
+    </form>
+    <p class="rules">욕설·비하 표현·링크는 올라가지 않습니다. 3초에 1개, 5분에 20개까지. 기록은 30일 뒤 삭제됩니다.</p>
+  </aside>
+  <section class="info">
+    <div class="box"><h2>이 회차의 출처</h2><ul id="srcList"></ul></div>
+    <div class="box"><h2>회차 목록</h2><ul id="epList"></ul></div>
+  </section>
+</div>
+<script>
+// 회차 정보: ?ep=ep01 (없으면 최신)
+window.epReady = fetch('/daepae/episodes.json').then((r) => r.json()).then((list) => {
+  const want = new URLSearchParams(location.search).get('ep');
+  const ep = list.find((e) => e.id === want) || list[list.length - 1];
+  const $ = (id) => document.getElementById(id);
+  $('epNo').textContent = '대패쇼 ' + ep.no + '화 · ' + ep.published;
+  $('epTitle').textContent = ep.title;
+  $('epSummary').textContent = ep.summary;
+  document.title = '대패쇼 ' + ep.no + '화 — ' + ep.title + ' | 대한민국 패치노트';
+  ep.sources.forEach((x) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = x.url; a.textContent = x.title; li.append(a); $('srcList').append(li); });
+  if (ep.youtube) { const li = document.createElement('li'), a = document.createElement('a'); a.href = ep.youtube; a.textContent = '유튜브에서 보기'; a.rel = 'noopener'; li.append(a); $('srcList').append(li); }
+  list.slice().reverse().forEach((e) => {
+    const li = document.createElement('li');
+    if (e.id === ep.id) { li.className = 'cur'; li.textContent = e.no + '화 · ' + e.title + ' (지금 보는 회차)'; }
+    else { const a = document.createElement('a'); a.href = '/daepae.html?ep=' + e.id; a.textContent = e.no + '화 · ' + e.title; li.append(a); }
+    $('epList').append(li);
+  });
+  window.EP_LABEL = ep.title + ' 편 · ' + ep.asOf + ' 기준';
+  return ep;
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// 시청자 채팅 — 쓰기는 RPC(talk_chat_post: 길이·금칙어·링크·속도 제한), 받기는 공개 필드 미러(talk_chat_pub) 변경 구독(읽기 전용)
+(async () => {
+  if (location.search.includes('render')) return;
+  const EP = await window.epReady;
+  const URL = 'https://oaivxaniwvxclzigiswr.supabase.co';
+  const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9haXZ4YW5pd3Z4Y2x6aWdpc3dyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NzY1NjYsImV4cCI6MjA5NTQ1MjU2Nn0.CEgk464VOiU7WG4AjhHeWDkSTk0A39_MBAWWZfIbw1U'; // 공개 anon 키(사이트와 동일). 테이블 직접 권한 없음
+  const ROOM = EP.id;
+  const sb = window.supabase.createClient(URL, KEY);
+  const log = document.getElementById('log'), live = document.getElementById('live');
+  const err = document.getElementById('err'), msg = document.getElementById('msg'), nick = document.getElementById('nick');
+  let uid; try { uid = localStorage.getItem('talk:uid'); if (!uid) { uid = 'u' + crypto.randomUUID().replace(/-/g, ''); localStorage.setItem('talk:uid', uid); } } catch { uid = 'u' + Math.random().toString(36).slice(2, 14); }
+  try { nick.value = localStorage.getItem('talk:nick') || '시청자' + Math.floor(1000 + Math.random() * 9000); } catch { nick.value = '시청자'; }
+  const mine = new Set(), seen = new Set();
+  function add(m) {
+    if (seen.has(m.id)) return; seen.add(m.id);
+    const empty = log.querySelector('.sys'); if (empty) empty.remove();
+    const d = document.createElement('div'); d.className = 'm' + (mine.has(m.id) ? ' me' : ''); d.dataset.id = m.id;
+    const b = document.createElement('b'); b.textContent = m.nick; d.append(b, document.createTextNode(m.body));
+    const stick = log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+    log.append(d); if (stick) log.scrollTop = log.scrollHeight;
+  }
+  function sys(t) { const d = document.createElement('div'); d.className = 'sys'; d.textContent = t; log.append(d); }
+  sb.rpc('talk_chat_recent', { p_room: ROOM }).then(({ data }) => { (data || []).forEach(add); if (!data || !data.length) sys('아직 채팅이 없습니다. 첫 채팅을 남겨 보세요.'); log.scrollTop = log.scrollHeight; });
+  sb.channel('talk-pub-' + ROOM)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'talk_chat_pub', filter: 'room=eq.' + ROOM }, ({ new: m }) => { if (!m.hidden) add(m); })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'talk_chat_pub', filter: 'room=eq.' + ROOM }, ({ new: m }) => { if (m.hidden) { const el = log.querySelector('[data-id="' + m.id + '"]'); if (el) el.remove(); } })
+    .subscribe((s) => { live.textContent = s === 'SUBSCRIBED' ? '실시간 연결됨' : s === 'CHANNEL_ERROR' || s === 'TIMED_OUT' ? '연결 끊김(새로고침)' : '연결 중…'; });
+  document.getElementById('cf').addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    const body = msg.value.trim(); if (!body) return;
+    try { localStorage.setItem('talk:nick', nick.value.trim()); } catch {}
+    const { data, error } = await sb.rpc('talk_chat_post', { p_room: ROOM, p_nick: nick.value, p_body: body, p_uid: uid });
+    if (error) { err.textContent = '보내지 못했습니다. 잠시 뒤 다시 시도하세요.'; return; }
+    if (!data.ok) { err.textContent = data.error; return; }
+    mine.add(data.id); msg.value = '';
+    const el = log.querySelector('[data-id="' + data.id + '"]'); if (el) el.classList.add('me');
+  });
+})();
+</script>
+<audio id="au" preload="auto"></audio>
+<script>
+(async () => {
+  const EP = await window.epReady;
+  document.getElementById('au').src = EP.audio;
+  const tl = await (await fetch(EP.timeline)).json();
+  const cv = document.getElementById('cv'), g = cv.getContext('2d');
+  const au = document.getElementById('au'), btn = document.getElementById('play');
+  const seek = document.getElementById('seek'), timeEl = document.getElementById('time');
+  const W = cv.width, H = cv.height;
+
+  // 정파 색(민주 파랑·국힘 빨강)을 피한 중립 색
+  const CHAR = {
+    L: { x: 255, col: '#3cc7ae', dark: '#1f8d7a', name: '진이', role: '진보 쪽 시각', acc: 'bun' },
+    H: { x: 640, col: '#8a90f2', dark: '#4f56bd', name: '패치', role: 'MC · 사실 확인', acc: 'antenna' },
+    R: { x: 1025, col: '#f5b84a', dark: '#c4862a', name: '보리', role: '보수 쪽 시각', acc: 'cap' },
+  };
+  const OL = '#2a2140', DESK = 500;
+  const st = {};
+  for (const k in CHAR) st[k] = { open: 0, shape: 1, shapeT: 0, bob: 0, blink: 0, nextBlink: 1 + Math.random() * 3, look: 0, wob: Math.random() * 6, derp: 0, derpKind: 0, nextDerp: 3 + Math.random() * 8, tilt: 0 };
+  let lastNow = 0; window._st = st; // 프로필 사진용: 눈 깜빡임·장난 상태 확인
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const lighten = (hex, a) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * a)); return `rgb(${c})`; };
+
+  let ac, an, buf;
+  function initAudio() {
+    if (ac) return;
+    ac = new AudioContext();
+    const srcNode = ac.createMediaElementSource(au);
+    an = ac.createAnalyser(); an.fftSize = 1024; buf = new Float32Array(an.fftSize);
+    srcNode.connect(an); an.connect(ac.destination);
+  }
+  function level() {
+    if (!an) return 0;
+    an.getFloatTimeDomainData(buf);
+    let s = 0; for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+    return Math.min(1, Math.sqrt(s / buf.length) * 6);
+  }
+  const lineAt = (t) => tl.lines.find((l) => t >= l.start && t < l.end + 0.3) || null; window._lineAt = lineAt; window._CHARS = CHAR;
+  // 릴스(세로 1080×1920) 합성: 무대를 위쪽에 잘라 넣고, 훅 제목·큰 자막·고지를 얹음
+  window.renderReel = (te, lv, cfg, rt, total) => {
+    window.reelMode = true; window.renderCfg = null;
+    const endCard = rt > total - cfg.endCard;
+    window.renderAt(endCard ? -5 : te, endCard ? 0 : lv);
+    let rc = window._rc; if (!rc) { rc = window._rc = document.createElement('canvas'); rc.width = 1080; rc.height = 1920; }
+    const r = rc.getContext('2d'), F = '"Noto Sans KR"';
+    const bg = r.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#1a1438'); bg.addColorStop(1, '#07060f');
+    r.fillStyle = bg; r.fillRect(0, 0, 1080, 1920);
+    const wrapR = (text, maxW) => { const out = []; let cur = ''; for (const ch of text.split(' ')) { const t = cur ? cur + ' ' + ch : ch; if (r.measureText(t).width > maxW && cur) { out.push(cur); cur = ch; } else cur = t; } if (cur) out.push(cur); return out; };
+    r.textAlign = 'center';
+    // 상단: 프로그램 표시 + 훅
+    r.font = '700 34px ' + F; const tag = '대패쇼 · ' + cfg.ep;
+    const tw = r.measureText(tag).width + 48; r.fillStyle = '#2c2f58'; r.beginPath(); r.roundRect(540 - tw / 2, 150, tw, 62, 31); r.fill();
+    r.fillStyle = '#d6d9ff'; r.fillText(tag, 540, 193);
+    r.font = '800 76px ' + F;
+    cfg.hook.forEach((h, i) => { r.fillStyle = i === cfg.hook.length - 1 ? '#f5b84a' : '#ffffff'; r.fillText(h, 540, 320 + i * 96); });
+    // 무대 (1920×1080 원본에서 잘라 1080 폭으로)
+    r.drawImage(cv, 60, 75, 1800, 885, 0, 540, 1080, 531);
+    // 큰 자막
+    const line = endCard ? null : lineAt(te);
+    if (line) {
+      const c = CHAR[line.who];
+      r.font = '800 34px ' + F; const nw = r.measureText(c.name).width + 44;
+      r.fillStyle = c.col; r.beginPath(); r.roundRect(540 - nw / 2, 1120, nw, 56, 28); r.fill();
+      r.fillStyle = '#1b1530'; r.fillText(c.name, 540, 1160);
+      r.font = '700 52px ' + F; const rows = wrapR(line.text, 960);
+      const p = Math.max(0, Math.min(0.999, (te - line.start) / (line.end - line.start)));
+      const per = 4, page = Math.floor(p * Math.ceil(rows.length / per)), show = rows.slice(page * per, page * per + per);
+      r.fillStyle = '#ffffff'; show.forEach((row, i) => r.fillText(row, 540, 1250 + i * 70));
+    }
+    // 고지
+    r.font = '400 28px ' + F; r.fillStyle = '#8a8f98';
+    r.fillText('진행자 셋은 AI가 만든 가상 인물 · 특정 정당 지지·반대 없음', 540, 1600);
+    if (endCard) {
+      const k = Math.min(1, (rt - (total - cfg.endCard)) / 0.4);
+      r.fillStyle = 'rgba(7,6,15,' + 0.75 * k + ')'; r.fillRect(0, 0, 1080, 1920);
+      r.globalAlpha = k; r.font = '800 72px ' + F; r.fillStyle = '#fff'; r.fillText('풀영상은', 540, 820); r.fillText('대패쇼 ' + cfg.ep + '에서', 540, 912);
+      r.font = '700 44px ' + F; r.fillStyle = '#f5b84a'; r.fillText('사실과 출처: patchkr.com', 540, 1040); r.globalAlpha = 1;
+    }
+    return rc.toDataURL('image/jpeg', 0.92).split(',')[1];
+  };
+
+  btn.onclick = async () => {
+    initAudio(); if (ac.state === 'suspended') await ac.resume();
+    if (au.paused) { await au.play(); btn.textContent = '일시정지'; } else { au.pause(); btn.textContent = '재생'; }
+  };
+  seek.oninput = () => { if (au.duration) au.currentTime = (seek.value / 1000) * au.duration; };
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+  function roundRect(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+
+  function blob() {
+    g.beginPath(); g.moveTo(0, -148);
+    g.bezierCurveTo(88, -150, 132, -85, 132, 5); g.bezierCurveTo(132, 105, 82, 150, 0, 150);
+    g.bezierCurveTo(-82, 150, -132, 105, -132, 5); g.bezierCurveTo(-132, -85, -88, -150, 0, -148); g.closePath();
+  }
+  function circle(x, y, r) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); }
+
+  function drawChar(k, now, dt, speaking, lv, line, sweat, censored) {
+    const c = CHAR[k], s = st[k];
+    // 입: 소리 크기로 벌리고, 0.09~0.16초마다 모양(오·아·에)을 바꿔 말하는 척
+    const target = speaking ? Math.min(1, lv * 1.7) : 0;
+    s.open += (target - s.open) * (target > s.open ? 0.6 : 0.35);
+    s.shapeT -= dt; if (s.shapeT <= 0) { s.shape = [0.7, 1, 1.35][Math.floor(Math.random() * 3)]; s.shapeT = 0.09 + Math.random() * 0.07; }
+    s.bob += ((speaking ? lv * 26 : 0) - s.bob) * 0.3;
+    s.blink -= dt; if (s.blink < -s.nextBlink) { s.blink = 0.13; s.nextBlink = 2 + Math.random() * 4; }
+    // 바보 짓: 0 사시, 1 혀 빼꼼, 2 갸우뚱 + 물음표
+    s.nextDerp -= dt; if (s.nextDerp <= 0) { s.derp = 1.4; s.derpKind = Math.floor(Math.random() * 3); s.nextDerp = (speaking ? 10 : 5) + Math.random() * 9; }
+    if (s.derp > 0) s.derp -= dt;
+    const derp = s.derp > 0 ? s.derpKind : -1;
+    const lookTo = line && line.who !== k ? Math.max(-1, Math.min(1, (CHAR[line.who].x - c.x) / 380)) : 0;
+    s.look += (lookTo - s.look) * 0.08;
+    s.tilt += ((derp === 2 ? (k === 'R' ? -0.2 : 0.2) : s.look * 0.07) - s.tilt) * 0.1;
+
+    const y = 385 - s.bob + Math.sin(now * 2 + s.wob) * 5;
+    g.save(); g.translate(c.x, y); g.rotate(s.tilt); g.scale(1 - s.open * 0.03, 1 + s.open * 0.05);
+    g.lineJoin = 'round'; g.lineCap = 'round';
+
+    // 뒤 장식
+    if (c.acc === 'bun') {
+      g.save(); g.translate(8, -158); g.rotate(0.55);
+      g.fillStyle = '#ffd25e'; g.strokeStyle = OL; g.lineWidth = 4; roundRect(-7, -70, 14, 84, 3); g.fill(); g.stroke();
+      g.fillStyle = '#ff9db0'; roundRect(-7, -78, 14, 12, 4); g.fill(); g.stroke(); g.restore();
+      g.fillStyle = c.dark; g.strokeStyle = OL; g.lineWidth = 6; circle(0, -150, 40); g.fill(); g.stroke();
+    }
+    if (c.acc === 'antenna') {
+      const sw = Math.sin(now * 5) * 10 + (speaking ? lv * 22 : 0), br = 15 + (speaking ? lv * 7 : 0);
+      g.strokeStyle = OL; g.lineWidth = 6; g.beginPath(); g.moveTo(0, -145); g.bezierCurveTo(-24, -185, 30 + sw, -200, 12 + sw, -232); g.stroke();
+      g.save(); g.shadowColor = '#ffe27a'; g.shadowBlur = speaking ? 20 + lv * 40 : 6; g.fillStyle = '#ffe27a'; circle(12 + sw, -242, br); g.fill(); g.restore();
+      g.strokeStyle = OL; g.lineWidth = 5; circle(12 + sw, -242, br); g.stroke();
+    }
+
+    // 몸
+    blob();
+    const body = g.createRadialGradient(-45, -70, 10, 0, 0, 175);
+    body.addColorStop(0, lighten(c.col, 0.5)); body.addColorStop(0.55, c.col); body.addColorStop(1, c.dark);
+    g.fillStyle = body; g.fill(); g.strokeStyle = OL; g.lineWidth = 7; g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.4)'; g.beginPath(); g.ellipse(-64, -96, 22, 10, -0.6, 0, Math.PI * 2); g.fill();
+    circle(-86, -76, 5); g.fill();
+
+    // 모자 + 새싹 (보리)
+    if (c.acc === 'cap') {
+      g.save(); g.rotate(-0.13);
+      const lw = Math.sin(now * 3) * 0.2;
+      g.strokeStyle = OL; g.lineWidth = 5; g.beginPath(); g.moveTo(0, -178); g.quadraticCurveTo(6, -198, 0, -214); g.stroke();
+      g.fillStyle = '#7bd66b'; g.lineWidth = 4;
+      g.beginPath(); g.ellipse(-15, -216, 16, 8, -0.5 + lw, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(15, -218, 16, 8, 0.5 - lw, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = '#8a5a2b'; g.lineWidth = 6;
+      g.beginPath(); g.moveTo(-114, -110); g.bezierCurveTo(-108, -205, 108, -205, 114, -110); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.ellipse(125, -110, 72, 16, 0.12, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = '#ffd25e'; circle(0, -180, 9); g.fill(); g.stroke();
+      g.restore();
+    }
+
+    // 눈 (짝짝이 크기)
+    const eyes = [[-46, -32, 37], [46, -30, 31]];
+    eyes.forEach(([ex, ey, r], i) => {
+      if (s.blink > 0) { g.strokeStyle = OL; g.lineWidth = 6; g.beginPath(); g.arc(ex, ey + 8, r * 0.6, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); return; }
+      g.fillStyle = '#fff'; g.strokeStyle = OL; g.lineWidth = 5; g.beginPath(); g.ellipse(ex, ey, r, r * 1.08, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      let px = ex + s.look * r * 0.38 + Math.sin(now * 2.7 + i * 2) * 3;
+      const py = ey + 4 + Math.cos(now * 2.1 + i) * 3, pr = r * 0.56;
+      if (derp === 0) px = ex + (i === 0 ? 1 : -1) * r * 0.4;
+      g.fillStyle = '#1b1530'; circle(px, py, pr); g.fill();
+      g.fillStyle = '#fff'; circle(px - pr * 0.35, py - pr * 0.38, pr * 0.32); g.fill(); circle(px + pr * 0.38, py + pr * 0.35, pr * 0.14); g.fill();
+    });
+    // 눈썹
+    const brow = speaking ? lv * 12 : 0;
+    g.strokeStyle = OL; g.lineWidth = 6;
+    g.beginPath(); g.moveTo(-70, -86 - brow); g.quadraticCurveTo(-48, -98 - brow, -26, -88 - brow); g.stroke();
+    g.beginPath(); g.moveTo(26, -80 - brow * 1.4); g.quadraticCurveTo(46, -92 - brow * 1.4, 64, -82 - brow * 1.4); g.stroke();
+    // 사실 확인 담당 외알 돋보기
+    if (k === 'H') {
+      g.strokeStyle = '#e8c547'; g.lineWidth = 7; circle(46, -30, 41); g.stroke();
+      g.beginPath(); g.moveTo(76, 0); g.lineTo(108, 42); g.stroke();
+      g.strokeStyle = OL; g.lineWidth = 2; circle(46, -30, 45); g.stroke();
+    }
+    // 볼터치
+    for (const bx of [-86, 86]) {
+      g.fillStyle = 'rgba(255,128,150,.55)'; g.beginPath(); g.ellipse(bx, 22, 22, 13, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(214,70,110,.6)'; g.lineWidth = 3;
+      for (let j = -1; j <= 1; j++) { g.beginPath(); g.moveTo(bx + j * 9 - 3, 27); g.lineTo(bx + j * 9 + 3, 17); g.stroke(); }
+    }
+    // 입
+    const my = 44;
+    if (s.open > 0.06) {
+      const mh = 8 + (s.open * 58) / Math.sqrt(s.shape), mw = (26 + s.open * 18) * s.shape;
+      const path = () => { g.beginPath(); g.moveTo(-mw, my); g.quadraticCurveTo(0, my - 8, mw, my); g.bezierCurveTo(mw, my + mh * 1.15, -mw, my + mh * 1.15, -mw, my); g.closePath(); };
+      path(); g.fillStyle = '#5a1428'; g.fill();
+      g.save(); path(); g.clip();
+      g.fillStyle = '#ff7f95'; g.beginPath(); g.ellipse(0, my + mh * 0.85, mw * 0.62, mh * 0.42, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#fff'; roundRect(-9, my - 8, 18, Math.min(17, 8 + mh * 0.3), 4); g.fill(); // 뻐드렁니 하나
+      g.restore();
+      path(); g.strokeStyle = OL; g.lineWidth = 5; g.stroke();
+    } else {
+      if (derp === 1) { g.fillStyle = '#ff7f95'; g.strokeStyle = OL; g.lineWidth = 4; g.beginPath(); g.ellipse(9, my + 12, 10, 12, 0, 0, Math.PI * 2); g.fill(); g.stroke(); }
+      g.strokeStyle = OL; g.lineWidth = 5; g.beginPath(); g.arc(-11, my, 11, 0, Math.PI); g.stroke(); g.beginPath(); g.arc(11, my, 11, 0, Math.PI); g.stroke();
+    }
+    if (censored) { // 삐 처리 검은 띠
+      g.save(); g.rotate(-0.08 + Math.sin(now * 30) * 0.03); g.fillStyle = '#111'; roundRect(-70, my - 16, 140, 44, 8); g.fill();
+      g.fillStyle = '#fff'; g.font = '800 26px "Noto Sans KR"'; g.textAlign = 'center'; g.fillText('삐', 0, my + 15); g.restore();
+    }
+    g.restore();
+
+    // 머리 위 효과
+    if (derp === 2) {
+      g.fillStyle = OL; g.font = '800 52px "Noto Sans KR"'; g.textAlign = 'center';
+      g.fillText('?', c.x + 120, y - 150 + Math.sin(now * 8) * 5);
+    }
+    if (sweat) {
+      const d = ((now * 0.8) % 1) * 40;
+      g.fillStyle = '#8fd3ff'; g.strokeStyle = OL; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(c.x - 125, y - 120 + d); g.quadraticCurveTo(c.x - 142, y - 92 + d, c.x - 125, y - 86 + d); g.quadraticCurveTo(c.x - 108, y - 92 + d, c.x - 125, y - 120 + d); g.fill(); g.stroke();
+    }
+  }
+
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const backOut = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  // 인트로: 3.0초부터 캐릭터가 책상 뒤에서 튀어나옴
+  const introOff = (p) => p < 3.0 ? 600 : 600 * (1 - backOut(clamp((p - 3.0) / 0.7)));
+  function drawIntro(p, C) {
+    const a = p < 3.0 ? 1 : Math.max(0, 1 - (p - 3.0) / 0.5);
+    if (a <= 0) return;
+    g.save(); g.globalAlpha = a;
+    g.fillStyle = 'rgba(7,6,15,.7)'; g.fillRect(0, 0, W, H);
+    const sc = p < 0.22 ? 0 : backOut(clamp((p - 0.22) / 0.6));
+    g.save(); g.translate(640, 250); g.scale(sc, sc); g.rotate(Math.sin(p * 3) * 0.03);
+    g.shadowColor = '#828fff'; g.shadowBlur = 50; g.fillStyle = '#1b1640'; roundRect(-290, -95, 580, 190, 95); g.fill();
+    g.shadowBlur = 0; g.strokeStyle = '#828fff'; g.lineWidth = 7; g.stroke();
+    g.fillStyle = '#fff'; g.font = '800 120px "Noto Sans KR"'; g.textAlign = 'center'; g.fillText('대패쇼', 0, 42);
+    g.restore();
+    g.textAlign = 'center';
+    g.globalAlpha = a * clamp((p - 0.9) / 0.4); g.fillStyle = '#d6d9ff'; g.font = '600 32px "Noto Sans KR"'; g.fillText('대한민국 패치노트 쇼', 640, 400);
+    const b = clamp((p - 1.5) / 0.4); g.globalAlpha = a * b;
+    const label = (C.ep || '') + ' · ' + (C.topic || '');
+    g.font = '800 30px "Noto Sans KR"'; const tw = g.measureText(label).width + 56;
+    g.fillStyle = '#f5b84a'; roundRect(640 - tw / 2, 440 + (1 - b) * 20, tw, 58, 29); g.fill();
+    g.fillStyle = '#1b1530'; g.fillText(label, 640, 480 + (1 - b) * 20);
+    g.globalAlpha = a * clamp((p - 1.9) / 0.4); g.fillStyle = '#8a8f98'; g.font = '400 18px "Noto Sans KR"';
+    g.fillText('진행자 셋은 AI가 만든 가상 인물입니다', 640, 545);
+    g.restore();
+  }
+  function drawOutro(p, C) {
+    const a = clamp(p / 0.5);
+    g.fillStyle = `rgba(7,6,15,${0.55 * a})`; g.fillRect(0, 0, W, H);
+    const sc = backOut(clamp((p - 0.2) / 0.6));
+    g.save(); g.translate(640, 175); g.scale(sc, sc);
+    g.fillStyle = '#1b1640'; g.strokeStyle = '#828fff'; g.lineWidth = 5; roundRect(-420, -110, 840, 220, 28); g.fill(); g.stroke();
+    g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = '800 54px "Noto Sans KR"'; g.fillText('대패쇼 ' + (C.ep || '') + ' 끝!', 0, -32);
+    g.fillStyle = '#d6d9ff'; g.font = '600 26px "Noto Sans KR"'; g.fillText('사실과 출처는 patchkr.com 기사에서 확인하세요', 0, 22);
+    g.fillStyle = '#8a8f98'; g.font = '400 18px "Noto Sans KR"';
+    g.fillText('진행자 셋은 AI가 만든 가상 인물이며, 특정 정당·후보를 지지하거나 반대하지 않습니다', 0, 68);
+    g.restore();
+    const b = clamp((p - 1.2) / 0.4);
+    g.globalAlpha = b; g.fillStyle = '#f5b84a'; g.font = '800 30px "Noto Sans KR"'; g.textAlign = 'center'; g.fillText('다음 화에서 만나요!', 640, 330);
+    g.globalAlpha = 1;
+    const k = clamp((p - (C.outro - 0.8)) / 0.8); if (k > 0) { g.fillStyle = `rgba(0,0,0,${k})`; g.fillRect(0, 0, W, H); }
+  }
+
+  function drawDesk(now, speakingKey, lv, waveAll, off = 0) {
+    g.fillStyle = '#2c2f58'; roundRect(40, DESK - 14, W - 80, 30, 14); g.fill();
+    const fr = g.createLinearGradient(0, DESK, 0, 680); fr.addColorStop(0, '#1d1e3d'); fr.addColorStop(1, '#0b0b19');
+    g.fillStyle = fr; roundRect(60, DESK + 8, W - 120, 200, 18); g.fill();
+    g.strokeStyle = 'rgba(130,143,255,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(80, DESK + 16); g.lineTo(W - 80, DESK + 16); g.stroke();
+    for (const k of ['L', 'H', 'R']) {
+      const c = CHAR[k], on = speakingKey === k;
+      // 마이크
+      g.strokeStyle = '#4a4d75'; g.lineWidth = 6; g.beginPath(); g.moveTo(c.x + 76, DESK - 6); g.lineTo(c.x + 66, DESK - 40); g.stroke();
+      g.fillStyle = on ? '#5a5e92' : '#3a3d5e'; g.strokeStyle = OL; g.lineWidth = 4; roundRect(c.x + 52, DESK - 76, 26, 40, 13); g.fill(); g.stroke();
+      if (on) { g.fillStyle = '#ff6b8a'; circle(c.x + 65, DESK - 30, 4); g.fill(); }
+      // 손 (말할 때 한 손 휘적, 한 손 책상 두드림)
+      const wave = waveAll ? 45 + 35 * Math.sin(now * 9 + c.x) : on ? lv * 70 * (0.5 + 0.5 * Math.sin(now * 9)) : 0, tap = on ? Math.abs(Math.sin(now * 14)) * lv * 14 : 0;
+      g.fillStyle = c.col; g.strokeStyle = OL; g.lineWidth = 5;
+      if (off < 200) {
+        circle(c.x - 100, DESK - 10 - tap - (waveAll ? wave * 0.6 : 0) + off, 22); g.fill(); g.stroke();
+        circle(c.x + 104, DESK - 10 - wave + off, 22); g.fill(); g.stroke();
+      }
+      // 이름표
+      g.fillStyle = on ? c.col : '#23243f'; roundRect(c.x - 92, DESK + 30, 184, 48, 24); g.fill();
+      g.textAlign = 'center'; g.fillStyle = on ? '#1b1530' : '#f7f8f8'; g.font = '800 20px "Noto Sans KR"'; g.fillText(c.name, c.x, DESK + 54);
+      g.font = '400 13px "Noto Sans KR"'; g.fillStyle = on ? '#1b1530' : '#8a8f98'; g.fillText(c.role, c.x, DESK + 71);
+    }
+  }
+
+  function wrap(text, maxW) {
+    const out = []; let cur = '';
+    for (const word of text.split(' ')) {
+      const t = cur ? cur + ' ' + word : word;
+      if (g.measureText(t).width > maxW && cur) { out.push(cur); cur = word; } else cur = t;
+    }
+    if (cur) out.push(cur); return out;
+  }
+
+  function stamp(text, x, y, col, now, t0) {
+    const a = Math.min(1, (now - t0) * 4);
+    g.save(); g.translate(x, y); g.rotate(-0.18); g.scale(1.6 - 0.6 * a, 1.6 - 0.6 * a); g.globalAlpha = a;
+    g.strokeStyle = col; g.lineWidth = 6; roundRect(-110, -38, 220, 76, 10); g.stroke();
+    g.fillStyle = col; g.font = '800 40px "Noto Sans KR"'; g.textAlign = 'center'; g.fillText(text, 0, 14); g.restore();
+  }
+
+  // 영상 굽기 모드: renderAt(초, 소리크기)로 한 프레임씩 그림
+  const RENDER = location.search.includes('render');
+  let vT = null, vLv = 0;
+  if (RENDER) { cv.width = 1920; cv.height = 1080; } // 1080p로 굽기 (그림 좌표는 1280×720 그대로)
+  window.renderAt = (tt, l) => { vT = tt; vLv = l; frame(tt * 1000); return true; };
+  function frame(ms) {
+    if (RENDER) g.setTransform(1.5, 0, 0, 1.5, 0, 0);
+    const playing = vT !== null || !au.paused;
+    // 영상 굽기: 인트로·아웃트로 구간 처리 (renderCfg = {intro, outro, epLen, ep, topic})
+    const C = window.renderCfg; let phase = 'ep', pT = 0, tAdj = vT !== null ? vT : (au.currentTime || 0);
+    if (C && vT !== null) {
+      if (tAdj < C.intro) { phase = 'intro'; pT = tAdj; tAdj = -1; }
+      else if (tAdj >= C.intro + C.epLen) { phase = 'outro'; pT = tAdj - C.intro - C.epLen; tAdj = 1e9; }
+      else tAdj -= C.intro;
+    }
+    const off = phase === 'intro' ? introOff(pT) : 0;
+    const now = ms / 1000, t = tAdj, line = lineAt(t), lv = vT !== null ? vLv : (au.paused ? 0 : level());
+    const dt = Math.min(0.1, lastNow ? now - lastNow : 1 / 60); lastNow = now;
+    const speakingKey = line && playing ? line.who : null;
+    // 무대: 벽, 반짝이, 간판, 캐릭터별 조명
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1a1438'); bg.addColorStop(1, '#07060f');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 2;
+    for (let x = 80; x < W; x += 160) { g.beginPath(); g.moveTo(x, 50); g.lineTo(x, DESK); g.stroke(); }
+    for (let i = 0; i < 26; i++) {
+      g.fillStyle = `rgba(201,206,255,${0.15 + 0.25 * (0.5 + 0.5 * Math.sin(now * 1.7 + i * 1.3))})`;
+      circle((i * 397 + 50) % W, 60 + ((i * 173) % 380), 2 + (i % 3)); g.fill();
+    }
+    g.save(); g.shadowColor = '#828fff'; g.shadowBlur = 22; g.strokeStyle = '#828fff'; g.lineWidth = 3; roundRect(530, 58, 220, 46, 23); g.stroke();
+    g.fillStyle = '#d6d9ff'; g.font = '800 24px "Noto Sans KR"'; g.textAlign = 'center'; g.fillText('대패쇼', 640, 90); g.restore();
+    for (const k of ['L', 'H', 'R']) {
+      const c = CHAR[k], sp = g.createRadialGradient(c.x, 380, 20, c.x, 380, 280);
+      sp.addColorStop(0, rgba(c.col, speakingKey === k ? 0.3 : 0.1)); sp.addColorStop(1, rgba(c.col, 0));
+      g.fillStyle = sp; g.fillRect(c.x - 300, 80, 600, 460);
+    }
+    // 상시 고지
+    g.fillStyle = '#8a8f98'; g.font = '600 15px "Noto Sans KR"'; g.textAlign = 'left';
+    g.fillText('대패쇼(대한민국 패치노트 쇼) · 진행자 셋은 AI가 만든 가상 인물입니다', 24, 36);
+    g.textAlign = 'right'; g.fillText(window.EP_LABEL || '', W - 24, 36);
+
+    const sweat = !!(line && playing && /말 못|입조심/.test(line.text));
+    const fx = (tl.sfx || []).find((x) => t >= x.start - 0.02 && t < x.end + 0.35);
+    const censorWho = fx && fx.type === 'beep' && playing ? fx.who : null;
+    g.save(); g.translate(0, off);
+    for (const k of ['L', 'H', 'R']) drawChar(k, now, dt, speakingKey === k, lv, line, sweat && line.who === k, censorWho === k);
+    g.restore();
+    drawDesk(now, speakingKey, lv, phase === 'outro', off);
+
+    if (censorWho) stamp('삐—', CHAR[censorWho].x, 190, '#ff4d6d', now, now - (t - fx.start));
+    // 개그 도장
+    if (line && line.who === 'H' && playing) {
+      const p = (t - line.start) / (line.end - line.start);
+      if (/통과(입니다)?\.?$/.test(line.text) && p > 0.85) {
+        const who = /진이( 씨)?, 통과/.test(line.text) ? 'L' : 'R';
+        stamp('통과!', CHAR[who].x, 200, '#27a644', now, now - (p - 0.85) * 3);
+      }
+      if (/말 못 (합니다|해요)/.test(line.text)) stamp('말 못 함', CHAR.H.x, 170, '#eb5757', now, now - p * 3);
+    }
+
+    // 자막 (릴스 모드에선 세로 화면 아래에 크게 따로 그림)
+    if (line && !window.reelMode && !window.noCanvasSub) {
+      g.font = '600 24px "Noto Sans KR"';
+      const rows = wrap(line.text, W - 160);
+      const show = rows.length <= 2 ? rows : (() => { // 긴 대사는 진행률에 따라 두 줄씩
+        const p = (t - line.start) / (line.end - line.start), i = Math.min(rows.length - 2, Math.floor(p * (rows.length - 1)));
+        return rows.slice(Math.max(0, i), Math.max(0, i) + 2);
+      })();
+      g.fillStyle = 'rgba(1,1,2,.78)'; roundRect(60, 668 - show.length * 34, W - 120, show.length * 34 + 16, 10); g.fill();
+      g.fillStyle = '#f7f8f8'; g.textAlign = 'center';
+      show.forEach((r, i) => g.fillText(r, W / 2, 700 - (show.length - i) * 34 + 6));
+    } else if (!playing && t === 0) {
+      g.fillStyle = '#f7f8f8'; g.font = '800 30px "Noto Sans KR"'; g.textAlign = 'center'; g.fillText('재생을 누르세요', W / 2, 140);
+    }
+
+    if (phase === 'intro') drawIntro(pT, C);
+    if (phase === 'outro') drawOutro(pT, C);
+    if (au.duration) { seek.value = Math.round((t / au.duration) * 1000); timeEl.textContent = `${fmt(t)} / ${fmt(au.duration)}`; }
+    if (vT === null) requestAnimationFrame(frame);
+  }
+  au.onended = () => { btn.textContent = '재생'; };
+  await document.fonts.load('800 20px "Noto Sans KR"').catch(() => {});
+  if (!RENDER) requestAnimationFrame(frame); else window.renderReady = true;
+})();
+</script>
+<script>
+(() => {
+  const mq = matchMedia('(max-width:700px)'), cap = document.getElementById('cap'), au = document.getElementById('au');
+  let last;
+  const tick = () => {
+    window.noCanvasSub = mq.matches;
+    if (mq.matches && window._lineAt) {
+      const ln = window._lineAt(au.currentTime);
+      if (ln !== last) {
+        last = ln; cap.textContent = '';
+        if (ln) { const c = window._CHARS[ln.who], b = document.createElement('b'); b.textContent = c.name; b.style.background = c.col; cap.append(b, document.createTextNode(ln.text)); }
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+</script>
+</body>
+</html>
