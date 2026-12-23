@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..'), P = path.join(ROOT, 'data/politician
 const raw = fs.readFileSync(P, 'utf8'), db = JSON.parse(raw);
 const held = fs.existsSync(H) ? JSON.parse(fs.readFileSync(H, 'utf8')) : { _note: '확인 안 돼 화면에서 내린 약력. scripts/hold-bios.js 참고', bios: {} };
 const ok = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/officials.json'), 'utf8')).people.map((p) => p.id));
-const VERIFIED = /\[출처: (국회 OPEN API|기관 누리집|[^\]]*교차확인)/;
+const VERIFIED = /\[출처: (국회 OPEN API|기관 누리집|중앙선거관리위원회 당선인명부|[^\]]*교차확인)/;
 const args = process.argv.slice(2), write = args.includes('--write'), ri = args.indexOf('--restore');
 const ids = ri < 0 ? null : args.slice(ri + 1).filter((a) => !a.startsWith('--'));
 if (ids && !ids.length) { console.error('되돌릴 id 를 적을 것(전체는 all)'); process.exit(1); }

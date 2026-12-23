@@ -123,8 +123,8 @@ function findStaleNumbers(actual) {
 function consistencyChecks(actual) {
   const checks = [
     {
-      name: '시군구 합계 = 226',
-      ok: actual.e26_muni_sum === 226,
+      name: '시군구 합계 = 227',
+      ok: actual.e26_muni_sum === 227,
       value: actual.e26_muni_sum,
     },
     {

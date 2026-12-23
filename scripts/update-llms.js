@@ -88,7 +88,7 @@ function buildReplacements(c) {
     [/경제 지표 \d+종/g, `경제 지표 ${c.economy_indicators}종`],
 
     // 시도
-    [/광역단체장 17명·기초단체장 \d+명/g, `광역단체장 17명·기초단체장 ${c.e26_muni_sum}명`],
+    [/광역단체장 16명·기초단체장 \d+명/g, `광역단체장 16명·기초단체장 ${c.e26_muni_sum}명`],
   ];
 }
 

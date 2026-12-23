@@ -157,7 +157,7 @@
     {
       "@type": "Dataset",
       "name": "한국 정치인 종합 데이터베이스",
-      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 539명 — 행정부 80(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 278(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
+      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 540명 — 행정부 80(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 278(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
       "url": "https://patchkr.com/",
       "creator": { "@id": "https://patchkr.com/#organization" },
       "isAccessibleForFree": true,
@@ -180,7 +180,7 @@
           "addressCountry": "KR"
         }
       },
-      "description": "제9회 전국동시지방선거. 광역단체장 17명·기초단체장 226명·광역의원·기초의원·교육감 17명 동시 선출. 등록 후보자 697명, 5대 공약 등록 필수.",
+      "description": "제9회 전국동시지방선거. 광역단체장 16명·기초단체장 227명·광역의원·기초의원·교육감 16명 동시 선출. 등록 후보자 697명, 5대 공약 등록 필수.",
       "url": "https://patchkr.com/election2026",
       "organizer": {
         "@type": "Organization",
@@ -268,7 +268,7 @@
           "name": "9회 지방선거는 언제인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2026년 6월 3일(수) 오전 6시~오후 6시 전국 동시 실시. 광역단체장 17명, 기초단체장 226명, 광역의원, 기초의원, 교육감 17명을 동시 선출합니다."
+            "text": "2026년 6월 3일(수) 오전 6시~오후 6시 전국 동시 실시. 광역단체장 16명, 기초단체장 227명, 광역의원, 기초의원, 교육감 16명을 동시 선출합니다."
           }
         },
         {
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=39" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=40" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -414,16 +414,16 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <h2 style="margin-top:24px">🏛 인물·국회</h2>
   <ul style="line-height:1.8">
     <li><b>22대 국회의원</b> 299명 — 국회 OPEN API 라이브 (정원 300석) → <a href="https://patchkr.com/group/legislative">입법부</a></li>
-    <li><b>정치인 도감</b> 539명 — 행정부 81 · 지방 277 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
+    <li><b>정치인 도감</b> 540명 — 행정부 81 · 지방 278 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
     <li><b>22대 본회의 통과 법안</b> 1,969건 — 발의자·정당·위원회·분야별 → <a href="https://patchkr.com/bills">법안</a></li>
     <li><b>용어 사전</b> 248개 / 15개 분류 → <a href="https://patchkr.com/glossary">용어</a></li>
   </ul>
 
   <h2 style="margin-top:24px">🗳 선거 기록</h2>
   <ul style="line-height:1.8">
-    <li><b>9회 전국동시지방선거</b> (2026.6.3) — 광역단체장 17·기초단체장 226·교육감 17, 총 4,040석 → <a href="https://patchkr.com/election2026">결과</a></li>
+    <li><b>9회 전국동시지방선거</b> (2026.6.3) — 광역단체장 16·기초단체장 227·교육감 16, 총 4,040석 → <a href="https://patchkr.com/election2026">결과</a></li>
     <li><b>역대 비교</b> — 7·8·9회 지방선거 결과 대조 · 8회 공약 이행 추적 → <a href="https://patchkr.com/election2026">지선 페이지</a></li>
-    <li><b>정치 분포 지도</b> — 17개 시도 + 226개 시군구 → <a href="https://patchkr.com/map">지도</a></li>
+    <li><b>정치 분포 지도</b> — 17개 시도 + 227개 시군구 → <a href="https://patchkr.com/map">지도</a></li>
   </ul>
 
   <h2 style="margin-top:24px">🔗 주요 페이지</h2>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.9</a>
+      <a href="/changelog" id="foot-year">V33.10</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 39;
+const POLITICIANS_VER = 40;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -905,7 +905,7 @@ async function loadExtraPoliticians() {
       HG_NM: p.name_ko,
       HJ_NM: p.name_hj || '',
       ENG_NM: '',
-      POLY_NM: p.party || '무소속',
+      POLY_NM: p.party || '', // 비워 둔 것은 '무소속'이 아니라 당적을 확인하지 않았거나 당적이 없는 직책
       ORIG_NM: p.region || '—',
       CMIT_NM: (p.role || '') + (_expired(p) ? ` · 임기 만료(${p.term_end})` : ''),
       REELE_GBN_NM: p.type_label || '',
@@ -1399,7 +1399,7 @@ function renderMapPage() {
     <div class="group-back" id="back-home">← 조직도</div>
     <div class="map-head">
       <h1>정치 분포 지도</h1>
-      <div class="map-sub">17개 광역단체장의 정당색으로 본 대한민국 (2022~2026 임기). 시도 클릭 → 광역단체장 상세</div>
+      <div class="map-sub">민선 9기(2026.7~2030.6) 시도지사와 시장·군수·구청장의 정당색으로 본 대한민국. 지역을 누르면 단체장 상세</div>
       <div class="map-tabs">
         <button class="map-tab active" data-layer="province">시도 (17)</button>
         <button class="map-tab" data-layer="muni">시군구 (250)</button>
@@ -1497,14 +1497,17 @@ function drawMap(geo, layer) {
   };
   // 광역코드별 특수 별칭 (인천 남구만 미추홀구로 개명)
   const PROV_SPECIFIC_RENAME = {
-    '23': { '남구': '미추홀구' },  // 인천만
+    // 2026-07-01 개편: 동구+중구 내륙→제물포구, 중구 영종→영종구, 서구→서해구·검단구. 지도 경계는 옛 구 그대로라 넓은 쪽 구로 잇고 아래 PRE2026_NOTE 로 알린다
+    '23': { '남구': '미추홀구', '중구': '영종구', '동구': '제물포구', '서구': '서해구' },
   };
   // 광역 자체 변경 (군위군 2023.7.1 경북→대구 편입, geojson 2018 버전이라 옛 코드 유지)
   const CODE_PROV_OVERRIDE = {
-    '37380': '대구',  // 경북 군위군 → 대구광역시 편입
+    '37310': '대구',  // 경북 군위군 → 대구광역시 편입
   };
   // 제주 행정시 → 광역단체장 (제주특별자치도지사)
   const PROV_FALLBACK = new Set(['세종시','제주시','서귀포시']);
+
+  const PRE2026_NOTE = { '중구': '옛 중구 경계. 내륙 쪽은 제물포구', '서구': '옛 서구 경계. 아라뱃길 북쪽은 검단구' };
 
   function muniMatchKey(feature) {
     const code = (feature.properties.code || '').toString();
@@ -1541,11 +1544,11 @@ function drawMap(geo, layer) {
     let key = m.ORIG_NM;
     // role에서 광역 추정 — 정식 명칭(충청북도) 또는 단축형(충북) 모두 매칭
     if (key && !/(^|\s)(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)\s/.test(key)) {
-      const fullRm = (m.MEM_TITLE || m.CMIT_NM || '').match(/(서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|세종특별자치시|경기도|강원특별자치도|강원도|충청북도|충청남도|전북특별자치도|전라북도|전라남도|경상북도|경상남도|제주특별자치도)/);
+      const fullRm = (m.CMIT_NM || m.MEM_TITLE || '').match(/(서울특별시|부산광역시|대구광역시|인천광역시|광주광역시|대전광역시|울산광역시|세종특별자치시|경기도|강원특별자치도|강원도|충청북도|충청남도|전북특별자치도|전라북도|전라남도|경상북도|경상남도|제주특별자치도)/);
       if (fullRm) {
         key = FULL_TO_SHORT_PROV[fullRm[1]] + ' ' + m.ORIG_NM;
       } else {
-        const shortRm = (m.MEM_TITLE || m.CMIT_NM || '').match(/(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)/);
+        const shortRm = (m.CMIT_NM || m.MEM_TITLE || '').match(/(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)/);
         if (shortRm) key = shortRm[1] + ' ' + m.ORIG_NM;
       }
     }
@@ -1608,12 +1611,12 @@ function drawMap(geo, layer) {
         // 표시명: 행정구는 원래 이름 (수원시장안구), 일반 시군구는 광역 + 시군구
         const provName = PROV_BY_CODE[(d.properties.code||'').slice(0,2)] || '';
         const origName = d.properties.name;
-        const dispName = `${provName} ${origName}`.trim();
+        const dispName = provName === '인천' ? key : `${provName} ${origName}`.trim();
         const adminCity = ADMIN_DISTRICT_TO_CITY[origName];
         if (muni) {
           // 행정구는 "모시 시장이 관할" 표시
-          const adminNote = adminCity ? `<br><span style="color:var(--warn);font-size:10px">⚠ 행정구 (자치 X) — ${escapeHtml(adminCity)} 시장이 관할</span>` : '';
-          tip.innerHTML = `<b>${escapeHtml(dispName)}</b><br>${escapeHtml(muni.HG_NM)} (${escapeHtml(muni.POLY_NM)})<br><span style="color:var(--dim);font-size:10px">${escapeHtml(muni.CMIT_NM || muni.ELECT_GBN_NM || '')}</span>${adminNote}`;
+          const adminNote = adminCity ? `<br><span style="color:var(--warn);font-size:10px">⚠ 행정구 (자치 X) — ${escapeHtml(adminCity)} 시장이 관할</span>` : (provName === '인천' && PRE2026_NOTE[origName]) ? `<br><span style="color:var(--dim);font-size:10px">${PRE2026_NOTE[origName]}</span>` : '';
+          tip.innerHTML = `<b>${escapeHtml(dispName)}</b><br>${escapeHtml(muni.HG_NM)}${muni.POLY_NM ? ` (${escapeHtml(muni.POLY_NM)})` : ''}<br><span style="color:var(--dim);font-size:10px">${escapeHtml(muni.CMIT_NM || muni.ELECT_GBN_NM || '')}</span>${adminNote}`;
           tip.style.borderColor = partyColor(muni.POLY_NM);
         } else if (isProvFallback(d)) {
           // 세종·제주: 광역단체장 정보
@@ -1699,24 +1702,27 @@ function drawMap(geo, layer) {
   ctrl.querySelector('[data-act="reset"]').onclick = () => svg.call(zoom.transform, d3.zoomIdentity);
 
   // 범례 갱신
-  renderMapLegend();
+  renderMapLegend(layer);
 }
 
-function renderMapLegend() {
+function renderMapLegend(layer) {
   const legend = document.getElementById('map-legend');
   if (!legend) return;
-  const lgs = state.members.filter(m => m._type === 'local_gov_head');
+  const muni = layer === 'muni';
+  // 광주·전남은 통합특별시장 한 사람이라 이름으로 한 번만 센다. 권한대행처럼 정당이 없는 자리는 세지 않는다
+  const lgs = muni ? state.members.filter(m => m._type === 'local_gov_muni' && m.POLY_NM)
+    : [...new Map(state.members.filter(m => m._type === 'local_gov_head').map(m => [m.HG_NM, m])).values()];
   const byParty = new Map();
   for (const m of lgs) byParty.set(m.POLY_NM, (byParty.get(m.POLY_NM)||0)+1);
   legend.innerHTML = `
-    <h3>범례 — 광역단체장 정당</h3>
+    <h3>범례 — ${muni ? '시장·군수·구청장' : '광역단체장'} 정당</h3>
     ${[...byParty.entries()].sort((a,b) => b[1]-a[1]).map(([p, c]) => `
       <div class="legend-row" data-party="${escapeHtml(p)}" style="cursor:pointer">
         <span class="leg-dot" style="background:${partyColor(p)}"></span>
         <span class="leg-name">${escapeHtml(p)}</span>
         <span class="leg-count">${c}</span>
       </div>`).join('')}
-    <div class="map-foot">데이터: <a href="https://github.com/southkorea/southkorea-maps" target="_blank">southkorea-maps</a> · 2018 기준</div>
+    <div class="map-foot">데이터: <a href="https://github.com/southkorea/southkorea-maps" target="_blank">southkorea-maps</a> · 경계는 2018 기준</div>
   `;
   legend.querySelectorAll('.legend-row').forEach(el => {
     el.addEventListener('click', () => nav(`/party/${encodeURIComponent(el.dataset.party)}`));
@@ -3457,7 +3463,7 @@ function renderElection2026Page() {
         <div class="dash-card col-3 kpi">
           <div class="kpi-label">선출 총 의석</div>
           <div class="kpi-num">${d.total_seats.toLocaleString()}<span class="unit">석</span></div>
-          <div class="kpi-trend">광역 17 · 기초 226 · 지방의원 ~3700 · 교육감 17</div>
+          <div class="kpi-trend">광역 16 · 기초 227 · 지방의원 ~3700 · 교육감 16</div>
         </div>
         <div class="dash-card col-3 kpi">
           <div class="kpi-label">유권자 (추정)</div>
@@ -6622,7 +6628,7 @@ function renderAboutPage() {
         <div class="about-stat"><div class="about-stat-n">780</div><div class="about-stat-l">등록 인물</div></div>
         <div class="about-stat"><div class="about-stat-n">1,969</div><div class="about-stat-l">22대 통과 법안</div></div>
         <div class="about-stat"><div class="about-stat-n">697</div><div class="about-stat-l">9회 지선 후보자</div></div>
-        <div class="about-stat"><div class="about-stat-n">226</div><div class="about-stat-l">시군구 매핑</div></div>
+        <div class="about-stat"><div class="about-stat-n">227</div><div class="about-stat-l">시군구 매핑</div></div>
         <div class="about-stat"><div class="about-stat-n">12</div><div class="about-stat-l">국가 비교</div></div>
         <div class="about-stat"><div class="about-stat-n">11</div><div class="about-stat-l">통합 데이터 출처</div></div>
       </div>
@@ -6687,7 +6693,7 @@ function renderBusinessPage() {
         <ul class="about-ul">
           <li><b>의원 활동 데이터 피드</b> — 발의·표결 일일 업데이트, JSON/CSV API</li>
           <li><b>법안 모니터링</b> — 키워드 기반 알림, 영향 분석 리포트</li>
-          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 539), 학술/언론 활용</li>
+          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 540), 학술/언론 활용</li>
           <li><b>선거 분석 (시즌)</b> — 9회 지선 등 종합 리포트</li>
           <li><b>커스텀 데이터 추출</b> — 특정 시기·정당·위원회 등 맞춤 추출</li>
         </ul>
@@ -7071,6 +7077,11 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.10', date: '2026-12-23', title: '시장·군수·구청장 227명, 9회 지방선거 당선자로 교체', items: [
+    "도감과 정치 분포 지도의 기초단체장을 중앙선거관리위원회 당선인명부 기준으로 모두 바꿨다. 119곳은 사람이 바뀌었거나 새로 생긴 자리다. 정당, 득표율, 후보 등록 때 신고한 학력과 경력을 함께 실었다.",
+    "인천은 7월 1일 개편에 맞춰 제물포구, 영종구, 서해구, 검단구로 고쳤다. 경북 고령군은 군수가 9월 1일 별세해 부군수 권한대행으로 적었다.",
+    "당적을 확인하지 않은 인물에게 '무소속'이라고 표시하던 것을 없앴다."
+  ]},
   { v: 'V33.9', date: '2026-12-23', title: '확인 안 된 도감 약력 비공개', items: [
     "도감 약력을 표본으로 점검했더니 틀린 내용이 많아, 출처를 확인하지 못한 약력을 화면에서 내렸다. 이름, 직책, 정당, 임기는 그대로 보이고 약력 자리에는 '확인 중'으로 표시한다. 이 인물들에게는 위키백과 소개도 붙이지 않는다.",
     "사람이 바뀐 직책에 전임자의 사진과 소개가 남아 보일 수 있던 문제를 고쳤다. 도감 인물의 사진은 본인 문서가 확인된 경우에만 불러온다.",
@@ -9050,14 +9061,14 @@ async function buildMemberCard(memberId) {
           <div style="flex:1">
             <div style="font-size:16px;font-weight:800;letter-spacing:3px;opacity:0.85;margin-bottom:4px">POLITICIAN PROFILE</div>
             <h1 style="font-size:64px;font-weight:900;margin:0;letter-spacing:-2px;line-height:1">${escapeHtml(m.HG_NM)}</h1>
-            <div style="font-size:24px;margin-top:10px;font-weight:700;background:rgba(255,255,255,0.2);display:inline-block;padding:4px 16px;border-radius:20px">${escapeHtml(m.POLY_NM || '무소속')}</div>
+            <div style="font-size:24px;margin-top:10px;font-weight:700;background:rgba(255,255,255,0.2);display:inline-block;padding:4px 16px;border-radius:20px">${escapeHtml(m.POLY_NM || m._type_label || '—')}</div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
           <div style="background:rgba(255,255,255,0.13);border-radius:14px;padding:20px">
             <div style="font-size:13px;opacity:0.8;font-weight:700;letter-spacing:1px;margin-bottom:4px">소속</div>
-            <div style="font-size:22px;font-weight:800">${escapeHtml(m.POLY_NM || '무소속')}</div>
+            <div style="font-size:22px;font-weight:800">${escapeHtml(m.POLY_NM || m._type_label || '—')}</div>
             ${m.REELE_GBN_NM ? `<div style="font-size:14px;opacity:0.75;margin-top:4px">${escapeHtml(m.REELE_GBN_NM)}</div>` : ''}
           </div>
           <div style="background:rgba(255,255,255,0.13);border-radius:14px;padding:20px">
@@ -9263,7 +9274,7 @@ function _triggerDownload(blob, filename) {
 
 function renderDevelopersPage() {
   const endpoints = [
-    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 539명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
+    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 540명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
     { method: 'GET', path: '/api/data/glossary.json', desc: '정치·경제·데이터 용어 사전 248개 (15 카테고리)', example: '/api/data/glossary.json' },
     { method: 'GET', path: '/api/bill', desc: '22대 법안 상세 (국회 OPEN API 프록시)', example: '/api/bill?billId=PRC_X1V5O0G7G3I0L1V5K3P3I8V5M2C3F7' },
     { method: 'GET', path: '/api/law', desc: '국가법령정보 검색 (법령·판례·헌재 결정)', example: '/api/law?target=law&query=공직선거법' },
@@ -11451,7 +11462,7 @@ function renderHome() {
               { href: '/bills', eye: '법안', val: billsCount, lbl: '22대 통과', accent: true, valClass: 'ds-hero-stat-val--brand' },
               { href: '/dex', eye: '인물', val: polCount, lbl: '도감 + 역사', valClass: '' },
               { href: '/economy', eye: '경제', val: '9', lbl: '실시간 지표', valClass: '' },
-              { href: '/map', eye: '지역', val: '17', lbl: '시도 + 226 시군구', valClass: '' },
+              { href: '/map', eye: '지역', val: '17', lbl: '시도 + 227 시군구', valClass: '' },
             ];
             return `<div class="ds-hero-strip">${stats.map(s => `
               <a href="${s.href}" class="ds-hero-stat${s.accent ? ' ds-hero-stat--accent' : ''}">
@@ -12754,7 +12765,7 @@ const ROUTE_META = {
   '/early-voting': { title: '🗳 9회 지선 사전투표 안내 — 5/29·5/30 06:00~18:00', desc: '제9회 전국동시지방선거 사전투표 (2026.5.29~5.30) 안내·체크리스트. 신분증·시간·장소·전국 어디서나·관내관외·7장 투표 색깔별 안내. 후보 공약 미리 비교. 사전투표소 검색 (중앙선관위 통합선거정보).' },
   '/polling': { title: '📍 내 투표소 찾기 — 9회 지선 (6/3 본투표)', desc: '제9회 전국동시지방선거 투표소 안내. 6/3 본투표소 위치는 중앙선관위 ‘내 투표소 찾기’에서 확인. 사전투표소(5/29~30)는 시도·구시군별 이름·장소·주소 검색 + 지도 연결. 출처: 중앙선거관리위원회.' },
   '/committees': { title: '국회 위원회 25개 · 22대 상임위·특별위', desc: '제22대 국회 위원회 25개 (상임 17 + 특별 8). 처리 의안·위원장·간사·소속 의원.' },
-  '/map': { title: '정치 분포 지도 — 17 시도 + 226 시군구 정당색', desc: '대한민국 17개 시도 + 226개 시군구 정당색 인터랙티브 지도. 단체장 정보 클릭 탐색.' },
+  '/map': { title: '정치 분포 지도 — 17 시도 + 227 시군구 정당색', desc: '대한민국 17개 시도 + 227개 시군구 정당색 인터랙티브 지도. 단체장 정보 클릭 탐색.' },
   '/world': { title: '국제 비교 — 12개 민주국가 정치 지표', desc: '12개 민주국가 의원수·여성비율·투표율·민주주의지수·언론자유·청렴도 비교 분석.' },
   '/elections': { title: '역대 지방선거 7·8회 결과 비교', desc: '제7회(2018)·제8회(2022) 전국동시지방선거 시도지사·교육감 결과 정당별 비교.' },
   '/economy': { title: '한국 경제 지표 9종 + 실시간 시세 — 코스피·코스닥·환율·WTI·금·BTC', desc: 'KOSPI·KOSDAQ·USD/KRW 환율·WTI 원유·금·비트코인 실시간 시세 (TradingView 약 15분 지연) + 한국은행 ECOS 9개 지표 시계열. 기준금리·CPI·실업률·GDP·수출·가계부채. S&P AA·Moody Aa2·Fitch AA- 국가 신용등급. 정부별 임기 평균.' },
@@ -12782,7 +12793,7 @@ const ROUTE_META = {
   '/group/legislative': { title: '입법부 — 22대 국회의원 299명 (정당별·위원회별)', desc: '제22대 국회의원 299명 전원 명단. 국회 OpenAPI 라이브 fetch. 정당별 분포·지역구·위원회·직책 (의장단·위원장·간사).' },
   '/group/executive': { title: '행정부 — 대통령·총리·17부처 장관', desc: '대통령·국무총리·17개 부처 장관 및 차관·외청장·헌법기관장 종합.' },
   '/group/judicial': { title: '사법부 — 대법관·헌법재판관·검찰', desc: '대법원장·대법관·헌법재판관·검찰총장 등 사법부 핵심 인사 종합.' },
-  '/group/local': { title: '지방 — 광역·기초단체장·교육감', desc: '17개 광역단체장·226개 기초단체장·17개 교육감 정보.' },
+  '/group/local': { title: '지방 — 광역·기초단체장·교육감', desc: '16개 광역단체장·227개 기초단체장·교육감 정보.' },
   '/group/historical': { title: '역사 — 역대 대통령·총리·정당대표', desc: '역대 대한민국 대통령·국무총리·정당대표·사법부 수장 종합.' },
 };
 
