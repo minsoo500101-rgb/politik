@@ -54,6 +54,7 @@ data.people.forEach((p, i) => {
     seenIds.add(p.id);
   }
   if (p.career) withCareer++;
+  if (p.career && !/\[출처:/.test(p.career)) err(`${p.id} ${p.name_ko}: 출처 없는 약력 — hold-bios.js 로 보류하거나 출처를 붙일 것`);
   // 이름만 같은 북한 인사·가수·역사 인물 약력이 시장·군수에게 붙어 있었다(2026-12-23, 13건)
   if (/조선민주주의|조선로동당|국제주의자|미국의 가수|판소리 명창/.test((p.career || '').slice(0, 200))) err(`${p.id} ${p.name_ko}: 다른 사람의 약력으로 보임`);
 });

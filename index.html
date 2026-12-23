@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#111827">
 <meta property="og:type" content="website">
 <meta property="og:title" content="대한민국 패치노트 — 22대 법안 1,969건 · 곧 시행되는 법령 · 정치인 약 780명">
-<meta property="og:description" content="국회·법령·인물·선거·경제 공공데이터 — 22대 통과 법안 1,969건 · 정치인 약 780명 약력·표결 · 환율·코스피 실시간 · 한국 구글 트렌드. 무료.">
+<meta property="og:description" content="국회·법령·인물·선거·경제 공공데이터 — 22대 통과 법안 1,969건 · 정치인 약 780명 인물 정보·표결 · 환율·코스피 실시간 · 한국 구글 트렌드. 무료.">
 <meta property="og:url" content="https://patchkr.com/">
 <meta property="og:image" content="https://patchkr.com/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -260,7 +260,7 @@
           "name": "대한민국 패치노트는 어떤 사이트인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "한국 정치·경제·선거 종합 데이터 플랫폼입니다. 22대 국회 통과 법안 1,969건, 정치인 약 780명 약력·표결, 9회 지방선거(2026.6.3) 697명 후보자 5대 공약, 한국 경제 지표 9종 라이브, 용어 사전 248개 등을 무료로 제공합니다."
+            "text": "한국 정치·경제·선거 종합 데이터 플랫폼입니다. 22대 국회 통과 법안 1,969건, 정치인 약 780명 인물 정보·표결, 9회 지방선거(2026.6.3) 697명 후보자 5대 공약, 한국 경제 지표 9종 라이브, 용어 사전 248개 등을 무료로 제공합니다."
           }
         },
         {
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=37" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=39" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.8</a>
+      <a href="/changelog" id="foot-year">V33.9</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -636,7 +636,7 @@ const SVC = {
 const ASSEMBLY_AGE = 22;
 const CACHE_KEY_MEMBERS = 'politik:members:v2';
 const CACHE_KEY_BILLS   = 'politik:bills:v2';
-const CACHE_KEY_PHOTOS  = 'politik:photos:v4'; // V31.78 — 동명이인 사진·약력 캐시 무효화
+const CACHE_KEY_PHOTOS  = 'politik:photos:v5'; // V33.9 — 항목마다 조회어(q)를 함께 저장. 직책 id 가 같아도 사람이 바뀌면 옛 사진을 버린다
 const CACHE_KEY_WIKIMAP = 'politik:wikimap:v1';
 const BOOKMARKS_KEY     = 'patchkr:bookmarks:v1';
 const STANCES_KEY       = 'patchkr:stances:v1';
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 37;
+const POLITICIANS_VER = 39;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -920,6 +920,8 @@ async function loadExtraPoliticians() {
       _type_label: p.type_label,
       _group: p.group || 'extra',
       _wiki: p.wiki,
+      _dex: true,
+      _bioHold: !p.career, // V33.9 — 확인된 약력이 없는 도감 인물. 위키백과 소개도 붙이지 않는다
     }));
   } catch { return []; }
 }
@@ -1249,16 +1251,20 @@ function bioMatchesPerson(bio, member) {
   return true;
 }
 
+const photoQuery = (m) => m._dex ? (m._wiki || '') : (m._wiki || WIKI_OVERRIDES[m.HG_NM] || m.HG_NM);
+
 async function ensurePhoto(member) {
   // 이제 사진뿐 아니라 위키 요약·본문도 같이 캐시 (`bio`로 통합)
   if (!member?.MONA_CD || !member?.HG_NM) return null;
+  const wikiQuery = photoQuery(member);
+  // 도감 인물은 확인된 문서 제목이 있을 때만 조회한다. 이름만으로 찾으면 동명이인 사진이 붙는다
+  if (!wikiQuery) { const none = { miss: true, q: '', t: Date.now() }; state.photos.set(member.MONA_CD, none); return none; }
   const existing = state.photos.get(member.MONA_CD);
-  if (existing && (existing.extract != null || existing.miss)) return existing;
-  const wikiQuery = member._wiki || WIKI_OVERRIDES[member.HG_NM] || member.HG_NM;
+  if (existing && existing.q === wikiQuery && (existing.extract != null || existing.miss)) return existing;
   let r = await findBio(wikiQuery);
   // 동명이인 문서면 폐기 — 잘못된 사진·약력을 붙이느니 비워 두는 편이 낫다
   if (r && !bioMatchesPerson(r, member)) r = null;
-  const entry = r ? { ...r, t: Date.now() } : { miss: true, t: Date.now() };
+  const entry = r ? { ...r, q: wikiQuery, t: Date.now() } : { miss: true, q: wikiQuery, t: Date.now() };
   state.photos.set(member.MONA_CD, entry);
   clearTimeout(savePhotoCache._t);
   savePhotoCache._t = setTimeout(savePhotoCache, 1500);
@@ -6841,7 +6847,7 @@ function renderDexBody() {
 
   // 통계
   const total = sorted.length;
-  const withCareer = sorted.filter(m => m.MEM_TITLE && m.MEM_TITLE.length > 30).length;
+  const withCareer = sorted.filter(m => !m._bioHold && m.MEM_TITLE && m.MEM_TITLE.length > 30).length;
   const collected = (withCareer / total * 100).toFixed(1);
   const groupCounts = sorted.reduce((acc, m) => {
     const g = groupOf(m);
@@ -6879,7 +6885,7 @@ function renderDexBody() {
       </div>
       <div class="dex-stat-card">
         <div class="dex-stat-big" style="color:var(--ok)">${collected}<span style="font-size:18px;color:var(--dim)">%</span></div>
-        <div class="dex-stat-l">도감 등록률<br><span style="color:var(--dim);font-size:11px">career 보유 ${withCareer}명</span></div>
+        <div class="dex-stat-l">약력 공개 비율<br><span style="color:var(--dim);font-size:11px">확인된 ${withCareer}명 · 나머지 확인 중</span></div>
       </div>
       <div class="dex-stat-card">
         <div class="dex-stat-mini">
@@ -7006,7 +7012,7 @@ function renderDexCard(m, group) {
   const avatar = (photo?.thumb)
     ? `<img src="${escapeHtml(photo.thumb)}" loading="lazy" alt="${escapeHtml(m.HG_NM)}">`
     : `<span class="dex-initial">${escapeHtml(initial)}</span>`;
-  const hasCareer = m.MEM_TITLE && m.MEM_TITLE.length > 30;
+  const hasCareer = !m._bioHold && m.MEM_TITLE && m.MEM_TITLE.length > 30;
   const score = computeMpScore(m.HG_NM); // null if not MP or no activity
   const groupIcon = { legislative: '🏛', executive: '🏢', judicial: '⚖', local: '🌏', historical: '📜' }[group];
 
@@ -7034,7 +7040,7 @@ function renderDexCard(m, group) {
   // 그룹별 하단 정보
   let footInfo = '';
   if (group === 'historical') {
-    const range = (m.MEM_TITLE || '').match(/(\d{4})\s*[~\-]\s*(\d{4})?/);
+    const range = (m.MEM_TITLE || '').match(/임기: (\d{4})[\d-]* ~ (\d{4})?/) || (m.MEM_TITLE || '').match(/(\d{4})\s*[~\-]\s*(\d{4})?/);
     if (range) footInfo = `<span class="dex-foot-info">${range[1]}~${range[2] || ''}</span>`;
   } else if (group === 'judicial' || group === 'executive' || group === 'local') {
     // term_start 정보 표시
@@ -7055,7 +7061,7 @@ function renderDexCard(m, group) {
       </div>
       <div class="dex-card-foot">
         <span class="dex-group-tag">${groupIcon} ${{ legislative:'입법', executive:'행정', judicial:'사법', local:'지방', historical:'역사' }[group]}</span>
-        ${footInfo || (hasCareer ? `<span class="dex-check" title="career 등록 완료">✓</span>` : `<span class="dex-question" title="career 미등록">?</span>`)}
+        ${footInfo || (hasCareer ? `<span class="dex-check" title="약력 확인됨">✓</span>` : `<span class="dex-question" title="약력 확인 중">?</span>`)}
       </div>
     </div>
   `;
@@ -7065,6 +7071,11 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.9', date: '2026-12-23', title: '확인 안 된 도감 약력 비공개', items: [
+    "도감 약력을 표본으로 점검했더니 틀린 내용이 많아, 출처를 확인하지 못한 약력을 화면에서 내렸다. 이름, 직책, 정당, 임기는 그대로 보이고 약력 자리에는 '확인 중'으로 표시한다. 이 인물들에게는 위키백과 소개도 붙이지 않는다.",
+    "사람이 바뀐 직책에 전임자의 사진과 소개가 남아 보일 수 있던 문제를 고쳤다. 도감 인물의 사진은 본인 문서가 확인된 경우에만 불러온다.",
+    "국회의원, 국무총리·장관, 기관장, 시도지사 등 공식 자료나 출처를 확인한 약력은 계속 볼 수 있다. 나머지는 확인을 마치는 대로 다시 공개한다."
+  ]},
   { v: 'V33.8', date: '2026-12-23', title: '장관·기관장·시도지사 명단 페이지', items: [
     "현직을 확인한 국무총리·장관 21명(patchkr.com/cabinet.html), 기관장 29명(agency-heads.html), 시도지사 16명(governors.html)의 명단 페이지를 만들었다. 임기 시작일과 약력, 사람마다 확인에 쓴 출처를 적었다.",
     "도감에 있는 시도지사의 약력도 확인한 내용으로 바꾸고, 중앙선관위 당선인명부의 최종 득표율을 명단에 넣었다."
@@ -9780,7 +9791,7 @@ function extractFromCareer(careerText) {
 
 function renderInsightsPage() {
   const people = state.members || [];
-  const peopleWithCareer = people.filter(p => p.MEM_TITLE && p.MEM_TITLE.length > 30);
+  const peopleWithCareer = people.filter(p => !p._bioHold && p.MEM_TITLE && p.MEM_TITLE.length > 30);
   // career 통합 (MEM_TITLE에 career 들어가 있음)
   const careerOf = p => p.MEM_TITLE || '';
 
@@ -12449,8 +12460,8 @@ function renderDetail(id) {
   ` : '';
 
   const bg = (photo && photo.thumb) ? `<div class="d-hero-bg" style="background-image:url('${escapeHtml(photo.thumb)}')"></div><div class="d-hero-overlay"></div>` : '';
-  const wikiExtract = (photo && photo.extract) ? photo.extract : '';
-  const wikiDesc = (photo && photo.description) ? photo.description : '';
+  const wikiExtract = (!m._dex && photo && photo.extract) ? photo.extract : '';
+  const wikiDesc = (!m._dex && photo && photo.description) ? photo.description : '';
   const wikiUrl = safeWikiUrl(photo && photo.url, m._wiki || m.HG_NM);
 
   return `
@@ -12501,7 +12512,12 @@ function renderDetail(id) {
             ${m.SECRETARY2 ? `<div class="d-row"><span class="k">비서</span><span class="v">${escapeHtml(m.SECRETARY2)}</span></div>` : ''}
           </div>
         </div>` : ''}
-        ${(wikiExtract || (m.MEM_TITLE && m.MEM_TITLE.length > 5)) ? `
+        ${m._bioHold ? `
+        <div class="d-section">
+          <h2>약력 <span style="font-size:12px;font-weight:400;color:var(--dim)">확인 중</span></h2>
+          <div class="d-career">${escapeHtml(m.MEM_TITLE || '')}</div>
+          <p style="color:var(--dim);font-size:12.5px;margin:10px 0 0">출생, 학력, 경력은 출처를 확인하고 있어 싣지 않았습니다. 확인을 마치면 공개합니다.</p>
+        </div>` : (wikiExtract || (m.MEM_TITLE && m.MEM_TITLE.length > 5)) ? `
         <div class="d-section">
           <h2>약력 · 소개</h2>
           ${wikiExtract ? `<div class="d-bio-intro">${escapeHtml(wikiExtract)}</div>` : ''}
@@ -14717,6 +14733,8 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
       return true;
     });
     state.members = [...filteredExtras, ...members];
+    // 저장된 사진이 지금 그 자리에 있는 사람의 것이 아니면 버린다
+    for (const m of state.members) { const c = state.photos.get(m.MONA_CD); if (c && c.q !== photoQuery(m)) state.photos.delete(m.MONA_CD); }
     const _statTotal = document.getElementById('stat-total');
     if (_statTotal) _statTotal.textContent = data.length;
     const _lastSync = document.getElementById('last-sync');

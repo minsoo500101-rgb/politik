@@ -41,6 +41,7 @@ const careers = {
   'kr.pm.44': '1957년 경상남도 창원 출생. 성균관대학교 법학과 졸업.\n검사 출신. 서울중앙지검 공안2부장·법무부 장관 (2013-2015) 역임.\n박근혜 정부 국무총리 (44대, 2015.6-2017.5). 박근혜 대통령 탄핵 후 대통령 권한대행. 자유한국당 대표·미래통합당 대표 역임.',
 };
 
+console.error('❌ 폐지(V33.9): 출처 없는 약력을 채우던 스크립트. data/officials.json 에 출처와 함께 넣고 apply-officials.js 를 쓸 것.'); process.exit(1);
 const filePath = path.join(__dirname, '..', 'data', 'politicians.json');
 const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
 

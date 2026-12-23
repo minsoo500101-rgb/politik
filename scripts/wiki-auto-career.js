@@ -93,6 +93,8 @@ async function main() {
 
   const props = loadProps();
   const known = new Set(props.items.map(x => x.id)); // 대기·거절된 사람은 다시 제안하지 않는다(거절은 rejected 로 남는다)
+  // 확인 안 돼 내린 약력(V33.9)은 대부분 위키백과에서 온 것이라 같은 글을 다시 제안하지 않는다
+  try { Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'held-bios.json'), 'utf8')).bios).forEach(id => known.add(id)); } catch {}
   let candidates = data.people.filter(p =>
     !known.has(p.id) &&
     p.name_ko &&

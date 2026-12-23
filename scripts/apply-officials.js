@@ -14,7 +14,9 @@ for (const o of off) {
   if (!p) { const [type, type_label, group] = TYPE[o.kind]; p = { id: o.id, type, type_label, group }; const last = db.people.map((x) => x.type).lastIndexOf(type); db.people.splice(last + 1, 0, p); }
   const before = JSON.stringify(p), same = p.name_ko === o.name;
   p.name_ko = o.name; p.role = o.role;
-  if (!same) { delete p.wiki; delete p.name_hj; }
+  if (!same) delete p.name_hj;
+  // 본인 문서인지 확인한 제목만 쓴다(사진용). 없으면 이름으로 찾지 않는다
+  if (o.wiki) p.wiki = o.wiki; else delete p.wiki;
   if (o.party) p.party = o.party; else delete p.party;
   if (o.term_start) p.term_start = o.term_start; else delete p.term_start;
   if (o.kind !== 'governor') { if (o.term_end) p.term_end = o.term_end; else delete p.term_end; }
