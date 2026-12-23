@@ -31,6 +31,8 @@ jobs:
           python build_law_pages.py
           python build_law_hot.py
           python build_risk.py
+          # 내각·기관장·시도지사 명단 — data/officials.json 에서. 내용이 같으면 파일을 건드리지 않는다
+          node scripts/build-official-pages.js
           python build_sitemap.py
           # 의원 299명 정적 페이지 — 발의 건수가 날마다 바뀌어 매일 돌리면 커밋이 300개씩 쌓인다. 월요일(KST)과 수동 실행 때만.
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Seoul date +%u)" = "1" ]; }; then
