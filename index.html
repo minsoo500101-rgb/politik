@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=33" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=34" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.4</a>
+      <a href="/changelog" id="foot-year">V33.5</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 33;
+const POLITICIANS_VER = 34;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -7065,6 +7065,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.5', date: '2026-12-23', title: '도감에서 다른 사람의 약력 13건 삭제', items: [
+    "이름만 같은 다른 사람의 약력이나 관계없는 글이 붙어 있던 13명(이천시장, 부여군수, 보령시장, 무안군수, 함평군수, 보은군수, 인천 중구청장, 울산 남구청장·북구청장, 제주 교육감, 전남도의회 의장, 고용노동부·과학기술정보통신부 차관)의 약력을 지웠다. 확인된 자료가 생길 때까지 비워 둔다.",
+    "부산시 교육감 보궐선거의 사유(전임자 당선무효)와 이재명 대통령의 20대 대선 득표율(47.83%)을 바로잡았다."
+  ]},
   { v: 'V33.4', date: '2026-12-23', title: '6·3 지방선거 결과 바로잡음', items: [
     "울산시장의 소속 정당을 국민의힘으로 잘못 적어 광역단체장 집계가 민주당 11, 국민의힘 5로 나가고 있었다. 더불어민주당이 맞고, 집계는 민주당 12, 국민의힘 4다. 결과 페이지와 분석 기사, 도감을 모두 고쳤다.",
     "충북도지사와 충남도지사의 이름이 서로 바뀌어 있었다. 충북은 신용한, 충남은 박수현이다. 광역단체장 전원을 중앙선관위 후보자 자료와 다시 대조했다."
