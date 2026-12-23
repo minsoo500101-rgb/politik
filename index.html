@@ -440,7 +440,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <p style="font-size:13px;color:#6b7280;margin-top:30px;padding-top:20px;border-top:1px solid #e5e7eb">
     <b>출처</b>: 국회 OPEN API · 중앙선거관리위원회(data.go.kr) · 한국은행 ECOS · 법제처 국가법령정보 · 통계청 · 위키미디어 · IPU Parline · EIU · RSF · TI · OECD<br>
     <b>라이선스</b>: 공공누리 1유형 · CC BY-SA 4.0(위키) · MIT(사이트 코드)<br>
-    <b>AI 친화</b>: <a href="https://patchkr.com/llms.txt">/llms.txt</a> · <a href="https://patchkr.com/llms-full.txt">/llms-full.txt</a> · <a href="https://patchkr.com/sitemap.xml">/sitemap.xml</a> (131 URL)<br>
+    <b>AI 친화</b>: <a href="https://patchkr.com/llms.txt">/llms.txt</a> · <a href="https://patchkr.com/llms-full.txt">/llms-full.txt</a> · <a href="https://patchkr.com/mp.html">22대 국회의원 명단</a> · <a href="https://patchkr.com/sitemap.xml">/sitemap.xml</a> (131 URL)<br>
     <b>운영</b>: 한양텍(HYT) · 대표 차민수 · 사업자등록번호 555-46-01185 · 본 사이트는 특정 정당·후보를 지지하거나 반대하지 않으며, 정보 제공용입니다.
   </p>
 </div>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.2</a>
+      <a href="/changelog" id="foot-year">V33.3</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -7065,6 +7065,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.3', date: '2026-12-23', title: '의원 299명 개별 페이지 · 검색 색인 정리', items: [
+    "현역 국회의원 299명의 페이지를 따로 만들었다(patchkr.com/mp.html). 대표발의 법안과 처리 결과, 많이 낸 분야, 함께 발의한 의원, 약력을 볼 수 있다. 국회 OPEN API의 22대 발의 법률안 전체를 의원 고유 코드로 나눴고 매주 갱신한다.",
+    "검색엔진에 알리는 주소 목록에서 홈과 같은 내용으로 보이던 앱 화면 258개를 뺐다. 화면은 전과 같이 쓸 수 있다."
+  ]},
   { v: 'V33.2', date: '2026-12-23', title: '대학별 표결 지도 · 기사 6편 · 재판 트래커 갱신', items: [
     '대학 학생총회의 탄핵소추 규탄 표결을 지도로 정리하고 기사 5편과 재판 트래커를 갱신했다.'
   ]},
@@ -12819,6 +12823,9 @@ function updateMeta() {
   const path = currentPath();
   const search = location.search || '';
   const fullUrl = 'https://patchkr.com' + path + search;
+  // 현역 의원은 본문이 담긴 정적 페이지(/mp/<코드>.html)가 대표 주소다 — scripts/build-mp-pages.js
+  const mpCode = (path.match(/^\/m\/([0-9A-Z]{6,10})$/) || [])[1];
+  const canonUrl = mpCode ? `https://patchkr.com/mp/${mpCode}.html` : fullUrl;
 
   // 1) 메타 정보 결정 — 정적 맵 우선, 그 다음 동적, 마지막 폴백
   let meta = ROUTE_META[path];
@@ -12836,7 +12843,7 @@ function updateMeta() {
   _setMetaContent('meta[property="og:url"]', fullUrl);
   _setMetaContent('meta[name="twitter:title"]', fullTitle);
   _setMetaContent('meta[name="twitter:description"]', desc);
-  _setLinkHref('link[rel="canonical"]', fullUrl);
+  _setLinkHref('link[rel="canonical"]', canonUrl);
 }
 
 // V29.9 — 사전투표소 찾기 (/polling) — data.go.kr 중앙선관위 사전투표소 API

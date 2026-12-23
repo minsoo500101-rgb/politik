@@ -39,7 +39,7 @@ function glueDates(html) {
   return head + parts.join('');
 }
 
-const dirs = ['.', 'law', 'law-radar'];
+const dirs = ['.', 'law', 'law-radar', 'mp'];
 let changed = 0, total = 0, glued = 0;
 for (const d of dirs) {
   const dir = path.join(ROOT, d);

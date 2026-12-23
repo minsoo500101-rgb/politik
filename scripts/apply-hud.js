@@ -29,7 +29,7 @@ const SKIP = new Set(['eye.html']);
 
 function* walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory()) { if (dir === ROOT && !['law', 'law-radar', 'history', 'en'].includes(e.name)) continue; yield* walk(path.join(dir, e.name)); }
+    if (e.isDirectory()) { if (dir === ROOT && !['law', 'law-radar', 'history', 'en', 'mp'].includes(e.name)) continue; yield* walk(path.join(dir, e.name)); }
     else if (e.name.endsWith('.html')) yield path.join(dir, e.name);
   }
 }

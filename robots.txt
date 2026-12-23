@@ -128,6 +128,8 @@ Allow: /
 # 사이트맵 + LLM 안내 (Anthropic llmstxt.org 제안 표준)
 # ============================================================
 Sitemap: https://patchkr.com/sitemap.xml
+# 22대 국회의원 정적 페이지(scripts/build-mp-pages.js) — 서치콘솔에서 따로 집계하려고 나눴다
+Sitemap: https://patchkr.com/sitemap-mp.xml
 # 법령 개별 페이지(/law/*)는 vercel.json 이 noindex 로 내보내므로 sitemap-law.xml 을 선언하지 않는다.
 # 색인을 열 때는 vercel.json 의 noindex 를 지우고 여기에 선언을 다시 넣는다(둘은 같이 바꾼다).
 

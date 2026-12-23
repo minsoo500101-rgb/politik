@@ -260,7 +260,7 @@ try {
 try {
   const crypto = require('crypto');
   const pick = (d, n) => { const dir = path.join(ROOT, d); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.html')).slice(0, n).map((x) => path.join(d, x)) : []; };
-  const files = [...pick('.', Infinity), ...pick('law-radar', Infinity), ...pick('law', 60)];
+  const files = [...pick('.', Infinity), ...pick('law-radar', Infinity), ...pick('mp', Infinity), ...pick('law', 60)];
   const missing = new Set(); const dup = new Map();
   for (const f of files) {
     const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -283,7 +283,7 @@ try {
   const css = fs.readFileSync(path.join(ROOT, 'assets/ko-type.css'), 'utf8').trim();
   const want = `<style id="ko-type">${css}</style>`;
   const pick = (d, n) => { const dir = path.join(ROOT, d); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.html')).slice(0, n).map((x) => path.join(d, x)) : []; };
-  const files = [...pick('.', Infinity), ...pick('law-radar', Infinity), ...pick('law', 40)];
+  const files = [...pick('.', Infinity), ...pick('law-radar', Infinity), ...pick('mp', Infinity), ...pick('law', 40)];
   const miss = files.filter((f) => { const h = fs.readFileSync(path.join(ROOT, f), 'utf8'); return h.includes('</head>') && !h.includes(want); });
   if (miss.length) err(`한국어 줄바꿈 블록 없음·구버전 ${miss.length}개: ${miss.slice(0, 5).join(', ')} — node scripts/apply-ko-type.js`);
   else ok(`한국어 줄바꿈 블록 ${files.length}개 페이지 일치`);
@@ -298,7 +298,7 @@ try {
   const jv = hh('assets/hud.js');
   const has = (t) => t.includes(want) && t.includes(`/assets/hud.js?v=${jv}`);
   const ls = (d) => { const dir = path.join(ROOT, d); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith('.html')).map((x) => path.join(d, x)) : []; };
-  const core = [...ls('.'), ...ls('law-radar')].filter((x) => path.basename(x) !== 'eye.html');
+  const core = [...ls('.'), ...ls('law-radar'), ...ls('mp')].filter((x) => path.basename(x) !== 'eye.html');
   const miss = core.filter((x) => !has(fs.readFileSync(path.join(ROOT, x), 'utf8')));
   const lawMiss = ls('law').slice(0, 40).filter((x) => !has(fs.readFileSync(path.join(ROOT, x), 'utf8'))).length;
   if (miss.length) err(`HUD 테마 블록 없음·구버전 ${miss.length}쪽: ${miss.slice(0, 5).join(', ')} — node scripts/apply-hud.js`);

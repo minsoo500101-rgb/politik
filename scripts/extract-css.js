@@ -27,14 +27,14 @@ const OUT = path.join(ROOT, 'assets/css');
 const h8 = (s) => crypto.createHash('sha1').update(String(s).replace(/\r\n/g, '\n')).digest('hex').slice(0, 8);
 
 const files = [];
-for (const d of ['.', 'law-radar', 'law']) {
+for (const d of ['.', 'law-radar', 'law', 'mp']) {
   const dir = path.join(ROOT, d);
   if (!fs.existsSync(dir)) continue;
   for (const f of fs.readdirSync(dir)) if (f.endsWith('.html')) files.push(d === '.' ? f : `${d}/${f}`);
 }
 const STYLE_RE = /<style([^>]*)>([\s\S]*?)<\/style>/g;
 const idOf = (attr) => (attr.match(/id="([^"]+)"/) || [])[1] || '';
-const group = (f) => (f.startsWith('law/') ? 'law' : f.startsWith('law-radar') || f === 'law-radar.html' ? 'radar' : 'page');
+const group = (f) => (f.startsWith('law/') ? 'law' : f.startsWith('mp') ? 'mp' : f.startsWith('law-radar') || f === 'law-radar.html' ? 'radar' : 'page');
 
 // 1) 홈 앱 CSS — index.html 의 큰 블록
 let appChanged = false;

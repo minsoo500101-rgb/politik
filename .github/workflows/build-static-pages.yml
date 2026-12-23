@@ -32,6 +32,10 @@ jobs:
           python build_law_hot.py
           python build_risk.py
           python build_sitemap.py
+          # 의원 299명 정적 페이지 — 발의 건수가 날마다 바뀌어 매일 돌리면 커밋이 300개씩 쌓인다. 월요일(KST)과 수동 실행 때만.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Seoul date +%u)" = "1" ]; }; then
+            node scripts/build-mp-pages.js || echo "::warning::build-mp-pages.js 실패 — 기존 의원 페이지 유지"
+          fi
           # 생성기는 스타일을 인라인으로 쓴다 — 공통 블록은 assets/css/ 로 빼서 링크로 바꾼다(UI 개편 1단계).
           # 이 단계가 빠지면 법령 4,930쪽에 같은 CSS가 다시 각각 들어간다.
           node scripts/extract-css.js
@@ -42,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A *.html sitemap.xml sitemap-law.xml law/ assets/css/ assets/app.css
+          git add -A *.html sitemap.xml sitemap-law.xml sitemap-mp.xml law/ mp/ assets/css/ assets/app.css
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
