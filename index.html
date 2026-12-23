@@ -157,7 +157,7 @@
     {
       "@type": "Dataset",
       "name": "한국 정치인 종합 데이터베이스",
-      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 537명 — 행정부 80(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 278(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
+      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 538명 — 행정부 80(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 278(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
       "url": "https://patchkr.com/",
       "creator": { "@id": "https://patchkr.com/#organization" },
       "isAccessibleForFree": true,
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=34" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=35" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -382,7 +382,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <h2 style="margin-top:24px">📂 최근 분석·기록</h2>
   <p style="color:#374151">1차 자료를 직접 확인해 작성한 기사 <b>106편</b>. 사실과 주장을 구분하고, 확인하지 못한 것은 본문에 그대로 적습니다.</p>
   <ul style="line-height:1.8">
-    <li><a href="https://patchkr.com/university-student-votes-impeachment-map-dec-2026.html"><b>대학별 '대법원장 탄핵소추 규탄' 표결 지도…11개 대학 총회 12건 가결</b></a> <span style="color:#6b7280">2026-12-23 · 🗺️ 데이터 지도 · 대학 학생총회 표결</span><br><span style="color:#374151">조희대 대법원장 탄핵소추를 규탄하는 결의안을 표결한 대학 학생총회를 지도와 표로 정리했다. 12월 23일 오후 2시 50분 기준 가결 12건, 예정·진행 중 30곳, 무산 1곳이다.…</span></li>
+    <li><a href="https://patchkr.com/university-student-votes-impeachment-map-dec-2026.html"><b>대학별 '대법원장 탄핵소추 규탄' 표결 지도…11개 대학 총회 12건 가결</b></a> <span style="color:#6b7280">2026-12-23 · 🗺️ 사회·재난 · 대학 학생총회 표결 지도</span><br><span style="color:#374151">조희대 대법원장 탄핵소추를 규탄하는 결의안을 표결한 대학 학생총회를 지도와 표로 정리했다. 12월 23일 오후 2시 50분 기준 가결 12건, 예정·진행 중 30곳, 무산 1곳이다.…</span></li>
     <li><a href="https://patchkr.com/seocheon-earthquake-m36-dec-22-2026.html"><b>충남 서천 규모 3.6 지진, 최대진도 Ⅴ…재난문자 188곳에 나눠 발송</b></a> <span style="color:#6b7280">2026-12-23 · 🌏 사회·재난 · 충남 서천 지진</span><br><span style="color:#374151">12월 22일 오후 11시 58분 24초 충남 서천군 동쪽 9km 지역에서 규모 3.6 지진이 났다. 기상청은 처음 4.2로 추정해 알린 뒤 약 4분 만에 3.6으로 고쳤다. 행정안전부는 중앙재난안전대책본부 비상 1단계를 가동했다. 23일 오전 6시 기준 인명·시설 피해는 잠정 집계상 없다.…</span></li>
     <li><a href="https://patchkr.com/korea-us-summit-mar-a-lago-dec-18-2026.html"><b>마러라고 한미 정상회담, 핵잠 협의 가속 요청…트럼프는 무역적자·주한미군 철수 거론</b></a> <span style="color:#6b7280">2026-12-23 · 🛡️ 안보·외교 · 한미 정상회담</span><br><span style="color:#374151">이재명 대통령과 트럼프 미국 대통령이 12월 18일(현지시간) 플로리다주 마러라고에서 약 2시간 만났다. 공동선언이나 합의문은 없었다. 청와대는 핵추진잠수함 등 안보 협의를 다시 본격화하기로 했다고 밝혔다. 트럼프 대통령은 공개 발언에서 무역적자를 문제 삼으며 해결되지 않으면 미군이 떠나야 할 것이라고 …</span></li>
     <li><a href="https://patchkr.com/economic-policy-direction-2027-livelihood-50tn-dec-22-2026.html"><b>2027년 경제정책방향: 일자리·서민금융·주거에 50조원…정부 성장률 전망 3.9%</b></a> <span style="color:#6b7280">2026-12-23 · 🧭 경제·산업 · 2027년 경제정책방향</span><br><span style="color:#374151">정부가 12월 22일 2027년 경제정책방향을 발표했다. 일자리·서민금융·주거를 묶은 3대 민생 프로젝트에 재정 약 50조원을 쓴다. 올해보다 16조원 많다. 내년 성장률은 3.9%, 소비자물가 상승률은 2.4%로 전망했다. 100만원 저리 대출, 월세 지원 확대처럼 생활과 닿는 항목과 시행 시기를 정리…</span></li>
@@ -414,7 +414,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <h2 style="margin-top:24px">🏛 인물·국회</h2>
   <ul style="line-height:1.8">
     <li><b>22대 국회의원</b> 299명 — 국회 OPEN API 라이브 (정원 300석) → <a href="https://patchkr.com/group/legislative">입법부</a></li>
-    <li><b>정치인 도감</b> 537명 — 행정부 79 · 지방 277 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
+    <li><b>정치인 도감</b> 538명 — 행정부 80 · 지방 277 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
     <li><b>22대 본회의 통과 법안</b> 1,969건 — 발의자·정당·위원회·분야별 → <a href="https://patchkr.com/bills">법안</a></li>
     <li><b>용어 사전</b> 248개 / 15개 분류 → <a href="https://patchkr.com/glossary">용어</a></li>
   </ul>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.5</a>
+      <a href="/changelog" id="foot-year">V33.6</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 34;
+const POLITICIANS_VER = 35;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -1347,7 +1347,7 @@ const TYPE_GROUP_LABEL = {
   minister: '17개 부처 장관',
   vice_minister: '부처 차관',
   chief_of_staff: '대통령실',
-  agency_head: '외청·헌법기관·위원회·검찰',
+  agency_head: '외청·헌법기관·위원회·공소청',
   judge: '사법부',
   assembly_leader: '국회 의장단',
   committee_chair: '국회 상임위원장',
@@ -6681,7 +6681,7 @@ function renderBusinessPage() {
         <ul class="about-ul">
           <li><b>의원 활동 데이터 피드</b> — 발의·표결 일일 업데이트, JSON/CSV API</li>
           <li><b>법안 모니터링</b> — 키워드 기반 알림, 영향 분석 리포트</li>
-          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 537), 학술/언론 활용</li>
+          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 538), 학술/언론 활용</li>
           <li><b>선거 분석 (시즌)</b> — 9회 지선 등 종합 리포트</li>
           <li><b>커스텀 데이터 추출</b> — 특정 시기·정당·위원회 등 맞춤 추출</li>
         </ul>
@@ -7065,6 +7065,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.6', date: '2026-12-23', title: '도감 기관장 29명 현직 확인 · 약력 교체', items: [
+    "감사원장, 경찰청장, 국세청장 등 기관장 28명 가운데 22명이 전임자로 남아 있었다. 전원의 현직 여부를 다시 확인해 고치고, 새로 생긴 중대범죄수사청장을 추가했다. 직무대행은 직무대행으로 적었다.",
+    "바뀐 기관 이름(국가데이터처, 지식재산처, 방송미디어통신위원회, 공소청)을 반영했다. 약력은 출처를 확인한 내용으로 새로 썼고, 확인하지 못한 공소청장 6명의 약력은 비워 두었다."
+  ]},
   { v: 'V33.5', date: '2026-12-23', title: '도감에서 다른 사람의 약력 13건 삭제', items: [
     "이름만 같은 다른 사람의 약력이나 관계없는 글이 붙어 있던 13명(이천시장, 부여군수, 보령시장, 무안군수, 함평군수, 보은군수, 인천 중구청장, 울산 남구청장·북구청장, 제주 교육감, 전남도의회 의장, 고용노동부·과학기술정보통신부 차관)의 약력을 지웠다. 확인된 자료가 생길 때까지 비워 둔다.",
     "부산시 교육감 보궐선거의 사유(전임자 당선무효)와 이재명 대통령의 20대 대선 득표율(47.83%)을 바로잡았다."
@@ -9240,7 +9244,7 @@ function _triggerDownload(blob, filename) {
 
 function renderDevelopersPage() {
   const endpoints = [
-    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 537명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
+    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 538명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
     { method: 'GET', path: '/api/data/glossary.json', desc: '정치·경제·데이터 용어 사전 248개 (15 카테고리)', example: '/api/data/glossary.json' },
     { method: 'GET', path: '/api/bill', desc: '22대 법안 상세 (국회 OPEN API 프록시)', example: '/api/bill?billId=PRC_X1V5O0G7G3I0L1V5K3P3I8V5M2C3F7' },
     { method: 'GET', path: '/api/law', desc: '국가법령정보 검색 (법령·판례·헌재 결정)', example: '/api/law?target=law&query=공직선거법' },
