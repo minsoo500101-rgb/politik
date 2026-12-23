@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=32" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=33" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.3</a>
+      <a href="/changelog" id="foot-year">V33.4</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 32;
+const POLITICIANS_VER = 33;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -3256,18 +3256,18 @@ function renderElectionResultsHTML() {
     ['인천','박찬대','더불어민주당',DEM,''],
     ['전남광주통합특별시','민형배','더불어민주당',DEM,'79.01% · 7.1 출범'],
     ['대전','허태정','더불어민주당',DEM,''],
-    ['울산','김상욱','국민의힘',PPP,''],
+    ['울산','김상욱','더불어민주당',DEM,''],
     ['세종','조상호','더불어민주당',DEM,''],
     ['경기','추미애','더불어민주당',DEM,''],
     ['강원','우상호','더불어민주당',DEM,''],
-    ['충북','박수현','더불어민주당',DEM,''],
-    ['충남','신용한','더불어민주당',DEM,''],
+    ['충북','신용한','더불어민주당',DEM,''],
+    ['충남','박수현','더불어민주당',DEM,''],
     ['전북','이원택','더불어민주당',DEM,''],
     ['경북','이철우','국민의힘',PPP,''],
     ['경남','박완수','국민의힘',PPP,''],
     ['제주','위성곤','더불어민주당',DEM,''],
   ];
-  const demN = 11, pppN = 5, tot = 16;
+  const demN = 12, pppN = 4, tot = 16;
   const td = 'padding:9px 11px;border-bottom:1px solid var(--bd)';
   const govRows = gov.map(g => `<tr>
     <td style="${td};font-weight:600">${g[0]}</td>
@@ -3277,7 +3277,7 @@ function renderElectionResultsHTML() {
   const cmp = [
     ['제7회','2018.6.13','60.2','더불어민주당 14 · 자유한국당 2 · 무소속 1','민주 압승'],
     ['제8회','2022.6.1','50.9','국민의힘 12 · 더불어민주당 5','국힘 압승'],
-    ['제9회','2026.6.3','61.0','더불어민주당 11 · 국민의힘 5','민주 우세'],
+    ['제9회','2026.6.3','61.0','더불어민주당 12 · 국민의힘 4','민주 압승'],
   ];
   const cmpRows = cmp.map((c,i) => `<tr style="${i===2?'background:var(--bg);font-weight:600':''}">
     <td style="${td}">${c[0]}<div style="color:var(--dim);font-size:11px;font-weight:400">${c[1]}</div></td>
@@ -3290,22 +3290,22 @@ function renderElectionResultsHTML() {
     <a id="back-home" href="#/" style="color:var(--ac);text-decoration:none;font-size:13px">← 홈</a>
     <div style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;color:#fff;background:var(--ac);padding:4px 11px;border-radius:5px;margin:14px 0 12px">🗳 선거 결과 · 단독 정리</div>
     <h1 style="font-size:28px;font-weight:900;letter-spacing:-.7px;line-height:1.25;margin:0 0 10px">제9회 전국동시지방선거 결과</h1>
-    <p style="font-size:15px;color:var(--dim);line-height:1.7;margin:0 0 18px">2026년 6월 3일 실시 · 최종 투표율 <b style="color:var(--tx)">61.0%</b>(8회 대비 +10.1%p) · 광역단체장 <b style="color:${DEM}">더불어민주당 11</b> · <b style="color:${PPP}">국민의힘 5</b> · 광주·전남 통합특별시 신설</p>
+    <p style="font-size:15px;color:var(--dim);line-height:1.7;margin:0 0 18px">2026년 6월 3일 실시 · 최종 투표율 <b style="color:var(--tx)">61.0%</b>(8회 대비 +10.1%p) · 광역단체장 <b style="color:${DEM}">더불어민주당 12</b> · <b style="color:${PPP}">국민의힘 4</b> · 광주·전남 통합특별시 신설</p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 8px">
       <div style="background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center"><div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--ac)">61.0%</div><div style="font-size:11.5px;color:var(--dim);margin-top:4px">최종 투표율<br>(+10.1%p vs 8회)</div></div>
-      <div style="background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center"><div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:${DEM}">11</div><div style="font-size:11.5px;color:var(--dim);margin-top:4px">더불어민주당<br>광역단체장</div></div>
-      <div style="background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center"><div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:${PPP}">5</div><div style="font-size:11.5px;color:var(--dim);margin-top:4px">국민의힘<br>광역단체장</div></div>
+      <div style="background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center"><div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:${DEM}">12</div><div style="font-size:11.5px;color:var(--dim);margin-top:4px">더불어민주당<br>광역단체장</div></div>
+      <div style="background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center"><div style="font-size:28px;font-weight:900;letter-spacing:-1px;color:${PPP}">4</div><div style="font-size:11.5px;color:var(--dim);margin-top:4px">국민의힘<br>광역단체장</div></div>
     </div>
     <div style="display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 4px;font-size:12px;font-weight:800;color:#fff">
-      <div style="width:${(demN/tot*100)}%;background:${DEM};display:flex;align-items:center;justify-content:center">민주 11</div>
-      <div style="width:${(pppN/tot*100)}%;background:${PPP};display:flex;align-items:center;justify-content:center">국힘 5</div>
+      <div style="width:${(demN/tot*100)}%;background:${DEM};display:flex;align-items:center;justify-content:center">민주 12</div>
+      <div style="width:${(pppN/tot*100)}%;background:${PPP};display:flex;align-items:center;justify-content:center">국힘 4</div>
     </div>
     <div style="font-size:11.5px;color:var(--dim);margin-bottom:6px">광역단체장 16석 (광주·전남 통합특별시 신설로 17→16) · 전남 65.7% 최고 · 광주 54.3% 최저 · 사전투표 23.51%</div>
     <h2 style="font-size:19px;font-weight:800;margin:28px 0 10px;padding-top:8px;border-top:1px solid var(--bd)">광역단체장 16곳 당선자</h2>
     <table style="width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--bd);border-radius:10px;overflow:hidden">
       <thead><tr style="background:var(--bg)"><th style="${td};text-align:left;font-size:12px;color:var(--dim)">지역</th><th style="${td};text-align:left;font-size:12px;color:var(--dim)">당선인</th><th style="${td};text-align:right;font-size:12px;color:var(--dim)">정당</th></tr></thead><tbody>${govRows}</tbody>
     </table>
-    <div style="background:var(--bg);border:1px dashed var(--bd);border-radius:9px;padding:11px 13px;font-size:12.5px;color:var(--dim);margin:12px 0">※ 당선인·정당은 위키백과·주요 언론과 중앙선관위 공식 합계(더불어민주당 11·국민의힘 5)에 정합해 정리했습니다. 세부 득표·확정 결과는 <a href="https://info.nec.go.kr" target="_blank" rel="noopener" style="color:var(--ac)">중앙선관위 공식 결과</a>를 참조하세요.</div>
+    <div style="background:var(--bg);border:1px dashed var(--bd);border-radius:9px;padding:11px 13px;font-size:12.5px;color:var(--dim);margin:12px 0">※ 당선인·정당은 위키백과·주요 언론과 중앙선관위 공식 합계(더불어민주당 12·국민의힘 4)에 정합해 정리했습니다. 세부 득표·확정 결과는 <a href="https://info.nec.go.kr" target="_blank" rel="noopener" style="color:var(--ac)">중앙선관위 공식 결과</a>를 참조하세요.</div>
     <h2 style="font-size:19px;font-weight:800;margin:28px 0 10px;padding-top:8px;border-top:1px solid var(--bd)">주요 장면</h2>
     <ul style="font-size:14.5px;line-height:1.7;padding-left:18px;margin:0">
       <li><b>광주·전남 통합특별시 출범</b> — 40년 만 재통합, 7월 1일 출범. 초대 시장 민형배(민주) 79.01% 당선.</li>
@@ -6365,7 +6365,7 @@ async function setupTodayEvents() {
       <div class="td-elec-meta">대통령 이재명 · 국무총리 김민석 · 22대 국회 300석</div>
       <div class="td-elec-cta">
         <a class="td-elec-btn" href="/dex">🏛 정부·국회 인물 도감 →</a>
-        <a class="td-elec-btn td-elec-btn-2" href="/map">🗺 광역 지형 민주 11·국힘 5 →</a>
+        <a class="td-elec-btn td-elec-btn-2" href="/map">🗺 광역 지형 민주 12·국힘 4 →</a>
       </div>
     `;
   }
@@ -7065,6 +7065,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.4', date: '2026-12-23', title: '6·3 지방선거 결과 바로잡음', items: [
+    "울산시장의 소속 정당을 국민의힘으로 잘못 적어 광역단체장 집계가 민주당 11, 국민의힘 5로 나가고 있었다. 더불어민주당이 맞고, 집계는 민주당 12, 국민의힘 4다. 결과 페이지와 분석 기사, 도감을 모두 고쳤다.",
+    "충북도지사와 충남도지사의 이름이 서로 바뀌어 있었다. 충북은 신용한, 충남은 박수현이다. 광역단체장 전원을 중앙선관위 후보자 자료와 다시 대조했다."
+  ]},
   { v: 'V33.3', date: '2026-12-23', title: '의원 299명 개별 페이지 · 검색 색인 정리', items: [
     "현역 국회의원 299명의 페이지를 따로 만들었다(patchkr.com/mp.html). 대표발의 법안과 처리 결과, 많이 낸 분야, 함께 발의한 의원, 약력을 볼 수 있다. 국회 OPEN API의 22대 발의 법률안 전체를 의원 고유 코드로 나눴고 매주 갱신한다.",
     "검색엔진에 알리는 주소 목록에서 홈과 같은 내용으로 보이던 앱 화면 258개를 뺐다. 화면은 전과 같이 쓸 수 있다."
@@ -8561,7 +8565,7 @@ function renderEarlyVotingPage() {
           <a href="/election-analysis-2026.html" class="ev-cta-card">
             <div class="ev-cta-icon">📂</div>
             <div class="ev-cta-h">9회 지선 데이터 분석</div>
-            <div class="ev-cta-d">광역단체장 민주 11·국힘 5 — 7·8·9회 비교</div>
+            <div class="ev-cta-d">광역단체장 민주 12·국힘 4 — 7·8·9회 비교</div>
           </a>
           <a href="/election2026" class="ev-cta-card">
             <div class="ev-cta-icon">📋</div>
@@ -11164,7 +11168,7 @@ function homeIssueItems(){
     {d:"2026-06-22",ic:"🤝",href:"/yellow-envelope-100days.html",tt:"노란봉투법 시행 100일",sub:"하청노조 <b>1,161곳</b>→원청 439곳 교섭요구 · 사용자성 인정 73% · 본교섭은 소수"},
     {d:"2026-06-12",ic:"⚖️",href:"/drone-treason.html",tt:"윤석열 '평양 무인기' 징역 30년",sub:"6/12 1심 · 첫 전직 대통령 일반이적 유죄 · 김용현 30년·여인형 15년"},
     {d:"2026-06-08",ic:"🛰",href:"/korea-security-2026.html",tt:"2026 한반도 안보 — 북 핵탄두 '60기 추정'",sub:"SIPRI 50→<b>60기</b> · 9차 당대회 국방력 5개년 · 이재명 '평화공존 3원칙'"},
-    {d:"2026-06-03",ic:"🗳",href:"/election2026",tt:"제9회 지방선거 결과 (6·3)",sub:"투표율 <b>61.0%</b> · 광역 <b>민주 11·국힘 5</b> · 8년 만의 지형 역전"},
+    {d:"2026-06-03",ic:"🗳",href:"/election2026",tt:"제9회 지방선거 결과 (6·3)",sub:"투표율 <b>61.0%</b> · 광역 <b>민주 12·국힘 4</b> · 8년 만의 지형 역전"},
     {d:"2026-02-19",ic:"🏛",href:"/martial-law.html",tt:"12·3 비상계엄 — 파면·내란 1심 무기징역",sub:"헌재 전원일치 파면 · 내란 우두머리 <b>무기징역</b>(항소심 진행 중) · 체포방해 징역 7년 확정(7/9)"}
   ];
   items.sort(function(a,b){return a.d<b.d?1:(a.d>b.d?-1:0);});
@@ -12713,7 +12717,7 @@ const SITE_DESC_FALLBACK = '한국 정치·경제 종합 데이터. 22대 법안
 const ROUTE_META = {
   '/': { title: '대한민국 패치노트 — 22대 국회 법안 · 곧 시행되는 법령 · 정치인 · 경제 지표', desc: SITE_DESC_FALLBACK },
   '/bills': { title: '22대 국회 통과 법안 1,969건 검색·필터 — 의안 처리 결과 전체', desc: '제22대 국회 본회의 통과 법안 1,969건 종합 검색. 발의자·정당·위원회·15개 분야·통과 속도. 정부안·의원안·위원장안 구분. 법안명 자동 키워드 검색. 매일 갱신.' },
-  '/election2026': { title: '제9회 전국동시지방선거 결과 (2026.6.3) — 광역단체장 민주 11·국힘 5', desc: '제9회 전국동시지방선거 결과 — 최종 투표율 61.0%, 광역단체장 더불어민주당 11·국민의힘 5. 16곳 당선자·7·8·9회 비교·광주전남 통합특별시. 출처 중앙선관위·위키.' },
+  '/election2026': { title: '제9회 전국동시지방선거 결과 (2026.6.3) — 광역단체장 민주 12·국힘 4', desc: '제9회 전국동시지방선거 결과 — 최종 투표율 61.0%, 광역단체장 더불어민주당 12·국민의힘 4. 16곳 당선자·7·8·9회 비교·광주전남 통합특별시. 출처 중앙선관위·위키.' },
   '/election2026/live': { title: '🔴 9회 지선 LIVE — 선거 당일 개표 실시간 (6/3 본 투표·개표)', desc: '제9회 전국동시지방선거 2026.6.3 — 본 투표(06~18시)·개표 진행 단계별 안내. 출구조사·개표방송·실시간 투표율·NEC 공식 데이터 빠른 진입. 17 시도지사·교육감·기초단체장 결과.' },
   '/early-voting': { title: '🗳 9회 지선 사전투표 안내 — 5/29·5/30 06:00~18:00', desc: '제9회 전국동시지방선거 사전투표 (2026.5.29~5.30) 안내·체크리스트. 신분증·시간·장소·전국 어디서나·관내관외·7장 투표 색깔별 안내. 후보 공약 미리 비교. 사전투표소 검색 (중앙선관위 통합선거정보).' },
   '/polling': { title: '📍 내 투표소 찾기 — 9회 지선 (6/3 본투표)', desc: '제9회 전국동시지방선거 투표소 안내. 6/3 본투표소 위치는 중앙선관위 ‘내 투표소 찾기’에서 확인. 사전투표소(5/29~30)는 시도·구시군별 이름·장소·주소 검색 + 지도 연결. 출처: 중앙선거관리위원회.' },
