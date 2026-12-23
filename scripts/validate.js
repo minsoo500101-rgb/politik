@@ -121,11 +121,15 @@ try {
   const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
   const declared = [...robots.matchAll(/^Sitemap:\s*(\S+)/gim)].map(m => m[1].split('/').pop());
   const onDisk = fs.readdirSync(ROOT).filter(f => /^sitemap.*\.xml$/i.test(f));
-  const missing = onDisk.filter(f => !declared.includes(f));
+  // /law/* 를 noindex 로 내보내는 동안은 sitemap-law.xml 을 선언하면 신호가 엇갈린다(2026-12-23 발견).
+  const vj = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const lawNoindex = (vj.headers || []).some(h => h.source.startsWith('/law/') && h.headers.some(x => /x-robots-tag/i.test(x.key) && /noindex/i.test(x.value)));
+  if (lawNoindex && declared.includes('sitemap-law.xml')) err('robots.txt 가 sitemap-law.xml 을 선언했는데 vercel.json 은 /law/* 를 noindex 로 내보낸다 — 둘 중 하나를 고칠 것');
+  const missing = onDisk.filter(f => !declared.includes(f) && !(lawNoindex && f === 'sitemap-law.xml'));
   if (missing.length) {
     err(`robots.txt에 선언되지 않은 사이트맵: ${missing.join(', ')} (크롤러가 발견하지 못함)`);
   } else {
-    ok(`robots.txt 사이트맵 선언 ${declared.length}개 — 디스크의 ${onDisk.length}개 모두 포함`);
+    ok(`robots.txt 사이트맵 선언 ${declared.length}개 — 디스크의 ${onDisk.length}개${lawNoindex ? ' (법령은 noindex 라 제외)' : ' 모두 포함'}`);
   }
 } catch (e) {
   warn('robots.txt 검사 실패: ' + e.message);

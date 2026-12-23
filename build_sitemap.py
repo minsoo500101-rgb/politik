@@ -191,6 +191,30 @@ def real_lastmod(path):
             pass
     return datetime.fromtimestamp(os.path.getmtime(f)).strftime('%Y-%m-%d')
 
+def own_file(path):
+    """이 주소로 요청했을 때 서버가 '제 내용이 담긴' HTML 을 주면 그 파일 경로, 홈 앱(index.html) 껍데기를 주면 None.
+
+    /m/·/party/·/bills 같은 앱 경로는 서버가 모두 index.html 을 그대로 준다(제목·canonical 이 홈).
+    2026-12-23 서치콘솔: 색인 4 · 미색인 386 — 사이트맵 388개 중 258개가 이런 홈 복사본이었다.
+    그런 주소는 사이트맵에 넣지 않는다. 정적 HTML 을 만들고 canonical 을 제 주소로 달면 자동으로 다시 들어온다.
+    """
+    p = urllib.parse.unquote(path)
+    if p == '/':
+        return 'index.html'
+    f = p.lstrip('/')
+    if not f.endswith('.html'):
+        rw = {r["source"]: r["destination"].lstrip('/') for r in json.load(open(ROOT / 'vercel.json', encoding='utf-8')).get('rewrites', [])}
+        f = rw.get(p, '')
+    if not f or f == 'index.html' or not (ROOT / f).exists():
+        return None
+    h = open(ROOT / f, encoding='utf-8').read(200000)
+    if re.search(r'<meta[^>]*name="robots"[^>]*noindex', h, re.I):
+        return None
+    c = re.search(r'rel="canonical"[^>]*href="([^"]*)', h, re.I)
+    if c and urllib.parse.unquote(c.group(1)) != BASE + p:
+        return None
+    return f
+
 def url_entry(path, priority="0.5", freq="weekly", lastmod=None):
     loc = BASE + path
     out = ["  <url>"]
@@ -209,7 +233,11 @@ def build():
 
     # 1) 메인 + 정적 + 그룹 페이지 (클린 경로)
     out.append("\n  <!-- 메인 + 정적/그룹 페이지 (클린 경로, History API) -->")
+    skipped = []
     for p in STATIC_PAGES:
+        if not own_file(p["path"]):
+            skipped.append(p["path"])
+            continue
         out.append(url_entry(p["path"], p["priority"], p["freq"], real_lastmod(p["path"])))
 
     POL_LASTMOD = TODAY
@@ -223,6 +251,9 @@ def build():
             out.append("\n  <!-- 정당 페이지 (/party/) -->")
             for name in parties:
                 enc = urllib.parse.quote(name, safe='')
+                if not own_file(f"/party/{enc}"):
+                    skipped.append(f"/party/{name}")
+                    continue
                 out.append(url_entry(f"/party/{enc}", "0.55", "weekly", POL_LASTMOD))
 
         # 3) 주요 인물 detail - /m/{id}  (큐레이션: 핵심 직책자만)
@@ -244,6 +275,9 @@ def build():
             }
             for person in people:
                 enc = urllib.parse.quote(person["id"], safe='')
+                if not own_file(f"/m/{enc}"):
+                    skipped.append(f"/m/{person['id']}")
+                    continue
                 pri = PRI.get(person.get("type", ""), "0.45")
                 out.append(url_entry(f"/m/{enc}", pri, "monthly", POL_LASTMOD))
     except Exception as e:
@@ -255,6 +289,7 @@ def build():
         content += "\n"
     open(ROOT / "sitemap.xml", "w", encoding="utf-8", newline="").write(content)
 
+    print(f"[INFO] 홈 복사본·noindex 라 제외 {len(skipped)}개 (예: {', '.join(skipped[:18])})")
     url_count = content.count("<url>")
     hash_count = content.count("/#/")
     size_kb = len(content.encode("utf-8")) / 1024
