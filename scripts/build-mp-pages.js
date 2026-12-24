@@ -48,7 +48,9 @@ async function all(ep) {
     for (const l of L) { const s = S.get(l); if (!s) continue; s.lead.push(b); for (const p of P) if (id.has(p)) s.w[p] = (s.w[p] || 0) + 1; }
     for (const p of P) if (S.has(p)) S.get(p).co++;
   }
-  const EN = Object.assign({}, ...['_app', '_common'].map((f) => { try { return JSON.parse(read(`data/i18n/en/${f}.json`)); } catch { return {}; } }));
+  const dic = (l) => Object.assign({}, ...['_app', '_common'].map((f) => { try { return JSON.parse(read(`data/i18n/${l}/${f}.json`)); } catch { return {}; } }));
+  const EN = dic('en'), CJ = { ja: dic('ja'), zh: dic('zh') };
+  const nameCJ = Object.fromEntries(['ja', 'zh'].map((l) => [l, JSON.parse(read(`content/i18n/names.${l}.json`))])); // 동명이인은 '이름|한자' 로 구분
   const arts = JSON.parse(read('data/articles.json')).items;
   const nameCount = {}; M.forEach((m) => { nameCount[m.HG_NM] = (nameCount[m.HG_NM] || 0) + 1; });
   const done = (r) => /^(원안가결|수정가결)$/.test(r || '');
@@ -78,13 +80,23 @@ async function all(ep) {
     const nmE = EN[nm] || String(m.ENG_NM || '').toLowerCase().replace(/(^|[\s-])\S/g, (x) => x.toUpperCase()), cnt = (n, w) => `${nf(n)} ${w}${n === 1 ? '' : 's'}`;
     const okE = areaE && partyE && nmE && !/NaN/.test(reE), en = (t) => (okE && t ? ` data-en="${esc(t)}"` : '');
     const leadE = `${nmE} is a ${reE} member of the National Assembly from the ${partyE} (${areaE}).${myC.length && cE.every(Boolean) ? ` Committees: ${cE.join('; ')}.` : ''} ${L.length ? `Lead-sponsored ${cnt(L.length, 'bill')} in the 22nd National Assembly. Of these, ${nf(pass.length)} passed in plenary and the content of ${nf(alt)} was reflected in committee alternatives or similar bills.` : `Has no registered lead-sponsored bills in the 22nd National Assembly and co-sponsored ${cnt(s.co, 'bill')}.`}`;
+    // 일본어·중국어도 같은 방식. 이름은 국회 자료의 한자(사전에 정리된 것), 없으면 사전의 표기를 쓴다.
+    const cj = {};
+    for (const l of ['ja', 'zh']) {
+      const D = CJ[l], a = D[area.trim()], p = D[m.POLY_NM], n = nameCJ[l][`${nm}|${m.HJ_NM}`] || (nameCount[nm] > 1 ? '' : nameCJ[l][nm]), t = m.REELE_GBN_NM === '초선' ? 1 : m.REELE_GBN_NM === '재선' ? 2 : parseInt(m.REELE_GBN_NM, 10), c2 = myC.map((x) => D[x]), y = (m.BTH_DATE || '').slice(0, 4);
+      if (!a || !p || !n || !t) continue;
+      const has = myC.length && c2.every(Boolean), k = nf(L.length), k2 = nf(pass.length), k3 = nf(alt), k4 = nf(s.co);
+      cj[l] = l === 'ja' ? { h: `${n} 議員`, m: (d) => `${p} · ${a} · 当選${t}回${y ? ` · ${y}年生まれ` : ''} · データ最終更新 ${d}`, l: `${n}議員は${p}所属、当選${t}回の国会議員(${a})。${has ? `所属委員会は${c2.join('、')}。` : ''}${L.length ? `第22代国会で法律案${k}件を代表発議した。このうち${k2}件が本会議で可決され、${k3}件は内容が委員会の代案などに反映された。` : `第22代国会で代表発議として登録された法律案はなく、${k4}件の共同発議に加わった。`}` }
+        : { h: `${n} 议员`, m: (d) => `${p} · ${a} · 当选${t}次${y ? ` · ${y}年出生` : ''} · 数据最后更新 ${d}`, l: `${n}是${p}所属国会议员（${a}），当选${t}次。${has ? `所属委员会：${c2.join('、')}。` : ''}${L.length ? `在第22届国会牵头提出法案${k}件，其中${k2}件在全体会议通过，${k3}件的内容被纳入委员会替代案等。` : `在第22届国会没有登记的牵头提案，参与联署${k4}件。`}` };
+    }
+    const at = (f) => Object.entries(cj).map(([l, o]) => ` data-${l}="${esc(f(o))}"`).join('');
     const make = (d) => page({
       url, title, desc: lead.slice(0, 170), tag: '<!-- mp -->',
       ld: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: BASE + url, inLanguage: 'ko', dateModified: d, mainEntity: { '@type': 'Person', name: nm, alternateName: [m.HJ_NM, m.ENG_NM].filter(Boolean), jobTitle: '제22대 국회의원', affiliation: { '@type': 'Organization', name: m.POLY_NM }, memberOf: { '@type': 'Organization', name: '대한민국 국회' }, url: BASE + url } }, crumbs(['홈', '/'], ['22대 국회의원', '/mp.html'], [nm, url])],
       body: `<div class="top"><a href="/">대한민국 패치노트</a> · <a href="/mp.html">22대 국회의원 명단</a></div>
-<h1${en(`Rep. ${nmE}`)}>${esc(nm)} 의원<small>${esc([m.HJ_NM, m.ENG_NM].filter(Boolean).join(' · '))}</small></h1>
-<div class="meta"${en(`${partyE} · ${areaE} · ${reE}${m.BTH_DATE ? ` · born ${m.BTH_DATE.slice(0, 4)}` : ''} · Data last changed ${d}`)}>${esc([m.POLY_NM, area, m.REELE_GBN_NM, (m.BTH_DATE || '').slice(0, 4) && (m.BTH_DATE || '').slice(0, 4) + '년생'].filter(Boolean).join(' · '))}<br>자료가 마지막으로 바뀐 날 ${d}</div>
-<div class="lead"${en(leadE)}>${esc(lead)}</div>
+<h1${en(`Rep. ${nmE}`)}${at((o) => o.h)}>${esc(nm)} 의원<small>${esc([m.HJ_NM, m.ENG_NM].filter(Boolean).join(' · '))}</small></h1>
+<div class="meta"${en(`${partyE} · ${areaE} · ${reE}${m.BTH_DATE ? ` · born ${m.BTH_DATE.slice(0, 4)}` : ''} · Data last changed ${d}`)}${at((o) => o.m(d))}>${esc([m.POLY_NM, area, m.REELE_GBN_NM, (m.BTH_DATE || '').slice(0, 4) && (m.BTH_DATE || '').slice(0, 4) + '년생'].filter(Boolean).join(' · '))}<br>자료가 마지막으로 바뀐 날 ${d}</div>
+<div class="lead"${en(leadE)}${at((o) => o.l)}>${esc(lead)}</div>
 <div class="kpis"><div class="kpi"><div class="n">${nf(L.length)}</div><div class="l">대표발의</div></div><div class="kpi"><div class="n">${nf(pass.length)}</div><div class="l">본회의 가결</div></div><div class="kpi"><div class="n">${nf(alt)}</div><div class="l">대안 등에 반영</div></div><div class="kpi"><div class="n">${nf(s.co)}</div><div class="l">공동발의 참여</div></div></div>
 ${L.length ? `<h2>대표발의 법안은 어떻게 처리됐나</h2>
 <div class="t"><table><tr><th>처리 결과</th><th class="r">건수</th></tr>${Object.entries(R).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="r">${nf(n)}</td></tr>`).join('')}</table></div>
@@ -106,13 +118,18 @@ ${same.length ? `<h2>${esc(myC[0])} 소속 의원</h2><div class="ch">${same.map
   }
   // 명단
   const parties = Object.entries(M.reduce((o, m) => { (o[m.POLY_NM] = o[m.POLY_NM] || []).push(m); return o; }, {})).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'ko'));
+  const pl = (D, f) => parties.every(([p]) => D[p]) ? parties.map(([p, x]) => f(D[p], x.length)) : null;
+  const hubT = { en: ((v) => v && `The 22nd National Assembly has ${M.length} sitting members: ${v.join(', ')}. They have sponsored ${nf(B.length)} bills in total. Select a name to see lead-sponsored bills, their outcomes and career history.`)(pl(EN, (p, n) => `${p} ${n}`)),
+    ja: ((v) => v && `第22代国会の現職議員は${M.length}人。${v.join('、')}。議員が発議した法律案は計${nf(B.length)}件。名前を選ぶと、代表発議した法案と処理結果、略歴を見られる。`)(pl(CJ.ja, (p, n) => `${p}${n}人`)),
+    zh: ((v) => v && `第22届国会现任议员共${M.length}人：${v.join('、')}。议员提出的法案共${nf(B.length)}件。点击姓名可查看其牵头提出的法案、处理结果和履历。`)(pl(CJ.zh, (p, n) => `${p}${n}人`)) };
+  const hubL = Object.entries(hubT).filter((x) => x[1]).map(([l, v]) => ` data-${l}="${esc(v)}"`).join('');
   const hub = write('mp.html', (d) => page({
     url: '/mp.html', tag: '<!-- mp -->', title: `22대 국회의원 ${M.length}명 명단 — 정당·지역구·대표발의 법안 | 대한민국 패치노트`,
     desc: `22대 국회 현역 의원 ${M.length}명의 정당, 지역구, 대표발의 건수. 이름을 누르면 대표발의 법안과 처리 결과, 약력을 볼 수 있다. 국회 OPEN API 자료.`,
     ld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `22대 국회의원 ${M.length}명 명단`, url: BASE + '/mp.html', inLanguage: 'ko', dateModified: d }, crumbs(['홈', '/'], ['22대 국회의원', '/mp.html'])],
     body: `<div class="top"><a href="/">대한민국 패치노트</a> · <a href="/analysis.html">분석·기록</a></div>
 <h1>22대 국회의원 ${M.length}명</h1><div class="meta">자료가 마지막으로 바뀐 날 ${d}</div>
-<div class="lead">22대 국회 현역 의원은 ${M.length}명이다. ${parties.map(([p, x]) => `${esc(p)} ${x.length}명`).join(', ')}이다. 의원들이 발의한 법률안은 모두 ${nf(B.length)}건이다. 이름을 누르면 대표발의 법안과 처리 결과, 약력을 볼 수 있다.</div>
+<div class="lead"${hubL}>22대 국회 현역 의원은 ${M.length}명이다. ${parties.map(([p, x]) => `${esc(p)} ${x.length}명`).join(', ')}이다. 의원들이 발의한 법률안은 모두 ${nf(B.length)}건이다. 이름을 누르면 대표발의 법안과 처리 결과, 약력을 볼 수 있다.</div>
 <p class="note">오른쪽 숫자는 22대 국회에서 대표발의한 법률안 수다. 보궐선거 등으로 임기를 늦게 시작한 의원은 건수가 적을 수 있다.</p>
 ${parties.map(([p, x]) => `<h2>${esc(p)} ${x.length}명</h2><div class="t"><table><tr><th>이름</th><th>지역구</th><th>선수</th><th class="r">대표발의</th></tr>${x.sort((a, b) => a.HG_NM.localeCompare(b.HG_NM, 'ko')).map((m) => `<tr><td><a href="/mp/${m.MONA_CD}.html">${esc(m.HG_NM)}</a></td><td>${esc(m.ORIG_NM || m.ELECT_GBN_NM)}</td><td class="d">${esc(m.REELE_GBN_NM)}</td><td class="r">${nf(S.get(m.MONA_CD).lead.length)}</td></tr>`).join('')}</table></div>`).join('\n')}`,
   }));

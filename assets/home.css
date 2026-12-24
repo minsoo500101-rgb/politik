@@ -108,4 +108,4 @@ a:hover{color:var(--ink)}
 /* 중요 사안 고정(data/home-pin.json) 표시 */
 .rows .pin{display:inline-block;margin-right:8px;padding:1px 7px;border:1px solid var(--line-2);border-radius:999px;font-style:normal;font-size:12px;color:var(--accent-hi);vertical-align:1px}
 /* 영어 전환 때 긴 상태 문구가 좁은 화면을 밀어내지 않게 */
-@media(max-width:640px){html[lang=en] .rows .v{white-space:normal;text-align:right;max-width:104px}html[lang=en] .laws .dom{white-space:normal;text-align:right;flex:0 0 84px}html[lang=en] .laws li>:first-child{min-width:0}}
+@media(max-width:640px){html:not([lang=ko]) .rows .v{white-space:normal;text-align:right;max-width:104px}html:not([lang=ko]) .laws .dom{white-space:normal;text-align:right;flex:0 0 84px}html:not([lang=ko]) .laws li>:first-child{min-width:0}}

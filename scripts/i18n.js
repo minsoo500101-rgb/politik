@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * 영어 전환 사전 만들기 — 버튼은 assets/translate.js, 사전은 data/i18n/en/<페이지>.json.
+ * 언어 전환 사전 만들기 — 버튼은 assets/translate.js, 사전은 data/i18n/<en|ja|zh>/<페이지>.json. 앞에 I18N=ja 처럼 언어를 준다(없으면 en).
+ * 새 글을 올릴 때는 세 언어 모두 todo → 번역 → build 를 한다.
  *
  * 문장은 화면에 그려진 뒤에야 정확히 나뉘므로 브라우저에서 뽑는다: 로컬 미리보기에서 페이지를 열고 window.__pkTr.units().
  *   units.json = { "/페이지.html": ["문장", ...], ... }   앱 화면(index.html)은 "/dex" 처럼 .html 없는 주소로.
@@ -8,18 +9,20 @@
  *   node scripts/i18n.js todo  units.json todo.json      아직 번역이 없는 문장만 [[번호, 문장], ...] 으로
  *   node scripts/i18n.js build units.json todo.json done.json   번역 {번호: 영어} 를 합쳐 사전 저장(뽑은 페이지만 새로 씀)
  *
+ * 일본어·중국어의 한국인 이름은 content/i18n/names.<언어>.json(국회·선관위 한자 표기, 없으면 가타카나·로마자)을 쓴다. 한자를 추측해 넣지 말 것.
  * 출처 줄(주소가 든 문장)은 원문을 찾는 용도라 번역하지 않는다. 이메일이 든 문장도 사전에 넣지 않는다. 의원 이름은 국회 공식 영문 표기(assembly-22.json 의 en).
  * 두 페이지 이상에 나오는 문장은 _common 으로, 앱 화면은 _app 으로 간다. 손으로 정한 번역은 content/i18n/hand.en.json 이 이긴다.
  */
 const fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..'), DIR = path.join(ROOT, 'data/i18n/en');
+const ROOT = path.resolve(__dirname, '..'), LANG = process.env.I18N || 'en', DIR = path.join(ROOT, 'data/i18n', LANG);
+if (!/^(en|ja|zh)$/.test(LANG)) { console.error('언어는 en·ja·zh'); process.exit(1); }
 const J = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const [cmd, uf, tf, df] = process.argv.slice(2);
 if (!cmd || !uf || !tf || (cmd === 'build' && !df)) { console.error('사용법은 파일 위쪽 설명 참고'); process.exit(1); }
 const units = J(uf);
-const hand = J(path.join(ROOT, 'content/i18n/hand.en.json'));
-const names = {};
-{ const a = J(path.join(ROOT, 'data/assembly-22.json')); for (const m of (Array.isArray(a) ? a : a.members)) if (m.en) { const e = m.en.toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase()); names[m.name] = names[m.name] && names[m.name] !== e ? null : e; } }
+const hand = J(path.join(ROOT, `content/i18n/hand.${LANG}.json`));
+const names = LANG === 'en' ? {} : J(path.join(ROOT, `content/i18n/names.${LANG}.json`));
+if (LANG === 'en') { const a = J(path.join(ROOT, 'data/assembly-22.json')); for (const m of (Array.isArray(a) ? a : a.members)) if (m.en) { const e = m.en.toLowerCase().replace(/(^|[\s-])\S/g, (c) => c.toUpperCase()); names[m.name] = names[m.name] && names[m.name] !== e ? null : e; } }
 for (const k of Object.keys(names)) if (!names[k]) delete names[k];
 const old = {}; fs.mkdirSync(DIR, { recursive: true });
 for (const f of fs.readdirSync(DIR)) old[f.replace(/\.json$/, '')] = J(path.join(DIR, f));

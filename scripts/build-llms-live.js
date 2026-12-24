@@ -92,7 +92,7 @@ function build() {
     `- **Korean laws taking effect soon**: ${num(radar.total)} laws already promulgated but not yet in force (${in30} within 30 days). Filterable by business area — https://patchkr.com/law-radar.html`,
     `- **National Assembly (22nd)**: ${asm.length} sitting members of 300 seats; ${bills} bills passed in plenary. Official source: National Assembly Open API.`,
     `- **Law change diffs**: ${num(lawMeta.total)} article-level before/after comparisons from the Ministry of Government Legislation.`,
-    '- **Language**: pages are written in Korean. Each page has a translate button that uses the reader\'s own browser; there are no separate English pages.',
+    '- **Language**: pages are written in Korean. Each page has a language menu (English, Japanese, Simplified Chinese) that swaps in prepared translations in place; there are no separate translated pages.',
     '',
     '## 인용 방법 (Citation)',
     '',
