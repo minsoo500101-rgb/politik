@@ -168,8 +168,8 @@ def main():
     # 시장 지표(환율·금리)는 페이지의 라이브 fetch가 클라이언트에서 실시간 보정.
     updated = esc(date.today().isoformat())
     title = f"🚨 대한민국, 지금 괜찮은가 — 국가 위기 지표판 (빨간불 {red}개) | 대한민국 패치노트"
-    desc = (f"출산율 0.75명·가계부채 GDP 육박·식량자급 20%·에너지 94% 수입… 대한민국의 위기 신호를 한 화면에. "
-            f"빨간불 {red}·노란불 {yellow}·파란불 {green}. 통계청·한국은행·기재부 공식 데이터 기반. 무료.")
+    desc = (f"출산율 0.80명·가계부채 GDP의 81%·식량자급 20%·에너지 94% 수입… 대한민국의 위기 신호를 한 화면에. "
+            f"빨간불 {red}·노란불 {yellow}·파란불 {green}. 국가데이터처·한국은행·기재부 공식 데이터 기반. 무료.")
     img_obj = {"@type": "ImageObject", "url": f"{BASE}/og-image.png?v=2", "width": 1200, "height": 630}
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "CollectionPage",
@@ -177,7 +177,7 @@ def main():
         "description": desc, "inLanguage": "ko",
         "url": f"{BASE}/crisis.html",
         "image": img_obj,
-        "isBasedOn": "통계청·한국은행·기획재정부·농림축산식품부·에너지경제연구원 공식 통계",
+        "isBasedOn": "국가데이터처·한국은행·재정경제부·농림축산식품부·에너지경제연구원 공식 통계",
         "publisher": {"@type": "Organization", "name": "대한민국 패치노트", "url": BASE, "logo": img_obj},
     }, ensure_ascii=False)
     crumb = json.dumps({
@@ -288,7 +288,7 @@ html{{accent-color:#4F46E5;scrollbar-color:#d1cfc8 transparent}}
 <script src="/share.js" defer></script>
 <footer>
   본 지표판은 정보 제공용이며, 모든 수치는 아래 공식 출처의 가장 최근 공표값입니다. 신호등(🔴 위험 / 🟡 경고 / 🟢 양호)은 국제 기준선·추세를 근거로 한 편집부 분류이며 특정 정파의 입장이 아닙니다.<br>
-  · 인구: 통계청 · 가계부채·금리·환율·신용등급: 한국은행 ECOS / 기획재정부 · 잠재성장률: 한국은행·OECD · 곡물자급률: 농림축산식품부 · 에너지: 에너지경제연구원<br>
+  · 인구: 국가데이터처 · 가계부채·금리·환율·신용등급: 한국은행 ECOS / 재정경제부 · 잠재성장률: 한국은행·OECD · 곡물자급률: 농림축산식품부 · 에너지: 에너지경제연구원<br>
   최종 데이터 갱신: {updated} · © 대한민국 패치노트
 <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd,#e5e7eb);font-size:11.5px"><a href="/" style="color:var(--ac,#4F46E5);text-decoration:none">홈</a> · <a href="/analysis.html" style="color:var(--ac,#4F46E5);text-decoration:none">분석·기록</a> · <a href="/about" style="color:var(--ac,#4F46E5);text-decoration:none">소개</a> · <a href="/business" style="color:var(--ac,#4F46E5);text-decoration:none">광고·문의</a> · <a href="/privacy" style="color:var(--ac,#4F46E5);text-decoration:none">개인정보처리방침</a></div>
 </footer>
