@@ -48,6 +48,7 @@ async function all(ep) {
     for (const l of L) { const s = S.get(l); if (!s) continue; s.lead.push(b); for (const p of P) if (id.has(p)) s.w[p] = (s.w[p] || 0) + 1; }
     for (const p of P) if (S.has(p)) S.get(p).co++;
   }
+  const EN = Object.assign({}, ...['_app', '_common'].map((f) => { try { return JSON.parse(read(`data/i18n/en/${f}.json`)); } catch { return {}; } }));
   const arts = JSON.parse(read('data/articles.json')).items;
   const nameCount = {}; M.forEach((m) => { nameCount[m.HG_NM] = (nameCount[m.HG_NM] || 0) + 1; });
   const done = (r) => /^(원안가결|수정가결)$/.test(r || '');
@@ -72,13 +73,18 @@ async function all(ep) {
     const eun = jong('의원') ? '은' : '는';
     const title = `${nm} 의원${dis} ${L.length ? `대표발의 법안 ${nf(L.length)}건·약력` : '약력·의정활동'} | 22대 국회 ${m.POLY_NM}`;
     const lead = `${nm} 의원${eun} ${m.POLY_NM} 소속 ${m.REELE_GBN_NM} 국회의원이다(${area}).${myC.length ? ` ${myC.join('·')} 소속이다.` : ''} ${L.length ? `22대 국회에서 법률안 ${nf(L.length)}건을 대표발의했다.` : `22대 국회에서 대표발의로 등록된 법률안은 없고, ${nf(s.co)}건의 공동발의에 참여했다.`}${L.length ? ` 이 가운데 ${nf(pass.length)}건이 본회의에서 가결됐고, ${nf(alt)}건은 내용이 위원회 대안 등에 반영됐다.` : ''}`;
+    // 영어 버튼(assets/translate.js)이 쓸 문장 — 숫자·소속이 의원마다 달라 사전 대신 칸에 함께 적는다. 모르는 지역구·위원회 이름이 있으면 비워 두고 한국어로 둔다.
+    const areaE = EN[area.trim()], partyE = EN[m.POLY_NM], cE = myC.map((x) => EN[x]), reE = { 초선: 'first-term', 재선: 'second-term' }[m.REELE_GBN_NM] || `${parseInt(m.REELE_GBN_NM, 10)}-term`;
+    const nmE = EN[nm] || String(m.ENG_NM || '').toLowerCase().replace(/(^|[\s-])\S/g, (x) => x.toUpperCase()), cnt = (n, w) => `${nf(n)} ${w}${n === 1 ? '' : 's'}`;
+    const okE = areaE && partyE && nmE && !/NaN/.test(reE), en = (t) => (okE && t ? ` data-en="${esc(t)}"` : '');
+    const leadE = `${nmE} is a ${reE} member of the National Assembly from the ${partyE} (${areaE}).${myC.length && cE.every(Boolean) ? ` Committees: ${cE.join('; ')}.` : ''} ${L.length ? `Lead-sponsored ${cnt(L.length, 'bill')} in the 22nd National Assembly. Of these, ${nf(pass.length)} passed in plenary and the content of ${nf(alt)} was reflected in committee alternatives or similar bills.` : `Has no registered lead-sponsored bills in the 22nd National Assembly and co-sponsored ${cnt(s.co, 'bill')}.`}`;
     const make = (d) => page({
       url, title, desc: lead.slice(0, 170), tag: '<!-- mp -->',
       ld: [{ '@context': 'https://schema.org', '@type': 'ProfilePage', url: BASE + url, inLanguage: 'ko', dateModified: d, mainEntity: { '@type': 'Person', name: nm, alternateName: [m.HJ_NM, m.ENG_NM].filter(Boolean), jobTitle: '제22대 국회의원', affiliation: { '@type': 'Organization', name: m.POLY_NM }, memberOf: { '@type': 'Organization', name: '대한민국 국회' }, url: BASE + url } }, crumbs(['홈', '/'], ['22대 국회의원', '/mp.html'], [nm, url])],
       body: `<div class="top"><a href="/">대한민국 패치노트</a> · <a href="/mp.html">22대 국회의원 명단</a></div>
-<h1>${esc(nm)} 의원<small>${esc([m.HJ_NM, m.ENG_NM].filter(Boolean).join(' · '))}</small></h1>
-<div class="meta">${esc([m.POLY_NM, area, m.REELE_GBN_NM, (m.BTH_DATE || '').slice(0, 4) && (m.BTH_DATE || '').slice(0, 4) + '년생'].filter(Boolean).join(' · '))}<br>자료가 마지막으로 바뀐 날 ${d}</div>
-<div class="lead">${esc(lead)}</div>
+<h1${en(`Rep. ${nmE}`)}>${esc(nm)} 의원<small>${esc([m.HJ_NM, m.ENG_NM].filter(Boolean).join(' · '))}</small></h1>
+<div class="meta"${en(`${partyE} · ${areaE} · ${reE}${m.BTH_DATE ? ` · born ${m.BTH_DATE.slice(0, 4)}` : ''} · Data last changed ${d}`)}>${esc([m.POLY_NM, area, m.REELE_GBN_NM, (m.BTH_DATE || '').slice(0, 4) && (m.BTH_DATE || '').slice(0, 4) + '년생'].filter(Boolean).join(' · '))}<br>자료가 마지막으로 바뀐 날 ${d}</div>
+<div class="lead"${en(leadE)}>${esc(lead)}</div>
 <div class="kpis"><div class="kpi"><div class="n">${nf(L.length)}</div><div class="l">대표발의</div></div><div class="kpi"><div class="n">${nf(pass.length)}</div><div class="l">본회의 가결</div></div><div class="kpi"><div class="n">${nf(alt)}</div><div class="l">대안 등에 반영</div></div><div class="kpi"><div class="n">${nf(s.co)}</div><div class="l">공동발의 참여</div></div></div>
 ${L.length ? `<h2>대표발의 법안은 어떻게 처리됐나</h2>
 <div class="t"><table><tr><th>처리 결과</th><th class="r">건수</th></tr>${Object.entries(R).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="r">${nf(n)}</td></tr>`).join('')}</table></div>
