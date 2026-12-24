@@ -4,7 +4,12 @@ on:
   schedule:
     # 매 시간 정시 (0분)
     - cron: '0 * * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: '시험용: 점검 결과와 상관없이 실패한 것처럼 이슈를 연다'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,45 +49,48 @@ jobs:
             if [ "$PUSHED" != "1" ]; then echo "::error::git push 3회 실패 — 이 실행의 커밋은 반영되지 않았다"; exit 1; fi
           fi
 
-      - name: Critical 실패 시 issue 자동 생성
-        if: steps.check.outcome == 'failure'
+      # 열린 이슈는 하나만 둔다. 계속 실패하면 댓글(6시간에 한 번), 정상이면 닫는다.
+      # 저장소 알림이 꺼져 있으면 담당자로 지정해야 알림이 간다 — 9월 이슈 2건이 그래서 석 달 방치됐다.
+      - name: 실패하면 이슈 열기, 정상이면 닫기
+        if: always() && (steps.check.outcome == 'failure' || steps.check.outcome == 'success')
         uses: actions/github-script@v7
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+          SIMULATE: ${{ inputs.simulate_failure }}
         with:
           script: |
             const fs = require('fs');
-            const log = JSON.parse(fs.readFileSync('data/health-log.json', 'utf8'));
-            const latest = log[0];
-            const fails = latest.critical_fail || [];
-            if (fails.length === 0) return;
+            const repo = context.repo, simulate = process.env.SIMULATE === 'true';
+            const latest = JSON.parse(fs.readFileSync('data/health-log.json', 'utf8'))[0];
+            const fails = simulate ? [{ url: '/(시험)', status: null, error: '알림 시험' }] : (latest.critical_fail || []);
+            const runUrl = `https://github.com/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
+            const { data } = await github.rest.issues.listForRepo({ ...repo, labels: 'health-check,critical', state: 'open', per_page: 50 });
+            const open = data.filter(i => !i.pull_request);
 
-            // 같은 시간대 issue 이미 있으면 skip
-            const issues = await github.rest.issues.listForRepo({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              labels: 'health-check,critical',
-              state: 'open',
-            });
-            const recent = issues.data.find(i =>
-              Date.now() - new Date(i.created_at).getTime() < 2 * 3600 * 1000
-            );
-            if (recent) {
-              console.log('Recent issue exists:', recent.html_url);
+            if (!simulate && process.env.OUTCOME === 'success') {
+              for (const i of open) {
+                await github.rest.issues.createComment({ ...repo, issue_number: i.number, body: `✅ ${latest.timestamp_kst} 점검에서 모두 정상이라 닫습니다. ${runUrl}` });
+                await github.rest.issues.update({ ...repo, issue_number: i.number, state: 'closed', state_reason: 'completed' });
+                console.log('닫음', i.number);
+              }
               return;
             }
+            if (fails.length === 0) return;
 
-            const body = `**시간**: ${latest.timestamp_kst}
-            **사이트 버전 감지**: ${latest.site_version || '미감지'}
-            **평균 응답**: ${latest.avg_response_ms}ms
-
-            ### Critical 실패 목록
-            ${fails.map(f => `- \`${f.url}\` → status ${f.status || 'ERR'} ${f.error || ''}`).join('\n')}
-
-            전체 로그: [data/health-log.json](https://github.com/${context.repo.owner}/${context.repo.repo}/blob/main/data/health-log.json)
-            `;
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: `🚨 사이트 health check 실패 — ${latest.timestamp_kst}`,
-              body,
-              labels: ['health-check', 'critical'],
-            });
+            const body = [
+              `**${latest.timestamp_kst}** (한국시간) 점검에서 접속에 실패한 주소가 있습니다.`,
+              '',
+              ...fails.map(f => `- \`${f.url}\` → 상태 ${f.status || '응답 없음'} ${f.error || ''}`),
+              '',
+              `- 사이트 버전: ${latest.site_version || '확인 못 함'}`,
+              `- 평균 응답: ${latest.avg_response_ms}ms`,
+              `- 실행 기록: ${runUrl}`,
+              '',
+              '다음 점검이 정상이면 이 이슈는 저절로 닫힙니다.',
+            ].join('\n');
+            if (open.length) {
+              if (Date.now() - new Date(open[0].updated_at).getTime() < 6 * 3600 * 1000) { console.log('최근에 알림, 건너뜀', open[0].number); return; }
+              await github.rest.issues.createComment({ ...repo, issue_number: open[0].number, body });
+            } else {
+              await github.rest.issues.create({ ...repo, title: '🚨 사이트 접속 점검 실패', body, labels: ['health-check', 'critical'], assignees: [repo.owner] });
+            }
