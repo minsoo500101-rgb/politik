@@ -23,7 +23,7 @@ jobs:
       #   위키 문서가 훼손된 순간의 거짓 약력이 검토 없이 사이트에 실릴 수 있었다. 반영은 사람이 review-wiki-career.js 로 승인.
       - name: 위키 약력 제안 수집 (career 미보유 인사만 · 사이트 반영은 사람 승인 후)
         run: |
-          for t in local_gov_muni committee_secretary vice_minister former_pm former_local edu_superintendent agency_head local_council_speaker; do
+          for t in local_gov_muni vice_minister former_pm former_local edu_superintendent agency_head local_council_speaker; do
             node scripts/wiki-auto-career.js --propose --type=$t --limit=30 || true
           done
 
@@ -32,6 +32,16 @@ jobs:
       # 분석 기사 통계까지 함께 틀려 있었다. 실패해도 나머지 동기화는 진행한다.
       - name: 22대 국회 명부 동기화 (국회 OPEN API)
         run: node scripts/fetch-assembly-22.js || echo "::warning::fetch-assembly-22.js 실패 — 기존 명부 유지"
+
+      # 상임위·예결위 위원장·간사. 의원 명부와 대조하므로 명부 동기화 뒤에 둔다.
+      # 국회 자료 두 개가 어긋나면 아무것도 쓰지 않고 끝난다(exit 1 → 경고만 남기고 기존 값 유지).
+      - name: 상임위 위원장·간사 동기화 (국회 OPEN API)
+        run: node scripts/sync-committees.js --write || echo "::warning::sync-committees.js 건너뜀 — 기존 위원장·간사 유지"
+
+      # 기사의 인물 연결(articles.json)은 자리 id(kr.sec.법사.민 등)를 쓴다. 사람이 바뀌었는데 다시 만들지 않으면
+      # 전임자의 기사가 후임자에게 붙는다.
+      - name: 기사 인물 연결 재생성 (인물이 바뀐 날만)
+        run: git diff --quiet data/politicians.json data/assembly-22.json || node scripts/build-feed-llms.js
 
       # <title>·description·og:*·소개 카드의 "22대 통과 법안 N건"은 손으로 박은 값이라
       # 화면(국회 API 라이브)과 따로 논다. 2026-09-21 점검에서 화면 1,847 vs 표기 1,595로
@@ -68,7 +78,7 @@ jobs:
       - name: 변경사항 확인
         id: check
         run: |
-          if git diff --quiet data/wiki-career-proposals.json data/politicians.json data/assembly-22.json data/economy.json data/eye.json eye.html index.html llms.txt llms-full.txt; then
+          if git diff --quiet data/wiki-career-proposals.json data/politicians.json data/articles.json feed.xml data/assembly-22.json data/economy.json data/eye.json eye.html index.html llms.txt llms-full.txt; then
             echo "changed=false" >> $GITHUB_OUTPUT
           else
             echo "changed=true" >> $GITHUB_OUTPUT
@@ -99,8 +109,8 @@ jobs:
           NEW_VER="${{ steps.ver.outputs.ver }}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/wiki-career-proposals.json data/politicians.json data/assembly-22.json data/economy.json data/eye.json eye.html index.html llms.txt llms-full.txt
-          git commit -m "chore(data): 국회 명부·위키 career 보충 + llms 동기화 (cron) — v${NEW_VER}"
+          git add data/wiki-career-proposals.json data/politicians.json data/articles.json feed.xml data/assembly-22.json data/economy.json data/eye.json eye.html index.html llms.txt llms-full.txt
+          git commit -m "chore(data): 국회 명부·위원장·간사 갱신 + llms 동기화 (cron) — v${NEW_VER}"
           # 세 번 다 실패하면 스텝을 실패시킨다 — 예전 루프는 마지막 sleep 이 성공이라 실패를 삼켰다
           # (law-singu 가 9/19~9/25 매일 푸시 실패했는데 전부 초록불이었다).
           PUSHED=0

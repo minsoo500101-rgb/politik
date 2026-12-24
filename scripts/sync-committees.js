@@ -3,6 +3,7 @@
  * 상임위·예결위 위원장과 간사를 국회 OPEN API(열린국회정보) 기준으로 politicians.json 에 맞춘다.
  *   nktulghcadyhmiqxi 위원회 위원 명단(직위·의원코드) ↔ nxrvzonlafugpqjuh 위원회 현황 — 둘이 어긋나면 쓰지 않는다.
  * 약력은 넣지 않는다: 이 항목들은 화면에서 의원 본인 카드에 합쳐지고, 의원 약력은 국회 API에서 바로 온다.
+ * 매일 daily-sync.yml 이 돌린다. 어긋나거나 응답이 없으면 그날은 건너뛰고 기존 값을 둔다. 새 위원장의 term_start(선출일)는 손으로 채운다.
  * 사용: node scripts/sync-committees.js [--write]
  */
 const fs = require('fs'), path = require('path');
@@ -55,6 +56,13 @@ async function rows(svc) {
   if (changed && process.argv.includes('--write')) {
     db.version++; fs.writeFileSync(P, JSON.stringify(db, null, 2) + (raw.endsWith('\n') ? '\n' : ''));
     const f = path.join(ROOT, 'index.html');
+    // 화면·llms 에 손으로 적힌 인원수도 같이 맞춘다(간사 자리가 비거나 채워지면 인원이 달라진다)
+    const leg = (a) => a.filter((p) => p.group === 'legislative').length, was = JSON.parse(before);
+    for (const g of ['index.html', 'llms.txt', 'llms-full.txt'].map((x) => path.join(ROOT, x))) {
+      const t = fs.readFileSync(g, 'utf8');
+      const u = t.replace(new RegExp(`(자체 (?:DB )?)${was.length}(?!\\d)`, 'g'), `$1${rest.length}`).replace(new RegExp(`(직책자 )${leg(was)}명`, 'g'), `$1${leg(rest)}명`);
+      if (u !== t) fs.writeFileSync(g, u);
+    }
     fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/const POLITICIANS_VER = \d+;/, `const POLITICIANS_VER = ${db.version};`).replace(/href="\/data\/politicians\.json\?v=\d+"/, `href="/data/politicians.json?v=${db.version}"`));
   }
   console.log(`위원장 ${chairs.length} · 간사 ${secs.length} · 전체 ${rest.length}명 — ${changed ? (process.argv.includes('--write') ? '저장' : '미리보기') : '변경 없음'}`);
