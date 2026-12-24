@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=43" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=44" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.12</a>
+      <a href="/changelog" id="foot-year">V33.13</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 43;
+const POLITICIANS_VER = 44;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -7077,6 +7077,12 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.13', date: '2026-12-24', title: '다섯 정당 지도부, 현직으로 교체', items: [
+    "정당 페이지의 지도부가 지난해 명단에 머물러 있었다. 더불어민주당·국민의힘·조국혁신당·개혁신당·진보당의 대표, 원내대표, 최고위원 등 31명을 11~12월 보도로 재직을 확인해 새로 적었다.",
+    "국회의원이 아닌 지도부 8명은 그동안 화면에서 빠져 있었다. 이제 '원외' 표시와 함께 나온다.",
+    "더불어민주당 최고위원 한 자리는 12월 21일부터 비어 있어 적지 않았다.",
+    "정당 소개에 적힌 옛 의석수를 지우고, 조국혁신당 이념 설명의 '반(反)검찰개혁'을 '검찰개혁'으로 바로잡았다."
+  ]},
   { v: 'V33.12', date: '2026-12-24', title: '부처 차관 29명, 현직으로 교체', items: [
     "도감에 남아 있던 전 정부 때 차관들을 현직으로 바꿨다. 12월 총리·장차관 일정과 임명 보도로 재임을 확인했고, 출신 학교와 경력도 원문과 대조해 새로 적었다.",
     "없던 자리 세 곳을 더했다. 기획예산처 차관, 기후에너지환경부 제2차관, 중소벤처기업부 제2차관이다. 도감 인원은 538명에서 541명이 됐다.",
@@ -11890,22 +11896,22 @@ function renderPartyPage(partyName) {
   const others = members.filter(m => !mps.includes(m));
   // 정당 지도부 (party_roles에서)
   const leaders = (PARTY_ROLES[partyName] || []).map(r => {
-    const matched = mps.find(m => m.HG_NM === r.mp_name) || others.find(m => m.HG_NM === r.mp_name);
-    return { ...r, member: matched };
-  }).filter(r => r.member);
+    // 원외 인사는 mp_name이 없다. 이름만으로 찾으면 동명이인(예: 김재원)에 붙으므로 링크 없는 카드로 보여 준다
+    return { ...r, member: r.mp_name ? mps.find(m => m.HG_NM === r.mp_name) : null };
+  }).filter(r => r.member || !r.mp_name);
 
   const leadersHtml = leaders.length ? `
     <div class="sub-section">
       <h2>지도부 <span class="cnt">${leaders.length}명</span></h2>
       <div class="grid">${leaders.map(r => {
-        const m = r.member;
+        const m = r.member || { HG_NM: r.name, ORIG_NM: r.note };
         const initial = (m.HG_NM || '?').charAt(0);
-        const photo = state.photos.get(m.MONA_CD);
+        const photo = r.member ? state.photos.get(m.MONA_CD) : null;
         const avatar = photo?.thumb
           ? `<img src="${escapeHtml(photo.thumb)}" loading="lazy" alt="${escapeHtml(m.HG_NM)}" onerror="this.replaceWith(document.createTextNode('${escapeHtml(initial)}'))">`
           : escapeHtml(initial);
         return `
-          <div class="card" data-id="${escapeHtml(m.MONA_CD)}">
+          <div class="card"${r.member ? ` data-id="${escapeHtml(m.MONA_CD)}"` : ' style="cursor:default"'}>
             <div class="card-bar" style="background:${color}"></div>
             <div class="card-body">
               <div class="avatar">${avatar}</div>
@@ -11916,8 +11922,8 @@ function renderPartyPage(partyName) {
               </div>
             </div>
             <div class="card-foot">
-              <span>${escapeHtml(r.since || '')}</span>
-              <span class="badge">당직</span>
+              <span>${r.since ? escapeHtml(r.since) + '~' : ''}</span>
+              <span class="badge"${r.checked ? ` title="재직 확인: ${escapeHtml(r.checked)}"` : ''}>${r.member ? '당직' : '원외'}</span>
             </div>
           </div>
         `;
@@ -11925,7 +11931,7 @@ function renderPartyPage(partyName) {
     </div>` : '';
 
   // 분류: 의원 vs 단체장/장관 등
-  const leaderIds = new Set(leaders.map(r => r.member.MONA_CD));
+  const leaderIds = new Set(leaders.filter(r => r.member).map(r => r.member.MONA_CD));
   const restMps = mps.filter(m => !leaderIds.has(m.MONA_CD));
   const restOthers = others.filter(m => !leaderIds.has(m.MONA_CD));
 
@@ -12345,7 +12351,7 @@ function renderDetail(id) {
 
   // 정당 직책 확인 (mp_name 일치)
   const partyRolesForThis = [];
-  if (m.POLY_NM && PARTY_ROLES[m.POLY_NM]) {
+  if ((m._group === 'legislative' || !m._group) && m.POLY_NM && PARTY_ROLES[m.POLY_NM]) {
     for (const r of PARTY_ROLES[m.POLY_NM]) {
       if (r.mp_name === m.HG_NM) partyRolesForThis.push(r);
     }
@@ -13750,7 +13756,7 @@ function route() {
     const partyName = decodeURIComponent(pMatch[1]);
     view.innerHTML = renderPartyPage(partyName);
     document.getElementById('back-home')?.addEventListener('click', () => { nav('/'); });
-    document.querySelectorAll('.card').forEach(el => {
+    document.querySelectorAll('.card[data-id]').forEach(el => {
       el.addEventListener('click', () => { nav(`/m/${encodeURIComponent(el.dataset.id)}`); });
     });
     if (filterBar) filterBar.style.display = 'none';
