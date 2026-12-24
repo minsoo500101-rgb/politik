@@ -9490,7 +9490,7 @@ const glossaryState = { data: null, filter: { q: '', category: '' } };
 async function loadGlossary() {
   if (glossaryState.data) return glossaryState.data;
   try {
-    const r = await fetch('/data/glossary.json');
+    const r = await fetch('/data/glossary.json', { cache: 'no-cache' });
     glossaryState.data = await r.json();
     return glossaryState.data;
   } catch { return null; }
