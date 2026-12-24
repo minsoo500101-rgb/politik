@@ -7,7 +7,7 @@
  *
  * 사용: node scripts/register-articles.js <spec.json> <home.json>
  *   home.json = [{ slug, d, ic, tt, sub }]  — 홈 행의 짧은 제목·부제(<b> 허용). 순서대로 위에 붙는다.
- *   영어 기사(lang:'en')는 여기서 다루지 않는다(english.html 허브는 따로).
+ *   영어 기사는 따로 두지 않는다(2026-12-24 폐지, 페이지 번역 버튼 assets/translate.js 로 대체).
  */
 const fs = require('fs');
 const path = require('path');

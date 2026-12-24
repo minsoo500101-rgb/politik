@@ -127,7 +127,7 @@ function main() {
     '    <li><a href="https://patchkr.com/analysis.html">분석·기록</a></li>',
     '    <li><a href="https://patchkr.com/economy">경제 지표</a> · <a href="https://patchkr.com/crisis.html">국가 지표 신호등</a></li>',
     '    <li><a href="https://patchkr.com/committees">국회 위원회</a> · <a href="https://patchkr.com/rankings">의원 활동 랭킹</a></li>',
-    '    <li><a href="https://patchkr.com/world">국제 비교 12개국</a> · <a href="https://patchkr.com/english.html">Korea, Explained (English)</a></li>',
+    '    <li><a href="https://patchkr.com/world">국제 비교 12개국</a></li>',
     '    <li><a href="https://patchkr.com/about">사이트 소개</a> · <a href="https://patchkr.com/business">광고·데이터 문의</a> · <a href="https://patchkr.com/changelog">변경 이력</a> · <a href="https://patchkr.com/developers">개발자·AI 가이드</a></li>',
     '  </ul>',
     '',

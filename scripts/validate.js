@@ -237,7 +237,7 @@ apiFiles.forEach(f => {
 // hreflang 짝 일관성 — 한 묶음(ko·en·x-default)은 모든 구성원 페이지에서 같아야 한다.
 // 2026-10-19 점검: 계엄 해설 한·영이 서로 다른 x-default 를, 영어 허브는 답신 없는 analysis.html 을 ko 로 가리키고 있었다.
 try {
-  const PAGE = (u) => { const p = u.replace('https://patchkr.com', '') || '/'; return p === '/' ? 'index.html' : p === '/en' ? 'english.html' : p.replace(/^\//, ''); };
+  const PAGE = (u) => { const p = u.replace('https://patchkr.com', '') || '/'; return p === '/' ? 'index.html' : p.replace(/^\//, ''); };
   let pairs = 0;
   for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith('.html'))) {
     const h = fs.readFileSync(path.join(ROOT, f), 'utf8').slice(0, 8000);
@@ -382,7 +382,7 @@ try {
   for (const m of (navSeg + homeSeg).matchAll(/href="(\/[a-z0-9\-\/]*)"/g)) {
     const p = m[1];
     // vercel.json rewrite로 정적 파일에 매핑되는 클린 경로는 SPA 라우트가 아니므로 제외
-    const REWRITES = ['/about', '/privacy', '/business', '/en'];
+    const REWRITES = ['/about', '/privacy', '/business'];
     if (p === '/' || p.endsWith('.html') || routes.has(p) || REWRITES.includes(p) || /^\/(m|bill|party|group|election2026)\//.test(p)) continue;
     warn(`SEO 메타 테이블에 없는 경로 링크: ${p}`);
   }

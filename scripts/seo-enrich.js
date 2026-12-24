@@ -12,7 +12,6 @@ const IMG = { '@type': 'ImageObject', url: OG, width: 1200, height: 630 };
 // 파일: [빵부스러기 leaf 이름, canonical URL, 언어]
 const PAGES = {
   'ballot-shortage.html':    ['6·3 지방선거 투표용지 부족 사태', 'https://patchkr.com/ballot-shortage.html', 'ko'],
-  'ballot-shortage-en.html': ['2026 South Korea Ballot-Shortage Crisis', 'https://patchkr.com/ballot-shortage-en.html', 'en'],
   'judiciary.html':          ['사법부 구성·임명·독립성 팩트체크', 'https://patchkr.com/judiciary.html', 'ko'],
   'martial-law.html':        ['윤석열 12·3 비상계엄 기록', 'https://patchkr.com/martial-law.html', 'ko'],
   'memorial-day.html':       ['제71회 현충일', 'https://patchkr.com/memorial-day.html', 'ko'],

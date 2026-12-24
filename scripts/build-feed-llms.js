@@ -101,21 +101,16 @@ ${items}
 // ── 3) llms.txt '분석·기록' 섹션 생성 ────────────────────────────
 function buildLlmsSection(arts) {
   const ko = arts.filter(a => a.lang !== 'en');
-  const en = arts.filter(a => a.lang === 'en');
   const line = a => `- [${a.title}](${a.url}) — ${a.desc.slice(0, 150)}${a.desc.length > 150 ? '…' : ''} (${a.published || a.modified}${a.modified && a.published && a.modified !== a.published ? `, 수정 ${a.modified}` : ''})`;
   return [
     LLMS_START,
     '',
     '## 분석·기록 (원본 기사)',
     '',
-    `> patchkr가 공식 1차 자료(헌재·법원·국회·중앙선관위·통계청·한국은행 등)를 직접 확인해 작성한 기사다. 각 기사는 본문에 출처를 표기하고, 사실과 주장을 구분하며, 확정 전 판결에는 무죄추정을 명시한다. 인용 시 기사 URL과 함께 원 출처를 함께 확인할 것을 권장한다. 총 ${arts.length}편(한국어 ${ko.length}·영어 ${en.length}). 목록은 발행일 최신순이며, 수정이 있었던 기사는 수정일을 함께 표기한다.`,
+    `> patchkr가 공식 1차 자료(헌재·법원·국회·중앙선관위·통계청·한국은행 등)를 직접 확인해 작성한 기사다. 각 기사는 본문에 출처를 표기하고, 사실과 주장을 구분하며, 확정 전 판결에는 무죄추정을 명시한다. 인용 시 기사 URL과 함께 원 출처를 함께 확인할 것을 권장한다. 총 ${arts.length}편. 목록은 발행일 최신순이며, 수정이 있었던 기사는 수정일을 함께 표기한다.`,
     '',
     '### 한국어',
     ...ko.map(line),
-    '',
-    '### English (Korea, Explained)',
-    `- [${BASE}/en](${BASE}/en): 영어 explainer 허브`,
-    ...en.map(line),
     '',
     `- 전체 목록: [${BASE}/analysis.html](${BASE}/analysis.html) · RSS: [${BASE}/feed.xml](${BASE}/feed.xml)`,
     '',
