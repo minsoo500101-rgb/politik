@@ -169,7 +169,7 @@ def main():
     updated = esc(date.today().isoformat())
     title = f"🚨 대한민국, 지금 괜찮은가 — 국가 위기 지표판 (빨간불 {red}개) | 대한민국 패치노트"
     desc = (f"출산율 0.80명·가계부채 GDP의 81%·식량자급 20%·에너지 94% 수입… 대한민국의 위기 신호를 한 화면에. "
-            f"빨간불 {red}·노란불 {yellow}·파란불 {green}. 국가데이터처·한국은행·기재부 공식 데이터 기반. 무료.")
+            f"빨간불 {red}·노란불 {yellow}·파란불 {green}. 국가데이터처·한국은행·재정경제부 공식 데이터 기반. 무료.")
     img_obj = {"@type": "ImageObject", "url": f"{BASE}/og-image.png?v=2", "width": 1200, "height": 630}
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "CollectionPage",

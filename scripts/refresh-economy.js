@@ -93,7 +93,7 @@ async function fetchLatest(stat, item, period, year) {
 
   json.version = (json.version || 0) + 1;
   json.updatedAt = new Date().toISOString().slice(0, 10);
-  json._note = `한국 핵심 경제 지표 시계열 (2015~${year}). 출처: 한국은행 ECOS, 통계청 KOSIS, 한국거래소 공식. `
+  json._note = `한국 핵심 경제 지표 시계열 (2015~${year}). 출처: 한국은행 ECOS, 국가데이터처 KOSIS, 한국거래소 공식. `
     + `정부 공식 공개 데이터 인용 — 추가 라이선스 불필요. `
     + `${year}년 시점형 지표(기준금리·환율·코스피·코스닥)는 연말 확정값이 아니라 ${json.updatedAt} 기준 최신 종가다 `
     + `(${asOf.join(' / ')}). 연평균·연합계 지표(물가·실업률·GDP·가계부채·수출)는 연도가 끝나야 값이 확정돼 비워 둔다.`;

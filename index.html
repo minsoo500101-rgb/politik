@@ -212,7 +212,7 @@
     {
       "@type": "Dataset",
       "name": "한국 경제 9개 지표 시계열 (2015~2026)",
-      "description": "기준금리·원/달러 환율·소비자물가 상승률·실업률·GDP 성장률·코스피·코스닥 종가·가계부채/GDP·수출액. 한국은행 ECOS + 통계청 + 관세청 출처. 국가 신용등급(S&P AA·Moody's Aa2·Fitch AA-) 포함. 정부별 임기 비교(박근혜·문재인·윤석열·이재명).",
+      "description": "기준금리·원/달러 환율·소비자물가 상승률·실업률·GDP 성장률·코스피·코스닥 종가·가계부채/GDP·수출액. 한국은행 ECOS + 국가데이터처 + 관세청 출처. 국가 신용등급(S&P AA·Moody's Aa2·Fitch AA-) 포함. 정부별 임기 비교(박근혜·문재인·윤석열·이재명).",
       "url": "https://patchkr.com/economy",
       "creator": {"@id": "https://patchkr.com/#organization"},
       "isAccessibleForFree": true,
@@ -406,7 +406,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
     <li><b>가계부채/GDP 비율</b> 88.1% <span style="color:#6b7280">(2025)</span></li>
     <li><b>수출액</b> 7,093억$ <span style="color:#6b7280">(2025)</span></li>
   </ul>
-  <p style="font-size:13px;color:#6b7280">출처: 한국은행 ECOS·통계청·관세청 · 시점형 지표(금리·환율·주가)의 당해 연도 값은 연말 확정치가 아니라 갱신일 기준 최신 종가입니다 · → <a href="https://patchkr.com/economy">전체 시계열 2015~2026</a></p>
+  <p style="font-size:13px;color:#6b7280">출처: 한국은행 ECOS·국가데이터처·관세청 · 시점형 지표(금리·환율·주가)의 당해 연도 값은 연말 확정치가 아니라 갱신일 기준 최신 종가입니다 · → <a href="https://patchkr.com/economy">전체 시계열 2015~2026</a></p>
 
   <h2 style="margin-top:24px">🏛 인물·국회</h2>
   <ul style="line-height:1.8">
@@ -435,7 +435,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   </ul>
 
   <p style="font-size:13px;color:#6b7280;margin-top:30px;padding-top:20px;border-top:1px solid #e5e7eb">
-    <b>출처</b>: 국회 OPEN API · 중앙선거관리위원회(data.go.kr) · 한국은행 ECOS · 법제처 국가법령정보 · 통계청 · 위키미디어 · IPU Parline · EIU · RSF · TI · OECD<br>
+    <b>출처</b>: 국회 OPEN API · 중앙선거관리위원회(data.go.kr) · 한국은행 ECOS · 법제처 국가법령정보 · 국가데이터처 · 위키미디어 · IPU Parline · EIU · RSF · TI · OECD<br>
     <b>라이선스</b>: 공공누리 1유형 · CC BY-SA 4.0(위키) · MIT(사이트 코드)<br>
     <b>AI 친화</b>: <a href="https://patchkr.com/llms.txt">/llms.txt</a> · <a href="https://patchkr.com/llms-full.txt">/llms-full.txt</a> · <a href="https://patchkr.com/mp.html">22대 국회의원 명단</a> · <a href="https://patchkr.com/cabinet.html">국무총리·장관 명단</a> · <a href="https://patchkr.com/agency-heads.html">기관장 명단</a> · <a href="https://patchkr.com/governors.html">시도지사 명단</a> · <a href="https://patchkr.com/sitemap.xml">/sitemap.xml</a> (130 URL)<br>
     <b>운영</b>: 한양텍(HYT) · 대표 차민수 · 사업자등록번호 555-46-01185 · 본 사이트는 특정 정당·후보를 지지하거나 반대하지 않으며, 정보 제공용입니다.
@@ -545,7 +545,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.22</a>
+      <a href="/changelog" id="foot-year">V33.23</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -4606,7 +4606,7 @@ function renderEconomyPage() {
       <div class="econ-hero">
         <div class="econ-hero-eye">REPUBLIC OF KOREA · ECONOMY</div>
         <h1>💰 한국 경제 지표</h1>
-        <p>한국은행·통계청·관세청 공식 데이터. 정부 임기와 함께 보는 경제 흐름. <span style="color:var(--dim);font-size:12px">평가·전망·예측 없음 — 공식 수치 그대로.</span></p>
+        <p>한국은행·국가데이터처·관세청 공식 데이터. 정부 임기와 함께 보는 경제 흐름. <span style="color:var(--dim);font-size:12px">평가·전망·예측 없음 — 공식 수치 그대로.</span></p>
       </div>
 
       <!-- V23.1/V24.8 — 시세 위젯 (정확한 데이터 출처·시점 표시) -->
@@ -5260,7 +5260,7 @@ function renderEconomyBody() {
     ${creditRatingPanel()}
     ${presidentAvgTable()}
     <div class="econ-foot">
-      📚 <b>출처</b>: 한국은행 ECOS · 통계청 KOSIS · 관세청 · 한국거래소 · S&P·Moody's·Fitch 공식 공개 데이터.<br>
+      📚 <b>출처</b>: 한국은행 ECOS · 국가데이터처 KOSIS · 관세청 · 한국거래소 · S&P·Moody's·Fitch 공식 공개 데이터.<br>
       ${(() => {
         const total = indicators.length;
         const liveCount = indicators.filter(i => i._live).length;
@@ -6635,7 +6635,7 @@ function renderAboutPage() {
         <h2>운영 원칙</h2>
         <ul class="about-ul">
           <li><b>객관 수치만 표시</b> — 평가·해석·의견 없음. 통과/부결, 찬성/반대, 득표율 등 정량 데이터만.</li>
-          <li><b>공공 출처 우선</b> — 국회·중앙선거관리위원회·국가법령정보센터·인사혁신처·통계청 등 공식 데이터.</li>
+          <li><b>공공 출처 우선</b> — 국회·중앙선거관리위원회·국가법령정보센터·인사혁신처·국가데이터처 등 공식 데이터.</li>
           <li><b>오류 즉시 수정</b> — 사실 오류 발견 시 <a href="https://github.com/minsoo500101-rgb/politik/issues" target="_blank" rel="noopener">GitHub 이슈</a>로 신고하시면 1~2일 내 반영.</li>
           <li><b>완전 무료</b> — 핵심 데이터·검색·시각화 무료 영구 제공. 광고는 정치 광고를 차단합니다.</li>
         </ul>
@@ -7075,6 +7075,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.23', date: '2026-12-25', title: '기관명을 새 이름으로', items: [
+    '출처와 안내에 남아 있던 통계청·기획재정부를 지금 이름인 국가데이터처·재정경제부로 바꿨다. 영어·일본어·중국어 번역도 같이 바꿨다.',
+    '인물 경력, 법령 원문, 지난 변경이력은 당시 기관명을 그대로 둔다.',
+  ] },
   { v: 'V33.22', date: '2026-12-25', title: '원문 오류 바로잡기 — 경제 수치·재판 현황·용어 사전', items: [
     "2025년 경제 지표 정정: 성장률 1.8→1.1%, 물가 1.9→2.1%, 실업률 2.7→2.8%, 수출 7,100억→7,093억 달러. 2015~2024년 성장률도 한국은행 ECOS의 현재 공식 값으로 바꿨다.",
     "기사 정정·갱신: 2026년 정기국회 회차(제430회→제439회), 드론작전 재판 항소심(징역 23년), 김건희 씨 주가조작·통일교 사건 확정(징역 4년), 검찰청 폐지와 전남광주통합특별시 출범의 시제, 월드컵 탈락 확정 등.",
@@ -11742,7 +11746,7 @@ function renderHome() {
           <div class="domain-icon">💰</div>
           <div class="domain-body">
             <div class="domain-h">경제 (Economy) <span style="font-size:10px;color:var(--ok);font-weight:700;padding:2px 6px;background:rgba(16,185,129,0.15);border-radius:6px;margin-left:4px">NEW</span></div>
-            <div class="domain-meta">한국은행·통계청 라이브 지표 + 정부 임기 시너지</div>
+            <div class="domain-meta">한국은행·국가데이터처 라이브 지표 + 정부 임기 시너지</div>
             <div class="domain-stats">
               <span><b>8</b>개 지표</span>
               <span>금리 · 환율 · 물가 · 실업률 · GDP · 수출</span>
