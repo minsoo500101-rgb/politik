@@ -7,8 +7,10 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), P = path.join(ROOT, 'data/politicians.json');
 const raw = fs.readFileSync(P, 'utf8'), db = JSON.parse(raw), off = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/officials.json'), 'utf8')).people;
-const TYPE = { agency: ['agency_head', '기관장', 'executive'], cabinet: ['minister', '장관', 'executive'], vice: ['vice_minister', '차관', 'executive'], governor: ['local_gov_head', '광역단체장', 'local'] };
+const TYPE = { agency: ['agency_head', '기관장', 'executive'], cabinet: ['minister', '장관', 'executive'], vice: ['vice_minister', '차관', 'executive'], governor: ['local_gov_head', '광역단체장', 'local'], judge: ['judge', '대법관', 'judicial'] };
 let n = 0;
+// 사법부는 officials.json 명단이 전부다: 퇴임해 빠진 사람은 도감에서도 뺀다
+if (off.some((o) => o.kind === 'judge')) db.people = db.people.filter((p) => { const keep = p.group !== 'judicial' || off.some((o) => o.id === p.id); if (!keep) { n++; console.log(`- 퇴임: ${p.role} ${p.name_ko}`); } return keep; });
 for (const o of off) {
   let p = db.people.find((x) => x.id === o.id);
   if (!p) { const [type, type_label, group] = TYPE[o.kind]; p = { id: o.id, type, type_label, group }; const last = db.people.map((x) => x.type).lastIndexOf(type); db.people.splice(last + 1, 0, p); }
