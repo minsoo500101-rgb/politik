@@ -332,7 +332,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
 <!-- Google AdSense (승인 심사용) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1352114558631968"
      crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/assets/app.css?v=7c82fe8d">
+<link rel="stylesheet" href="/assets/app.css?v=e6dd6be6">
 <script defer src="/_vercel/insights/script.js"></script><style id="ko-type">body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}h1,h2,h3,h4,h5,h6,button{text-wrap:balance}p,li,td,dd,blockquote,figcaption{text-wrap:pretty}.nw{white-space:nowrap}</style><!--HUD--><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="/assets/hud.css?v=fcef5e21" id="hud"><script>try{var d=document.documentElement;if(localStorage.getItem('politik:ui')==='light')d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script><script defer src="/assets/hud.js?v=9d31c258"></script><!--/HUD--></head>
 <body>
 
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.16</a>
+      <a href="/changelog" id="foot-year">V33.17</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -6232,7 +6232,7 @@ async function renderTodayTrendForSector(sector) {
       personTarget.innerHTML = data.persons.slice(0, 12).map((p, i) => {
         const m = p.member;
         const partyColor_ = m?.POLY_NM ? partyColor(m.POLY_NM) : 'var(--text-2)';
-        const meta = m?.POLY_NM || m?._type_label || '—';
+        const meta = known(m?.POLY_NM) || m?._type_label || '';
         return `
           <div class="td-pol-row" data-mid="${escapeHtml(m?.MONA_CD || '')}" data-name="${escapeHtml(p.name)}">
             <span class="td-rank">${i + 1}</span>
@@ -7064,7 +7064,7 @@ function renderDexCard(m, group) {
       <div class="dex-card-avatar">${avatar}</div>
       <div class="dex-card-body">
         <div class="dex-card-name">${escapeHtml(m.HG_NM)}</div>
-        <div class="dex-card-meta" style="color:${color}">${escapeHtml(m.POLY_NM || m._type_label || '—')}</div>
+        <div class="dex-card-meta" style="color:${color}">${escapeHtml(known(m.POLY_NM) || m._type_label || '')}</div>
         <div class="dex-card-role">${escapeHtml(m.CMIT_NM || m.ELECT_GBN_NM || m._type_label || m.ORIG_NM || '')}</div>
       </div>
       <div class="dex-card-foot">
@@ -7079,6 +7079,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.17', date: '2026-12-24', title: '인물 목록 카드의 빈 줄 정리', items: [
+    "정당이나 지역이 없는 장관·청장·대법관·역대 인물의 목록 카드에서 '—'로 채워져 있던 줄을 없앴다.",
+    "대법관과 헌법재판관 카드에는 소속 기관을 적었다."
+  ]},
   { v: 'V33.16', date: '2026-12-24', title: '국회의원이 아닌 인물 페이지 정리', items: [
     "장관·단체장·교육감·대법관·역대 인물 페이지에서 지역구, 선수, 의원회관처럼 국회의원에게만 맞는 칸을 뺐다. 대신 직책, 소속, 지역, 임기를 보인다.",
     "대법관과 재판관 페이지의 '같은 상임위'를 소속 기관 구성원으로 바꿨다.",
@@ -9099,19 +9103,19 @@ async function buildMemberCard(memberId) {
           <div style="flex:1">
             <div style="font-size:16px;font-weight:800;letter-spacing:3px;opacity:0.85;margin-bottom:4px">POLITICIAN PROFILE</div>
             <h1 style="font-size:64px;font-weight:900;margin:0;letter-spacing:-2px;line-height:1">${escapeHtml(m.HG_NM)}</h1>
-            <div style="font-size:24px;margin-top:10px;font-weight:700;background:rgba(255,255,255,0.2);display:inline-block;padding:4px 16px;border-radius:20px">${escapeHtml(m.POLY_NM || m._type_label || '—')}</div>
+            <div style="font-size:24px;margin-top:10px;font-weight:700;background:rgba(255,255,255,0.2);display:inline-block;padding:4px 16px;border-radius:20px">${escapeHtml(known(m.POLY_NM) || m._type_label || '')}</div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
           <div style="background:rgba(255,255,255,0.13);border-radius:14px;padding:20px">
             <div style="font-size:13px;opacity:0.8;font-weight:700;letter-spacing:1px;margin-bottom:4px">소속</div>
-            <div style="font-size:22px;font-weight:800">${escapeHtml(m.POLY_NM || m._type_label || '—')}</div>
+            <div style="font-size:22px;font-weight:800">${escapeHtml(known(m.POLY_NM) || m._type_label || '')}</div>
             ${m.REELE_GBN_NM ? `<div style="font-size:14px;opacity:0.75;margin-top:4px">${escapeHtml(m.REELE_GBN_NM)}</div>` : ''}
           </div>
           <div style="background:rgba(255,255,255,0.13);border-radius:14px;padding:20px">
             <div style="font-size:13px;opacity:0.8;font-weight:700;letter-spacing:1px;margin-bottom:4px">지역구</div>
-            <div style="font-size:22px;font-weight:800">${escapeHtml(m.ORIG_NM || m._type_label || '—')}</div>
+            <div style="font-size:22px;font-weight:800">${escapeHtml(known(m.ORIG_NM) || m._type_label || '')}</div>
           </div>
           <div style="background:rgba(255,255,255,0.13);border-radius:14px;padding:20px">
             <div style="font-size:13px;opacity:0.8;font-weight:700;letter-spacing:1px;margin-bottom:4px">대표발의</div>
@@ -11939,7 +11943,7 @@ function renderPartyPage(partyName) {
               <div class="card-meta">
                 <div class="card-name">${escapeHtml(m.HG_NM)}</div>
                 <div class="card-party" style="color:${color}; font-size: 11px;">${escapeHtml(r.role)}</div>
-                <div class="card-sub">${escapeHtml(m.ORIG_NM || '—')}</div>
+                ${cardLine('card-sub', known(m.ORIG_NM))}
               </div>
             </div>
             <div class="card-foot">
@@ -12076,7 +12080,12 @@ function renderPartyPage(partyName) {
   `;
 }
 
+// 확인된 값만 — 비어 있거나 '—'인 값은 줄 자체를 만들지 않는다
+const known = v => v && v !== '—' ? v : '';
+const cardLine = (cls, v, style = '') => v ? `<div class="${cls}"${style ? ` style="${style}"` : ''}>${escapeHtml(v)}</div>` : '';
+
 function memberCardHTML(m) {
+  const badge = known(m.CMIT_NM) || (isOffice(m) ? '' : '비위원');
   const color = partyColor(m.POLY_NM);
   const initial = (m.HG_NM || '?').charAt(0);
   const photo = state.photos.get(m.MONA_CD);
@@ -12090,13 +12099,13 @@ function memberCardHTML(m) {
         <div class="avatar">${avatar}</div>
         <div class="card-meta">
           <div class="card-name">${escapeHtml(m.HG_NM)}</div>
-          <div class="card-party" style="color:${color}">${escapeHtml(m.POLY_NM || '—')}</div>
-          <div class="card-sub">${escapeHtml(m.ORIG_NM || '—')}</div>
+          ${cardLine('card-party', known(m.POLY_NM), `color:${color}`)}
+          ${cardLine('card-sub', known(m.ORIG_NM) || courtOf(m))}
         </div>
       </div>
       <div class="card-foot">
         <span>${escapeHtml(m.REELE_GBN_NM || m._type_label || '')}</span>
-        <span class="badge">${escapeHtml(m.CMIT_NM || '—')}</span>
+        ${badge ? `<span class="badge">${escapeHtml(badge)}</span>` : ''}
       </div>
     </div>
   `;
@@ -12148,31 +12157,7 @@ function renderGrid() {
     `;
   }
 
-  const cards = filtered.map(m => {
-    const color = partyColor(m.POLY_NM);
-    const initial = (m.HG_NM || '?').charAt(0);
-    const photo = state.photos.get(m.MONA_CD);
-    const avatar = (photo && photo.thumb)
-      ? `<img src="${escapeHtml(photo.thumb)}" loading="lazy" alt="${escapeHtml(m.HG_NM)}" onerror="this.replaceWith(document.createTextNode('${escapeHtml(initial)}'))">`
-      : escapeHtml(initial);
-    return `
-      <div class="card" data-id="${escapeHtml(m.MONA_CD)}">
-        <div class="card-bar" style="background:${color}"></div>
-        <div class="card-body">
-          <div class="avatar">${avatar}</div>
-          <div class="card-meta">
-            <div class="card-name">${escapeHtml(m.HG_NM)}</div>
-            <div class="card-party" style="color:${color}">${escapeHtml(m.POLY_NM || '—')}</div>
-            <div class="card-sub">${escapeHtml(m.ORIG_NM || '—')}</div>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span>${escapeHtml(m.REELE_GBN_NM || '')}</span>
-          <span class="badge">${escapeHtml(m.CMIT_NM || '비위원')}</span>
-        </div>
-      </div>
-    `;
-  }).join('');
+  const cards = filtered.map(memberCardHTML).join('');
 
   return `
     <div class="result-meta"><b>${filtered.length}</b>명 표시 (전체 <b>${state.members.length}</b>명)</div>
@@ -12406,7 +12391,7 @@ function renderDetail(id) {
             <div class="col-avatar" style="color:${partyColor(c.POLY_NM)}">${escapeHtml((c.HG_NM||'?').charAt(0))}</div>
             <div class="col-info">
               <div class="col-name">${escapeHtml(c.HG_NM)}</div>
-              <div class="col-party">${escapeHtml((court ? c.CMIT_NM : c.POLY_NM) || '—')}</div>
+              ${cardLine('col-party', known(court ? c.CMIT_NM : c.POLY_NM))}
             </div>
           </div>
         `).join('')}
@@ -14162,7 +14147,7 @@ async function populateHomeTrend() {
       const target_ = isPolitician ? '' : ' target="_blank" rel="noopener"';
       // 비정치인은 meta(검색량)가 우측 count와 중복 → 정치인(정당)만 meta 표시
       const metaHtml = isPolitician
-        ? `<div class="home-trend-meta" style="color:${pColor}">${escapeHtml(p.POLY_NM || p._type_label || '정치인')}</div>`
+        ? `<div class="home-trend-meta" style="color:${pColor}">${escapeHtml(known(p.POLY_NM) || p._type_label || '정치인')}</div>`
         : '';
       return `
         <a class="home-trend-tile" href="${href}"${target_}>
@@ -14550,7 +14535,7 @@ const AC = (() => {
           <div class="ac-name">${hl(m.HG_NM, q)}</div>
           <div class="ac-sub">${hl(sub, q)}</div>
         </div>
-        <span class="ac-badge" style="background:${color}">${escapeHtml(m.POLY_NM || m._type_label || '')}</span>
+        <span class="ac-badge" style="background:${color}">${escapeHtml(known(m.POLY_NM) || m._type_label || '')}</span>
       </div>`;
   }
   function partyRow(p, q) {
