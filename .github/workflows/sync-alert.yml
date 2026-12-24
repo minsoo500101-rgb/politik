@@ -1,0 +1,72 @@
+name: 자동 동기화 실패 알림
+
+# 매일 도는 데이터 작업이 실패하면 이슈를 열고, 다시 성공하면 닫는다.
+# 2026-12-13~23 daily-sync 가 11일 연속 실패했는데 아무도 몰랐다. 검사 하나만 걸려도 그날 갱신이 전부 멈춘다.
+# 작업별로 이슈는 하나만 연다. 이어서 실패하면 새 이슈 대신 댓글을 단다.
+# 저장소 알림을 꺼 두면 새 이슈 알림이 오지 않으므로 소유자를 담당자로 지정한다(담당자에게는 알림이 간다).
+on:
+  workflow_run:
+    # 각 워크플로의 name: 과 글자까지 같아야 한다. 이름을 바꾸면 여기도 바꿀 것.
+    workflows: ['Daily data sync', 'law-singu', 'Build Static SEO Pages']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: '시험용: 이 실행 번호의 결과로 알림 처리를 다시 한다'
+        required: true
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: sync-alert-${{ github.event.workflow_run.name || 'manual' }}
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 이슈 열기·닫기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: |
+          set -euo pipefail
+          RUN=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID")
+          NAME=$(jq -r .name <<<"$RUN"); RESULT=$(jq -r .conclusion <<<"$RUN"); URL=$(jq -r .html_url <<<"$RUN")
+          WHEN=$(TZ=Asia/Seoul date -d "$(jq -r .run_started_at <<<"$RUN")" '+%Y-%m-%d %H:%M')
+          TITLE="🚨 자동 동기화 실패: $NAME"
+          gh label create sync-failure --color B60205 --description "매일 자동 동기화 실패" --force
+          OPEN=$(gh issue list --label sync-failure --state open --limit 50 --json number,title | jq -r --arg t "$TITLE" '[.[]|select(.title==$t)][0].number // empty')
+          echo "$NAME → $RESULT (열린 이슈: ${OPEN:-없음})"
+
+          case "$RESULT" in
+            success)
+              if [ -n "$OPEN" ]; then gh issue close "$OPEN" --comment "✅ $WHEN 실행이 성공해 닫습니다. $URL"; fi
+              exit 0 ;;
+            failure|timed_out|startup_failure) ;;
+            *) exit 0 ;;   # 취소·건너뜀은 알리지 않는다
+          esac
+
+          STEP=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs" --jq '[.jobs[].steps[]? | select(.conclusion=="failure") | .name] | join(", ")' || true)
+          # 원인으로 보이는 줄만 추린다. 로그를 못 읽어도 이슈는 연다
+          WHY=$(gh run view "$RUN_ID" --log-failed 2>/dev/null | cut -f3- | sed -E 's/^\xEF?\xBB?\xBF?[0-9T:.-]+Z //; s/\x1b\[[0-9;]*m//g' | grep -E '❌|💥|Error:|##\[error\]' | grep -v '`' | cut -c1-300 | head -8 || true)
+          {
+            echo "**$WHEN** (한국시간) 실행이 실패했습니다."
+            echo
+            echo "- 멈춘 단계: ${STEP:-확인 못 함}"
+            echo "- 실행 기록: $URL"
+            echo "- 영향: 이날 이 작업의 갱신이 사이트에 반영되지 않았습니다. 사이트는 이전 데이터로 계속 열립니다."
+            if [ -n "$WHY" ]; then printf '\n원인으로 보이는 기록\n```\n%s\n```\n' "$WHY"; fi
+            echo
+            echo "다음 실행이 성공하면 이 이슈는 저절로 닫힙니다."
+          } > body.md
+          if [ -n "$OPEN" ]; then
+            gh issue comment "$OPEN" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --label sync-failure --assignee "$OWNER" --body-file body.md
+          fi
