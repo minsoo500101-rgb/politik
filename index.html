@@ -157,7 +157,7 @@
     {
       "@type": "Dataset",
       "name": "한국 정치인 종합 데이터베이스",
-      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 541명 — 행정부 84(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 276(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
+      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 544명 — 행정부 84(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 276(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 60명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
       "url": "https://patchkr.com/",
       "creator": { "@id": "https://patchkr.com/#organization" },
       "isAccessibleForFree": true,
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=44" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=45" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -414,7 +414,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <h2 style="margin-top:24px">🏛 인물·국회</h2>
   <ul style="line-height:1.8">
     <li><b>22대 국회의원</b> 299명 — 국회 OPEN API 라이브 (정원 300석) → <a href="https://patchkr.com/group/legislative">입법부</a></li>
-    <li><b>정치인 도감</b> 541명 — 행정부 84 · 지방 276 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
+    <li><b>정치인 도감</b> 544명 — 행정부 84 · 지방 276 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
     <li><b>22대 본회의 통과 법안</b> 1,969건 — 발의자·정당·위원회·분야별 → <a href="https://patchkr.com/bills">법안</a></li>
     <li><b>용어 사전</b> 248개 / 15개 분류 → <a href="https://patchkr.com/glossary">용어</a></li>
   </ul>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.13</a>
+      <a href="/changelog" id="foot-year">V33.14</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 44;
+const POLITICIANS_VER = 45;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -920,6 +920,7 @@ async function loadExtraPoliticians() {
       _type_label: p.type_label,
       _group: p.group || 'extra',
       _wiki: p.wiki,
+      _mona: p.mona_cd, // 상임위 위원장·간사: 의원 본인 카드에 합칠 때 쓰는 의원코드
       _dex: true,
       _bioHold: !p.career, // V33.9 — 확인된 약력이 없는 도감 인물. 위키백과 소개도 붙이지 않는다
     }));
@@ -1031,7 +1032,7 @@ const BILL_TOPICS = [
     cmt: ['국방위원회'] },
   { id: 'econ',    label: '경제·산업', icon: '💼', color: '#0d9488',
     kw: ['산업','경제','중소기업','벤처','상공','자영업','전자상거래','특허','전기·전자','자동차','조세','세법','조세특례','세무'],
-    cmt: ['기획재정위원회','산업통상자원중소벤처기업위원회','정무위원회'] },
+    cmt: ['재정경제기획위원회','기획재정위원회','산업통상자원중소벤처기업위원회','정무위원회'] },
   { id: 'land',    label: '교통·국토', icon: '🚧', color: '#a16207',
     kw: ['국토','교통','도로','철도','항공','해운','건설','부동산','주택','도시','택지','건축','자동차관리','여객'],
     cmt: ['국토교통위원회'] },
@@ -6693,7 +6694,7 @@ function renderBusinessPage() {
         <ul class="about-ul">
           <li><b>의원 활동 데이터 피드</b> — 발의·표결 일일 업데이트, JSON/CSV API</li>
           <li><b>법안 모니터링</b> — 키워드 기반 알림, 영향 분석 리포트</li>
-          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 541), 학술/언론 활용</li>
+          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 544), 학술/언론 활용</li>
           <li><b>선거 분석 (시즌)</b> — 9회 지선 등 종합 리포트</li>
           <li><b>커스텀 데이터 추출</b> — 특정 시기·정당·위원회 등 맞춤 추출</li>
         </ul>
@@ -7077,6 +7078,12 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.14', date: '2026-12-24', title: '상임위 위원장·간사 54명, 현직으로 교체', items: [
+    "국회 상임위 17곳과 예산결산특별위원회의 위원장·간사를 열린국회정보의 위원 명단과 위원회 현황으로 대조해 새로 적었다. 38자리는 사람이 바뀌었다.",
+    "빠져 있던 정보위원회와 예산결산특별위원회 간사 세 자리를 더했다. 도감 인원은 541명에서 544명이 됐다.",
+    "위원회 이름도 재정경제기획위원회, 성평등가족위원회로 고쳤다.",
+    "위원장·간사 표시를 이름이 아니라 의원코드로 연결해 이름이 같은 의원에게 잘못 붙지 않게 했다."
+  ]},
   { v: 'V33.13', date: '2026-12-24', title: '다섯 정당 지도부, 현직으로 교체', items: [
     "정당 페이지의 지도부가 지난해 명단에 머물러 있었다. 더불어민주당·국민의힘·조국혁신당·개혁신당·진보당의 대표, 원내대표, 최고위원 등 31명을 11~12월 보도로 재직을 확인해 새로 적었다.",
     "국회의원이 아닌 지도부 8명은 그동안 화면에서 빠져 있었다. 이제 '원외' 표시와 함께 나온다.",
@@ -9291,7 +9298,7 @@ function _triggerDownload(blob, filename) {
 
 function renderDevelopersPage() {
   const endpoints = [
-    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 541명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
+    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 544명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
     { method: 'GET', path: '/api/data/glossary.json', desc: '정치·경제·데이터 용어 사전 248개 (15 카테고리)', example: '/api/data/glossary.json' },
     { method: 'GET', path: '/api/bill', desc: '22대 법안 상세 (국회 OPEN API 프록시)', example: '/api/bill?billId=PRC_X1V5O0G7G3I0L1V5K3P3I8V5M2C3F7' },
     { method: 'GET', path: '/api/law', desc: '국가법령정보 검색 (법령·판례·헌재 결정)', example: '/api/law?target=law&query=공직선거법' },
@@ -14750,7 +14757,7 @@ document.getElementById('theme-toggle').addEventListener('click', () => {
     const filteredExtras = extras.filter(e => {
       // 22대 MP 본인과 이름이 매칭되면 병합 후 별도 entry 제거
       if (['committee_chair','committee_secretary','assembly_leader'].includes(e._type) && mpNames.has(e.HG_NM)) {
-        const mp = members.find(m => m.HG_NM === e.HG_NM);
+        const mp = members.find(m => m.MONA_CD === e._mona) || members.find(m => m.HG_NM === e.HG_NM);
         if (mp) {
           mp.MEM_TITLE = (mp.MEM_TITLE || '') + (mp.MEM_TITLE ? '\n\n' : '') + `[직책] ${e.CMIT_NM || e._type_label}` + (e.MEM_TITLE ? '\n' + e.MEM_TITLE : '');
           if (e._type === 'committee_chair') mp._chairRole = e.CMIT_NM;
