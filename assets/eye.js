@@ -196,7 +196,7 @@
     const rk = RISK.find((r) => hit(r.l) || hit(r.full) || (q.includes('출산') && r.id === 'tfr') || (q.includes('부채') && r.id === 'household_debt') || (q.includes('채무') && r.id === 'national_debt') || (q.includes('고령') && r.id === 'aging'));
     if (rk) { gsel = rk.id; gauges(); say(`› ${rk.full} ${rk.v}${rk.u} (${rk.asof}) — ${rk.hl}`); }
     else if (/코스피|증시|주식/.test(q) && KOSPI.length) { const a = KOSPI[0], b = KOSPI[KOSPI.length - 1]; say(`› 코스피 ${a[0]} ${a[1].toLocaleString('ko-KR')} → ${b[0]} ${b[1].toLocaleString('ko-KR')} (${((b[1] / a[1] - 1) * 100).toFixed(1)}%). 왼쪽 그래프에 커서를 올려 보세요.`); }
-    else if (/재판|윤석열|판결/.test(q)) { const y = EYE.yoon.summary; say(`› 윤석열 전 대통령 형사사건 ${y.total}건 — 확정 ${y.final}, 무죄 ${y.acquittals}(모두 불복), 선고 전 ${y.pending}.`); }
+    else if (/재판|윤석열|판결/.test(q)) { const y = EYE.yoon.summary; say(`› 윤석열 전 대통령 형사사건 ${y.total}건 — 확정 ${y.final}, 무죄 ${y.acquittals}(확정 포함), 1심 선고 전 ${y.pending}.`); }
     else if (/법령|시행/.test(q)) say(`› 곧 시행되는 법령 ${EYE.laws.total}건, 30일 안 ${EYE.laws.soon30}건. 가장 가까운 것: ${EYE.laws.next[0].name}.`);
     else say(`› 사안 ${iss.length}건 · 지역 ${hitR.length ? hitR.join('·') : '없음'} 표시`);
     if (reduce) draw(0);

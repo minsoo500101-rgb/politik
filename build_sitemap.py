@@ -20,6 +20,9 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # 색인 가능한 실제 페이지 (클린 경로). 구 #/그룹·#/history 도 클린으로 전환.
 STATIC_PAGES = [
+    {"path": "/yoon-myung-poll-supreme-court-acquittal-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/public-agency-relocation-174-dec-23-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/workout-act-extended-eight-sunset-bills-stalled-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/cabinet.html", "priority": "0.8", "freq": "weekly"},
     {"path": "/agency-heads.html", "priority": "0.8", "freq": "weekly"},
     {"path": "/governors.html", "priority": "0.8", "freq": "weekly"},
