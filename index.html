@@ -157,7 +157,7 @@
     {
       "@type": "Dataset",
       "name": "한국 정치인 종합 데이터베이스",
-      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 538명 — 행정부 81(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 276(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
+      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 541명 — 행정부 84(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 276(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
       "url": "https://patchkr.com/",
       "creator": { "@id": "https://patchkr.com/#organization" },
       "isAccessibleForFree": true,
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=42" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=43" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -363,21 +363,21 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <p style="font-size:17px;color:#374151;line-height:1.6">국회·중앙선거관리위원회·한국은행·법제처 등 <b>공식 출처의 수치</b>를 모아 검색·비교·시각화하는 무료 데이터 사이트입니다. 해석보다 수치를 싣고, 모든 항목에 원본 출처를 표기합니다. 이 페이지는 자바스크립트 없이 보이는 요약이며, 전체 기능은 자바스크립트를 켜면 이용할 수 있습니다. <span style="color:#6b7280">(2026-12-24 기준 자동 생성)</span></p>
 
   <h2 style="margin-top:24px">📜 법령 — 곧 시행되는 것부터</h2>
-  <p style="color:#374151">공포는 끝났고 <b>시행일만 남은 법령이 636건</b>입니다. 업무 분야로 추려 볼 수 있습니다 → <a href="https://patchkr.com/law-radar.html">곧 시행되는 법령</a></p>
+  <p style="color:#374151">공포는 끝났고 <b>시행일만 남은 법령이 633건</b>입니다. 업무 분야로 추려 볼 수 있습니다 → <a href="https://patchkr.com/law-radar.html">곧 시행되는 법령</a></p>
   <ul style="line-height:1.9">
-    <li><b>2026-12-24</b> 시행 — <a href="https://patchkr.com/law-radar/health.html">국민건강보험법</a> <span style="color:#6b7280">법률·보건복지부 · 제41조의6(요양급여내역 확인시스템 구축ㆍ운영 등) 제43조(요양기관 현황에 대한 신고)</span></li>
-    <li><b>2026-12-24</b> 시행 — <a href="https://patchkr.com/law-radar/health.html">의료법</a> <span style="color:#6b7280">법률·보건복지부,질병관리청 · 제17조의2(처방전) 제18조의2(의약품정보의 확인) 제19조(정보 누설 금지)</span></li>
-    <li><b>2026-12-24</b> 시행 — <a href="https://patchkr.com/law-radar/build.html">제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법</a> <span style="color:#6b7280">법률·국토교통부,행정안전부 · 제313조(비대면협진에 관한 특례)</span></li>
-    <li><b>2026-12-24</b> 시행 — <a href="https://patchkr.com/law-radar/.html">형의 집행 및 수용자의 처우에 관한 법률</a> <span style="color:#6b7280">법률·법무부 · 제5조의2(기본계획의 수립) 제53조의2(수용자자녀 보호를 위한 지원) 제53조의3(수용자자녀를 위한 이송)</span></li>
     <li><b>2026-12-30</b> 시행 — <a href="https://patchkr.com/law-radar/.html">국가정보원법</a> <span style="color:#6b7280">법률·국가정보원 · 제4조(직무) 제5조(국가기관 등에 대한 협조 요청 등)</span></li>
     <li><b>2026-12-30</b> 시행 — <a href="https://patchkr.com/law-radar/corp.html">중소기업제품 구매촉진 및 판로지원에 관한 법률</a> <span style="color:#6b7280">법률·중소벤처기업부 · 제4조(구매 증대)</span></li>
     <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/contract.html">가맹사업거래의 공정화에 관한 법률</a> <span style="color:#6b7280">법률·공정거래위원회 · 제2조(정의) 제14조의2(가맹점사업자단체의 거래조건 변경 협의 등) 제14조의3(가맹점사업자단체의 등록 등)</span></li>
     <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/.html">간토 대지진 조선인 희생사건 진상규명 및 희생자 명예회복에 관한 특별법</a> <span style="color:#6b7280">법률·행정안전부</span></li>
     <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/food.html">건강기능식품에 관한 법률</a> <span style="color:#6b7280">법률·식품의약품안전처 · 제3조(정의) 제17조의2(유전자변형건강기능식품 표시) 제17조의3(비유전자변형건강기능식품 표시)</span></li>
     <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/health.html">노인복지법</a> <span style="color:#6b7280">법률·보건복지부 · 제39조의6(노인학대 신고의무와 절차 등)</span></li>
+    <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/food.html">바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법</a> <span style="color:#6b7280">법률·식품의약품안전처</span></li>
+    <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/food.html">바이오의약품 위탁개발생산 기업 등의 규제지원에 관한 특별법 시행령</a> <span style="color:#6b7280">대통령령·식품의약품안전처</span></li>
+    <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/food.html">수입식품안전관리 특별법</a> <span style="color:#6b7280">법률·식품의약품안전처 · 제29조(등록취소 등)</span></li>
+    <li><b>2026-12-31</b> 시행 — <a href="https://patchkr.com/law-radar/food.html">식품위생법</a> <span style="color:#6b7280">법률·식품의약품안전처 · 제2조(정의) 제12조의2(유전자변형식품 표시) 제12조의3(비유전자변형식품 표시)</span></li>
   </ul>
-  <p style="font-size:14px">분야별: <a href="https://patchkr.com/law-radar/labor.html">인사·노무 15</a> · <a href="https://patchkr.com/law-radar/safety.html">안전·보건 13</a> · <a href="https://patchkr.com/law-radar/privacy.html">개인정보·정보보안 4</a> · <a href="https://patchkr.com/law-radar/tax.html">세무·회계 36</a> · <a href="https://patchkr.com/law-radar/contract.html">계약·거래 7</a> · <a href="https://patchkr.com/law-radar/corp.html">회사·자금 22</a> · <a href="https://patchkr.com/law-radar/build.html">건설·부동산 92</a> · <a href="https://patchkr.com/law-radar/env.html">환경·에너지 49</a> · <a href="https://patchkr.com/law-radar/food.html">식품·위생 37</a> · <a href="https://patchkr.com/law-radar/health.html">의료·복지 98</a> · <a href="https://patchkr.com/law-radar/logi.html">운수·물류 76</a> · <a href="https://patchkr.com/law-radar/edu.html">교육·보육 23</a> · <a href="https://patchkr.com/law-radar/ict.html">IT·통신·콘텐츠 34</a> · <a href="https://patchkr.com/law-radar/agri.html">농림·수산 75</a> · <a href="https://patchkr.com/law-radar/public.html">공공·행정 14</a></p>
-  <p style="font-size:13px;color:#6b7280">법제처 국가법령정보 신구조문대비표 13,270건(현행 5,655건) 기준 · <a href="https://patchkr.com/law-diff.html">법령 신구비교</a> · <a href="https://patchkr.com/law-changes.html">법령 변경 랭킹</a></p>
+  <p style="font-size:14px">분야별: <a href="https://patchkr.com/law-radar/labor.html">인사·노무 15</a> · <a href="https://patchkr.com/law-radar/safety.html">안전·보건 13</a> · <a href="https://patchkr.com/law-radar/privacy.html">개인정보·정보보안 4</a> · <a href="https://patchkr.com/law-radar/tax.html">세무·회계 36</a> · <a href="https://patchkr.com/law-radar/contract.html">계약·거래 7</a> · <a href="https://patchkr.com/law-radar/corp.html">회사·자금 22</a> · <a href="https://patchkr.com/law-radar/build.html">건설·부동산 91</a> · <a href="https://patchkr.com/law-radar/env.html">환경·에너지 49</a> · <a href="https://patchkr.com/law-radar/food.html">식품·위생 37</a> · <a href="https://patchkr.com/law-radar/health.html">의료·복지 96</a> · <a href="https://patchkr.com/law-radar/logi.html">운수·물류 77</a> · <a href="https://patchkr.com/law-radar/edu.html">교육·보육 23</a> · <a href="https://patchkr.com/law-radar/ict.html">IT·통신·콘텐츠 34</a> · <a href="https://patchkr.com/law-radar/agri.html">농림·수산 75</a> · <a href="https://patchkr.com/law-radar/public.html">공공·행정 14</a></p>
+  <p style="font-size:13px;color:#6b7280">법제처 국가법령정보 신구조문대비표 13,284건(현행 5,654건) 기준 · <a href="https://patchkr.com/law-diff.html">법령 신구비교</a> · <a href="https://patchkr.com/law-changes.html">법령 변경 랭킹</a></p>
 
   <h2 style="margin-top:24px">📂 최근 분석·기록</h2>
   <p style="color:#374151">1차 자료를 직접 확인해 작성한 기사 <b>106편</b>. 사실과 주장을 구분하고, 확인하지 못한 것은 본문에 그대로 적습니다.</p>
@@ -414,7 +414,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <h2 style="margin-top:24px">🏛 인물·국회</h2>
   <ul style="line-height:1.8">
     <li><b>22대 국회의원</b> 299명 — 국회 OPEN API 라이브 (정원 300석) → <a href="https://patchkr.com/group/legislative">입법부</a></li>
-    <li><b>정치인 도감</b> 538명 — 행정부 81 · 지방 276 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
+    <li><b>정치인 도감</b> 541명 — 행정부 84 · 지방 276 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
     <li><b>22대 본회의 통과 법안</b> 1,969건 — 발의자·정당·위원회·분야별 → <a href="https://patchkr.com/bills">법안</a></li>
     <li><b>용어 사전</b> 248개 / 15개 분류 → <a href="https://patchkr.com/glossary">용어</a></li>
   </ul>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.11</a>
+      <a href="/changelog" id="foot-year">V33.12</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 42;
+const POLITICIANS_VER = 43;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -6693,7 +6693,7 @@ function renderBusinessPage() {
         <ul class="about-ul">
           <li><b>의원 활동 데이터 피드</b> — 발의·표결 일일 업데이트, JSON/CSV API</li>
           <li><b>법안 모니터링</b> — 키워드 기반 알림, 영향 분석 리포트</li>
-          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 538), 학술/언론 활용</li>
+          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 541), 학술/언론 활용</li>
           <li><b>선거 분석 (시즌)</b> — 9회 지선 등 종합 리포트</li>
           <li><b>커스텀 데이터 추출</b> — 특정 시기·정당·위원회 등 맞춤 추출</li>
         </ul>
@@ -7077,6 +7077,12 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.12', date: '2026-12-24', title: '부처 차관 29명, 현직으로 교체', items: [
+    "도감에 남아 있던 전 정부 때 차관들을 현직으로 바꿨다. 12월 총리·장차관 일정과 임명 보도로 재임을 확인했고, 출신 학교와 경력도 원문과 대조해 새로 적었다.",
+    "없던 자리 세 곳을 더했다. 기획예산처 차관, 기후에너지환경부 제2차관, 중소벤처기업부 제2차관이다. 도감 인원은 538명에서 541명이 됐다.",
+    "매체마다 다르게 적힌 내용은 싣지 않았다.",
+    "인물 페이지의 위키백과 링크와 관심도 조회수가 이름만 같은 다른 사람 문서에서 오던 것을 고쳤다. 본인 문서로 확인된 경우에만 표시한다."
+  ]},
   { v: 'V33.11', date: '2026-12-24', title: '교육감 16명·광역의회 의장 16명, 현직으로 교체', items: [
     "교육감은 중앙선거관리위원회 당선인명부 기준으로, 광역의회 의장은 7월 의장 선출 보도와 광역의원 당선인명부를 대조해 바꿨다. 25곳은 사람이 바뀌었다.",
     "광주와 전남은 통합특별시로 합쳐져 교육감과 의회 의장이 각각 한 명이다. 그래서 도감 인원이 540명에서 538명으로 줄었다.",
@@ -9279,7 +9285,7 @@ function _triggerDownload(blob, filename) {
 
 function renderDevelopersPage() {
   const endpoints = [
-    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 538명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
+    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 541명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
     { method: 'GET', path: '/api/data/glossary.json', desc: '정치·경제·데이터 용어 사전 248개 (15 카테고리)', example: '/api/data/glossary.json' },
     { method: 'GET', path: '/api/bill', desc: '22대 법안 상세 (국회 OPEN API 프록시)', example: '/api/bill?billId=PRC_X1V5O0G7G3I0L1V5K3P3I8V5M2C3F7' },
     { method: 'GET', path: '/api/law', desc: '국가법령정보 검색 (법령·판례·헌재 결정)', example: '/api/law?target=law&query=공직선거법' },
@@ -11647,7 +11653,7 @@ function renderHome() {
             <div class="domain-meta">대통령 · 국무총리 · 17부처 · 외청 · 헌법기관</div>
             <div class="domain-stats">
               <span><b>${(groups.executive||[]).length}</b>명</span>
-              <span>장관 17 · 차관 26 · 외청 23</span>
+              <span>장관 17 · 차관 29 · 외청 23</span>
             </div>
           </div>
         </div>
@@ -12478,7 +12484,7 @@ function renderDetail(id) {
   const bg = (photo && photo.thumb) ? `<div class="d-hero-bg" style="background-image:url('${escapeHtml(photo.thumb)}')"></div><div class="d-hero-overlay"></div>` : '';
   const wikiExtract = (!m._dex && photo && photo.extract) ? photo.extract : '';
   const wikiDesc = (!m._dex && photo && photo.description) ? photo.description : '';
-  const wikiUrl = safeWikiUrl(photo && photo.url, m._wiki || m.HG_NM);
+  const wikiUrl = safeWikiUrl(photo && photo.url, photoQuery(m) || m.HG_NM);
 
   return `
     <div class="d-back" id="back-btn">← 돌아가기</div>
@@ -12544,12 +12550,12 @@ function renderDetail(id) {
           <h2>약력</h2>
           <div style="color:var(--dim);font-size:12px">위키미디어에서 추가 정보를 불러오는 중… 잠시 후 다시 확인해주세요.</div>
         </div>`}
-        <div class="d-section" id="m-trend-section">
+        ${photoQuery(m) ? `<div class="d-section" id="m-trend-section">
           <h2>📊 관심도 (위키 페이지뷰) · 최근 30일</h2>
           <div id="m-trend-body">
             <div class="loading-inline" style="font-size:12px;color:var(--dim);padding:14px 0"><span class="loading-spinner"></span>조회수 로드 중…</div>
           </div>
-        </div>
+        </div>` : ''}
         <div class="d-section" id="m-news-section">
           <h2>📰 최신 뉴스 (네이버)</h2>
           <div id="m-news-body">
@@ -12623,7 +12629,7 @@ function renderDetail(id) {
           <h2>출처</h2>
           <div class="d-list">
             <div class="d-row"><span class="k">기본 정보</span><span class="v"><a href="https://open.assembly.go.kr" target="_blank" rel="noopener">대한민국 국회</a></span></div>
-            <div class="d-row"><span class="k">위키백과</span><span class="v"><a href="https://ko.wikipedia.org/wiki/${encodeURIComponent(m.HG_NM)}" target="_blank" rel="noopener">한국어 위키백과에서 더 보기 →</a></span></div>
+            ${photoQuery(m) ? `<div class="d-row"><span class="k">위키백과</span><span class="v"><a href="https://ko.wikipedia.org/wiki/${encodeURIComponent(photoQuery(m))}" target="_blank" rel="noopener">한국어 위키백과에서 더 보기 →</a></span></div>` : ''}
           </div>
         </div>
       </div>
@@ -13839,7 +13845,7 @@ function route() {
       }
       // 위키 페이지뷰 (관심도) — 최근 30일
       (async () => {
-        const wikiTitle = member._wiki || member.HG_NM;
+        const wikiTitle = photoQuery(member); // 도감 인물은 본인 문서로 확인된 제목만 — 이름만으로 찾으면 동명이인 조회수가 붙는다
         const views = await loadWikiPageViews(wikiTitle, 30);
         const body = document.getElementById('m-trend-body');
         if (!body || !currentRoute().endsWith(memberId)) return;

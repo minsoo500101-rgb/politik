@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), P = path.join(ROOT, 'data/politicians.json');
 const raw = fs.readFileSync(P, 'utf8'), db = JSON.parse(raw), off = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/officials.json'), 'utf8')).people;
-const TYPE = { agency: ['agency_head', '기관장', 'executive'], cabinet: ['minister', '장관', 'executive'], governor: ['local_gov_head', '광역단체장', 'local'] };
+const TYPE = { agency: ['agency_head', '기관장', 'executive'], cabinet: ['minister', '장관', 'executive'], vice: ['vice_minister', '차관', 'executive'], governor: ['local_gov_head', '광역단체장', 'local'] };
 let n = 0;
 for (const o of off) {
   let p = db.people.find((x) => x.id === o.id);
