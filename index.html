@@ -398,13 +398,13 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <ul style="line-height:1.8">
     <li><b>기준금리</b> 3.25% <span style="color:#6b7280">(2026)</span></li>
     <li><b>원/달러 환율</b> 1,338.2원 <span style="color:#6b7280">(2026)</span></li>
-    <li><b>소비자물가 상승률</b> 1.9% <span style="color:#6b7280">(2025)</span></li>
-    <li><b>실업률</b> 2.7% <span style="color:#6b7280">(2025)</span></li>
-    <li><b>GDP 성장률</b> 1.8% <span style="color:#6b7280">(2025)</span></li>
+    <li><b>소비자물가 상승률</b> 2.1% <span style="color:#6b7280">(2025)</span></li>
+    <li><b>실업률</b> 2.8% <span style="color:#6b7280">(2025)</span></li>
+    <li><b>GDP 성장률</b> 1.1% <span style="color:#6b7280">(2025)</span></li>
     <li><b>코스피 종가</b> 5,223pt <span style="color:#6b7280">(2026)</span></li>
     <li><b>코스닥 종가</b> 741pt <span style="color:#6b7280">(2026)</span></li>
     <li><b>가계부채/GDP 비율</b> 88.1% <span style="color:#6b7280">(2025)</span></li>
-    <li><b>수출액</b> 7,100억$ <span style="color:#6b7280">(2025)</span></li>
+    <li><b>수출액</b> 7,093억$ <span style="color:#6b7280">(2025)</span></li>
   </ul>
   <p style="font-size:13px;color:#6b7280">출처: 한국은행 ECOS·통계청·관세청 · 시점형 지표(금리·환율·주가)의 당해 연도 값은 연말 확정치가 아니라 갱신일 기준 최신 종가입니다 · → <a href="https://patchkr.com/economy">전체 시계열 2015~2026</a></p>
 
@@ -545,7 +545,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.21</a>
+      <a href="/changelog" id="foot-year">V33.22</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -5270,7 +5270,7 @@ function renderEconomyBody() {
         }
         return `📦 정적 데이터 (${escapeHtml(d.updatedAt)}) — ECOS API 키가 활성화되면 자동 라이브 전환`;
       })()}<br>
-      ⚠ 본 사이트는 <b>객관 수치 표시</b>만 합니다. 투자 자문·종목 추천 X. 자본시장법 회피.
+      ⚠ 본 사이트는 <b>객관 수치 표시</b>만 합니다. 투자 자문이나 종목 추천은 하지 않습니다.
     </div>
   `;
 }
@@ -5573,7 +5573,7 @@ function renderCommitteesPage() {
     const partyArr = [...byParty.entries()].sort((a, b) => b[1] - a[1]);
     // 위원장 찾기 (JOB_RES_NM에 위원장 포함이면)
     const chair = members.find(m => /위원장/.test(m.JOB_RES_NM || ''));
-    const isSpecial = /특별위원회|예산결산|윤리|정보/.test(name);
+    const isSpecial = /특별위원회|예산결산|윤리/.test(name);
     return { name, members, billCount, partyArr, chair, isSpecial };
   }).sort((a, b) => {
     // 상임위 먼저, 그 다음 인원 많은 순
@@ -6357,7 +6357,7 @@ async function setupTodayEvents() {
             <span>${escapeHtml((b.PROC_DT || '').slice(5))}</span>
           </div>
         </a>`;
-    }).join('') + `<div class="td-pol-foot">최근 7일 본회의 가결 ${recent.length}건 중 6건</div>`;
+    }).join('') + `<div class="td-pol-foot">최근 7일 본회의 가결 ${recent.length}건${recent.length > 6 ? ' 중 6건' : ''}</div>`;
   };
   renderWeekBills();
   if (!state.bills?.length) {
@@ -7075,6 +7075,12 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.22', date: '2026-12-25', title: '원문 오류 바로잡기 — 경제 수치·재판 현황·용어 사전', items: [
+    "2025년 경제 지표 정정: 성장률 1.8→1.1%, 물가 1.9→2.1%, 실업률 2.7→2.8%, 수출 7,100억→7,093억 달러. 2015~2024년 성장률도 한국은행 ECOS의 현재 공식 값으로 바꿨다.",
+    "기사 정정·갱신: 2026년 정기국회 회차(제430회→제439회), 드론작전 재판 항소심(징역 23년), 김건희 씨 주가조작·통일교 사건 확정(징역 4년), 검찰청 폐지와 전남광주통합특별시 출범의 시제, 월드컵 탈락 확정 등.",
+    "용어 사전 30여 곳 정정: 지역구 254석·비례 46석, 탄핵 요건, 대통령 직선제 연혁, 검수완박 헌재 결정(2023년, 법률은 유효), 활동 점수 등급(A~E), 국민의힘 배출 대통령 등.",
+    "위원회 화면이 과학기술정보방송통신위원회와 정보위원회를 특별위원회로 세던 오류를 고쳤다(상임위 15→17). 바뀐 문장은 영어·일본어·중국어 번역도 함께 고쳤다."
+  ]},
   { v: 'V33.21', date: '2026-12-25', title: '일본어·중국어 추가 — 언어 메뉴', items: [
     "위쪽 메뉴에서 한국어·English·日本語·中文(간체)을 고르면 페이지 전체가 바로 바뀐다. 고른 언어는 다음 페이지에서도 이어진다.",
     "한국 정치인의 한자 이름은 국회·선관위 공식 자료에 있는 것을 주로 쓰고, 자료에 없으면 일본어는 가타카나, 중국어는 로마자로 적었다.",
@@ -12304,7 +12310,7 @@ function bindBillDetailHud() {
 function econHudHTML(d) {
   const inds = (d?.indicators || []).filter(i => i.data?.length > 2); if (!inds.length) return '';
   if (!state._eh || !inds.some(i => i.id === state._eh.sel[0])) state._eh = { sel: [inds.find(i => i.id === 'kospi')?.id || inds[0].id, inds.find(i => i.id === 'base_rate')?.id || inds[1]?.id].filter(Boolean) };
-  const fmt = (i, v) => v == null ? '—' : `${Number(v).toLocaleString('ko-KR', { maximumFractionDigits: i.unit === '%' ? 1 : 1 })}${i.unit === '%' ? '%' : i.unit === 'pt' ? '' : i.unit}`;
+  const fmt = (i, v) => v == null ? '—' : `${Number(v).toLocaleString('ko-KR', { maximumFractionDigits: i.unit === '%' ? 2 : 1 })}${i.unit === '%' ? '%' : i.unit === 'pt' ? '' : i.unit}`;
   return `
     <section class="hud-console" aria-label="경제 관제" id="eh">
       <div class="hc-head">
@@ -12323,7 +12329,7 @@ function bindEconHud() {
   const years = [...new Set(inds.flatMap(i => i.data.map(p => p.year)))].sort((a, b) => a - b), y0 = years[0], y1 = years[years.length - 1] + 1;
   const { x, W, H, at } = hudCanvas(cv), L = 60, R = 60, T = 34, B = 30, X = (yr) => L + (yr - y0) / (y1 - y0) * (W - L - R);
   const ym = (s0) => { const [a, b] = String(s0).split('-').map(Number); return a + ((b || 1) - 1) / 12; };
-  const cols = ['#3fe0c8', '#f2c14e'], fmt = (i, v) => v == null ? '—' : `${Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}${i.unit === 'pt' ? '' : i.unit}`;
+  const cols = ['#3fe0c8', '#f2c14e'], fmt = (i, v) => v == null ? '—' : `${Number(v).toLocaleString('ko-KR', { maximumFractionDigits: i.unit === '%' ? 2 : 1 })}${i.unit === 'pt' ? '' : i.unit}`;
   let hy = null;
   const draw = () => {
     x.clearRect(0, 0, W, H); x.font = '16px "IBM Plex Sans KR", sans-serif';

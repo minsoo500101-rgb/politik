@@ -86,10 +86,10 @@ def main():
     sec = []
     if upcoming:
         items = "".join(row(e["name"], f'<b class="dd">{dday(e.get("ef"))}</b>', f'{esc(e.get("kind"))} · {fmt(e.get("ef"))} 시행 · {e["cc"]}개 조 변경') for e in upcoming)
-        sec.append(f'<section><h2>⚡ 곧 시행됩니다 — 미리 안 보면 벌금</h2><p class="sd">시행일이 다가오는 개정. 시행 전에 바뀐 조문을 확인하세요.</p><div class="list">{items}</div></section>')
+        sec.append(f'<section><h2>⚡ 곧 시행됩니다 — 미리 확인하세요</h2><p class="sd">시행일이 다가오는 개정. 시행 전에 바뀐 조문을 확인하세요.</p><div class="list">{items}</div></section>')
     if most:
         items = "".join(row(n, f'<b class="cnt">{c}</b><span class="u">회 개정</span>', f'2025년 이후') for n, c in most)
-        sec.append(f'<section><h2>🔥 2025년, 가장 많이 뜯어고친 법 TOP {len(most)}</h2><p class="sd">2025년 이후 가장 자주 개정된 법령. 그만큼 챙길 게 많다는 뜻.</p><div class="list">{items}</div></section>')
+        sec.append(f'<section><h2>🔥 2025년 이후 가장 많이 뜯어고친 법 TOP {len(most)}</h2><p class="sd">2025년 이후 가장 자주 개정된 법령. 그만큼 챙길 게 많다는 뜻.</p><div class="list">{items}</div></section>')
     if biggest:
         items = "".join(row(e["name"], f'<b class="cnt">{e["cc"]}</b><span class="u">개 조</span>', f'{esc(e.get("kind"))} · {fmt(e.get("ef"))} 시행 · 제{esc(e.get("pubNo"))}호') for e in biggest)
         sec.append(f'<section><h2>💥 한 방에 가장 크게 바뀐 개정 TOP {len(biggest)}</h2><p class="sd">단 한 번의 개정으로 가장 많은 조문을 갈아엎은 사례.</p><div class="list">{items}</div></section>')
