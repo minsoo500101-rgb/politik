@@ -157,7 +157,7 @@
     {
       "@type": "Dataset",
       "name": "한국 정치인 종합 데이터베이스",
-      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 540명 — 행정부 80(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 278(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
+      "description": "약 780명: 22대 국회의원 전원 (국회 OpenAPI 라이브), 자체 DB 538명 — 행정부 81(대통령·총리·장관·차관·외청장·헌법기관장), 사법부 22(대법관·헌법재판관), 지방 276(광역·기초단체장·교육감·광역의회 의장), 역사 102(역대 대통령·총리·정당대표·사법부 수장). 입법부 직책자 54명(의장단·위원장·간사)은 22대 의원과 dedup 병합.",
       "url": "https://patchkr.com/",
       "creator": { "@id": "https://patchkr.com/#organization" },
       "isAccessibleForFree": true,
@@ -317,7 +317,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 <!-- V28.2 — 사전투표율 라이브 fetch: /api/early-vote-rate 신규 (다중 fallback: NEC API·info.nec.go.kr·수동슬롯·8회참고) + 5분 폴링 라이브 카드 (52px 누적%·8회 비교·시도별 옵션) -->
-<link rel="prefetch" as="fetch" href="/data/politicians.json?v=40" crossorigin>
+<link rel="prefetch" as="fetch" href="/data/politicians.json?v=42" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
 <!-- V24.0 인스타 카드 생성용 (html → PNG) -->
 
@@ -360,7 +360,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
 <!-- HOME-NOSCRIPT:START -->
 <div style="max-width:900px;margin:40px auto;padding:30px;font-family:'Pretendard Variable','Inter',sans-serif">
   <h1 style="font-size:32px">대한민국 패치노트 — 한국 정치·법안·선거·경제 공공데이터</h1>
-  <p style="font-size:17px;color:#374151;line-height:1.6">국회·중앙선거관리위원회·한국은행·법제처 등 <b>공식 출처의 수치</b>를 모아 검색·비교·시각화하는 무료 데이터 사이트입니다. 해석보다 수치를 싣고, 모든 항목에 원본 출처를 표기합니다. 이 페이지는 자바스크립트 없이 보이는 요약이며, 전체 기능은 자바스크립트를 켜면 이용할 수 있습니다. <span style="color:#6b7280">(2026-12-23 기준 자동 생성)</span></p>
+  <p style="font-size:17px;color:#374151;line-height:1.6">국회·중앙선거관리위원회·한국은행·법제처 등 <b>공식 출처의 수치</b>를 모아 검색·비교·시각화하는 무료 데이터 사이트입니다. 해석보다 수치를 싣고, 모든 항목에 원본 출처를 표기합니다. 이 페이지는 자바스크립트 없이 보이는 요약이며, 전체 기능은 자바스크립트를 켜면 이용할 수 있습니다. <span style="color:#6b7280">(2026-12-24 기준 자동 생성)</span></p>
 
   <h2 style="margin-top:24px">📜 법령 — 곧 시행되는 것부터</h2>
   <p style="color:#374151">공포는 끝났고 <b>시행일만 남은 법령이 636건</b>입니다. 업무 분야로 추려 볼 수 있습니다 → <a href="https://patchkr.com/law-radar.html">곧 시행되는 법령</a></p>
@@ -414,7 +414,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
   <h2 style="margin-top:24px">🏛 인물·국회</h2>
   <ul style="line-height:1.8">
     <li><b>22대 국회의원</b> 299명 — 국회 OPEN API 라이브 (정원 300석) → <a href="https://patchkr.com/group/legislative">입법부</a></li>
-    <li><b>정치인 도감</b> 540명 — 행정부 81 · 지방 278 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
+    <li><b>정치인 도감</b> 538명 — 행정부 81 · 지방 276 · 사법 22 · 역대 102 → <a href="https://patchkr.com/dex">도감</a></li>
     <li><b>22대 본회의 통과 법안</b> 1,969건 — 발의자·정당·위원회·분야별 → <a href="https://patchkr.com/bills">법안</a></li>
     <li><b>용어 사전</b> 248개 / 15개 분류 → <a href="https://patchkr.com/glossary">용어</a></li>
   </ul>
@@ -549,7 +549,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.10</a>
+      <a href="/changelog" id="foot-year">V33.11</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -852,7 +852,7 @@ async function loadWikiOverrides() {
 let PARTY_ROLES = {}; // party -> [{ role, mp_name, since, ... }]
 let PARTY_INFO = {};  // party -> { founded, predecessors, ideology, summary, ... }
 // 정치인 데이터 버전 — 데이터 업데이트 시 증가 (CDN/브라우저 캐시 갱신)
-const POLITICIANS_VER = 40;
+const POLITICIANS_VER = 42;
 // V27.4 — 22대 의원 fetch (별도 파일, 별도 state). 인원수는 재보궐·궐위로 수시 변동하므로 주석에 박아 두지 않는다.
 async function loadAssembly22() {
   try {
@@ -899,7 +899,7 @@ async function loadExtraPoliticians() {
     // 역할명에 '임기 만료'를 붙여 현직으로 오인되지 않게 한다(추측 없이 데이터로만 판단).
     const _today = new Date().toISOString().slice(0, 10);
     // former_* 는 이미 '역대' 분류라 만료 표기가 중복 — 현직 카테고리에만 적용
-    const _expired = p => !!(p.term_end && p.term_end < _today && !String(p.type || '').startsWith('former'));
+    const _expired = p => !!(p.term_end && p.term_end < _today && !/^(former|assembly_leader$)/.test(p.type || '')); // 국회 의장단은 직책명에 기간을 적어 둔다
     return (j.people || []).map(p => ({
       MONA_CD: p.id,
       HG_NM: p.name_ko,
@@ -2855,7 +2855,7 @@ function renderPledgeTrackerPage() {
         `).join('')}
       </div>
       <div class="pt-foot">
-        💡 추후 확장: 기초단체장 226명 + 교육감 17명 · 9회 당선자 자동 추가 (2026.6.4~)
+        💡 9회 당선자(시도지사 16명·시장·군수·구청장 227명·교육감 16명)는 정치인 도감에서 볼 수 있습니다
       </div>
     </div>
   `;
@@ -6693,7 +6693,7 @@ function renderBusinessPage() {
         <ul class="about-ul">
           <li><b>의원 활동 데이터 피드</b> — 발의·표결 일일 업데이트, JSON/CSV API</li>
           <li><b>법안 모니터링</b> — 키워드 기반 알림, 영향 분석 리포트</li>
-          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 540), 학술/언론 활용</li>
+          <li><b>인물 DB 라이선스</b> — 정치인 약 780명 (22대 의원(라이브) + 자체 DB 538), 학술/언론 활용</li>
           <li><b>선거 분석 (시즌)</b> — 9회 지선 등 종합 리포트</li>
           <li><b>커스텀 데이터 추출</b> — 특정 시기·정당·위원회 등 맞춤 추출</li>
         </ul>
@@ -7077,6 +7077,11 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.11', date: '2026-12-24', title: '교육감 16명·광역의회 의장 16명, 현직으로 교체', items: [
+    "교육감은 중앙선거관리위원회 당선인명부 기준으로, 광역의회 의장은 7월 의장 선출 보도와 광역의원 당선인명부를 대조해 바꿨다. 25곳은 사람이 바뀌었다.",
+    "광주와 전남은 통합특별시로 합쳐져 교육감과 의회 의장이 각각 한 명이다. 그래서 도감 인원이 540명에서 538명으로 줄었다.",
+    "조정식 국회의장의 당적을 무소속으로 고쳤다. 국회법에 따라 의장은 재직 중 당적을 가질 수 없다."
+  ]},
   { v: 'V33.10', date: '2026-12-23', title: '시장·군수·구청장 227명, 9회 지방선거 당선자로 교체', items: [
     "도감과 정치 분포 지도의 기초단체장을 중앙선거관리위원회 당선인명부 기준으로 모두 바꿨다. 119곳은 사람이 바뀌었거나 새로 생긴 자리다. 정당, 득표율, 후보 등록 때 신고한 학력과 경력을 함께 실었다.",
     "인천은 7월 1일 개편에 맞춰 제물포구, 영종구, 서해구, 검단구로 고쳤다. 경북 고령군은 군수가 9월 1일 별세해 부군수 권한대행으로 적었다.",
@@ -9274,7 +9279,7 @@ function _triggerDownload(blob, filename) {
 
 function renderDevelopersPage() {
   const endpoints = [
-    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 540명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
+    { method: 'GET', path: '/api/data/politicians.json', desc: '자체 DB 538명 (22대 의원은 국회 OpenAPI에서 라이브 fetch)', example: '/api/data/politicians.json' },
     { method: 'GET', path: '/api/data/glossary.json', desc: '정치·경제·데이터 용어 사전 248개 (15 카테고리)', example: '/api/data/glossary.json' },
     { method: 'GET', path: '/api/bill', desc: '22대 법안 상세 (국회 OPEN API 프록시)', example: '/api/bill?billId=PRC_X1V5O0G7G3I0L1V5K3P3I8V5M2C3F7' },
     { method: 'GET', path: '/api/law', desc: '국가법령정보 검색 (법령·판례·헌재 결정)', example: '/api/law?target=law&query=공직선거법' },
