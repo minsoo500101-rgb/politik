@@ -23,7 +23,13 @@ jobs:
           LAW_REFERER: https://patchkr.com
           BODY_BUDGET: '6000'   # 본문 백필/run (시행일 최신순). 전체 법×2025+ 일괄 백필용; 완비 후엔 미캐시만 받으므로 빠르게 no-op
           LAW_EF_FROM: '20250101'  # eflaw로 이 시행일 이후 모든 개정(과거 포함) 누적
-        run: node scripts/fetch-law-singu.mjs
+        # 법제처 서버가 몇 분씩 응답하지 않는 날이 있다(12/22·12/25 실패, 몇 시간 뒤 재실행은 성공).
+        # 스크립트 안의 재시도(약 2분)로는 못 넘기므로 15분 쉬고 한 번 더. 두 번째도 실패하면 스텝이 실패한다.
+        run: |
+          node scripts/fetch-law-singu.mjs && exit 0
+          echo "::warning::1차 수집 실패 — 15분 뒤 다시 시도"
+          sleep 900
+          node scripts/fetch-law-singu.mjs
 
       # 곧 시행 레이더(/law-radar.html)가 쓰는 경량 색인.
       # data/law/index.json 은 2.3MB라 브라우저가 통째로 받을 수 없어, 시행 전 법령만 추리고
