@@ -90,7 +90,7 @@
     var p = decodeURIComponent(location.pathname), name = document.getElementById('view') ? '_app' : p.indexOf('/law/') === 0 ? '_law' : p.indexOf('/law-radar/') === 0 ? 'law-radar' : p.indexOf('/mp/') === 0 ? '_mp' : document.querySelector('.shell .holo') || p === '/' ? 'eye' : (p.split('/').pop() || 'index').replace(/\.html$/, '');
     return Promise.all([get('_common'), get(name)]).then(function (a) {
       if (want !== lang) return;
-      dictOf = lang;      dict = new Map(); forms = new Map();
+      dictOf = lang; extra = ''; dict = new Map(); forms = new Map();
       [a[1], a[0]].forEach(function (o) { Object.keys(o).forEach(function (k) { if (!dict.has(k)) dict.set(k, o[k]); }); });
       dict.forEach(function (v, k) { addForm(k, v); });
       if (!Object.keys(a[0]).length) { dict = null; throw new Error('no dictionary'); }
@@ -121,8 +121,15 @@
   var units = window.__pkTr.units = function () { var l = []; collect(document.body, l); return l.filter(function (u) { return !u.en; }).map(function (u) { return u.s.replace(/\s+/g, ' ').trim(); }); }; // scripts/i18n.js 의 추출용
   window.__pkTr.missing = function () { return units().filter(function (s) { return !dict || look(s) === null; }); };
 
+  // 변경이력은 글이 많아 그 화면을 열 때만 사전을 더 받는다
+  var extra = '';
+  function more() {
+    if (extra === lang || location.pathname !== '/changelog' || !document.getElementById('view')) return;
+    var want = extra = lang;
+    get('_changelog').then(function (o) { if (want !== lang || !dict) return; Object.keys(o).forEach(function (k) { if (!dict.has(k)) dict.set(k, o[k]); }); pass(); }).catch(function () { extra = ''; });
+  }
   function pass() {
-    if (!on) return; var list = []; collect(document.body, list);
+    if (!on) return; more(); var list = []; collect(document.body, list);
     list.forEach(function (u) {
       var out = u.en || look(u.s); if (out === null) return;
       var t = document.createTextNode(out); mine.add(t); u.nodes[0].parentNode.insertBefore(t, u.nodes[0]);
