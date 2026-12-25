@@ -20,6 +20,12 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # 색인 가능한 실제 페이지 (클린 경로). 구 #/그룹·#/history 도 클린으로 전환.
 STATIC_PAGES = [
+    {"path": "/jindo-donggeochado-tanker-collision-oil-spill-dec-25-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/kim-myung-soo-jcs-first-trial-acquittal-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/nec-special-counsel-warrants-14-of-16-rejected-dec-23-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/gallup-approval-31-party-support-crossover-dec-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/births-oct-2026-population-trends-dec-23-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/consumer-sentiment-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/yoon-myung-poll-supreme-court-acquittal-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/public-agency-relocation-174-dec-23-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/workout-act-extended-eight-sunset-bills-stalled-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},

@@ -47,7 +47,7 @@ edit('analysis.html', (s, nl) => {
   const cards = HOME.map(({ slug }) => {
     const a = by[slug];
     const names = [];
-    for (const x of a.sources || []) { const n = x.split(' (')[0].trim(); if (!names.includes(n)) names.push(n); }
+    for (const x of a.sources || []) { const n = x.split(/\s+—\s+|\s+·\s+|\s+\(|\(네이트\)|https?:/)[0].trim(); if (n && !names.includes(n)) names.push(n); } // 매체 이름만(제목·주소는 기사 안 출처에 있다)
     let dek = a.dek.replace(/<\/?b>/g, '').replace(/\s+/g, ' ');
     if (dek.length > 230) dek = dek.slice(0, 228).replace(/\s\S*$/, '') + '…';
     return [`<a class="art-card" href="/${slug}.html">`, `  <div class="art-cat">${esc(a.kicker)}</div>`, `  <div class="art-tt">${esc(a.headline)}</div>`,
