@@ -89,9 +89,9 @@ const row = (s) => {
   const num = m && m.for != null ? `찬성 <b>${nf(m.for)}</b> / ${nf(m.total)}표 · <b>${m.pct}%</b>${m.against != null ? ` · 반대 ${nf(m.against)}` : ''}${m.abstain != null ? ` · 기권 ${nf(m.abstain)}` : ''}${m.invalid ? ` · 무효 ${nf(m.invalid)}` : ''}` : '';
   const det = [
     m && m.agenda && `안건: ${esc(m.agenda)}`,
-    ...others.map((v) => `${esc(v.agenda)}${v.for != null && v.total ? `: ${s.status === 'statement' ? '동의' : '찬성'} ${nf(v.for)}/${nf(v.total)}명(${v.pct}%)${v.result === 'rejected' ? ' — 부결' : ''}${v.single ? ' (비공식 학생 집계)' : ''}` : v.result ? `: ${esc(v.result)}` : ''}`),
+    ...others.map((v) => `${esc(v.agenda)}${v.for != null && v.total ? `: ${s.status === 'statement' ? '동의' : '찬성'} ${nf(v.for)}/${nf(v.total)}명(${v.pct}%)${v.result === 'rejected' ? ' — 부결' : ''}` : v.result ? `: ${esc(v.result)}` : ''}`),
     s.quorum && `정족수: ${esc(typeof s.quorum === 'number' ? nf(s.quorum) + '명' : s.quorum)}`,
-    s.note && esc(s.note), s.conflict && `<b>보도 엇갈림</b> ${esc(s.conflict)}`, m && m.single && '표결 수는 비공식 학생 집계 기준', s.single && '한 곳의 보도·집계로만 확인',
+    s.note && esc(s.note), s.conflict && `<b>보도 엇갈림</b> ${esc(s.conflict)}`, s.single && '한 곳의 보도로만 확인',
   ].filter(Boolean).map((t) => `<li>${t}</li>`).join('');
   const src = (s.urls || []).slice(0, 3).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow">출처 ${i + 1}</a>`).join(' ');
   return `<details class="um-r um-${s.status}" id="um-${s._i}" data-s="${s.status}"><summary><span class="um-h"><b>${esc(s.name)}</b><span class="um-t">${ST[s.status]}</span><span class="um-d">${esc((s.dateLabel || s.date || '').replace(/^2026-/, '').replace(/^0/, '').replace('-0', '/').replace('-', '/'))}${s.format ? ' · ' + esc(s.format) : ''}</span></span>${bar}${num ? `<span class="um-n">${num}</span>` : ''}</summary><ul>${det}</ul><p class="um-s">${esc(s.campus)} ${src}</p></details>`;
