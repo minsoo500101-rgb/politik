@@ -13,7 +13,7 @@ const page = ({ url, title, desc, ld, body, tag, foot, css }) => `<!doctype html
 <link rel="canonical" href="${BASE}${url}">
 <meta name="robots" content="index,follow">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1352114558631968" crossorigin="anonymous"></script>
-<meta property="og:type" content="profile"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${url}"><meta property="og:image" content="${BASE}/og-image.png"><meta property="og:site_name" content="대한민국 패치노트"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="profile"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${url}"><meta property="og:image" content="${BASE}/og-image.png?v=3"><meta property="og:site_name" content="대한민국 패치노트"><meta name="twitter:card" content="summary_large_image">
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <script>try{var t=localStorage.getItem('politik:theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>${CSS}${css || ''}</style>${KO}<script defer src="/_vercel/insights/script.js"></script></head><body><div class="wrap">

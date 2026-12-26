@@ -170,7 +170,7 @@ def main():
     title = f"🚨 대한민국, 지금 괜찮은가 — 국가 위기 지표판 (빨간불 {red}개) | 대한민국 패치노트"
     desc = (f"출산율 0.80명·가계부채 GDP의 81%·식량자급 20%·에너지 94% 수입… 대한민국의 위기 신호를 한 화면에. "
             f"빨간불 {red}·노란불 {yellow}·파란불 {green}. 국가데이터처·한국은행·재정경제부 공식 데이터 기반. 무료.")
-    img_obj = {"@type": "ImageObject", "url": f"{BASE}/og-image.png?v=2", "width": 1200, "height": 630}
+    img_obj = {"@type": "ImageObject", "url": f"{BASE}/og-image.png?v=3", "width": 1200, "height": 630}
     ld = json.dumps({
         "@context": "https://schema.org", "@type": "CollectionPage",
         "name": "대한민국 국가 위기 지표판",
@@ -206,7 +206,7 @@ def main():
 <meta property="og:title" content="🚨 대한민국, 지금 괜찮은가 — 위기 지표판 (빨간불 {red}개)">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{BASE}/crisis.html">
-<meta property="og:image" content="{BASE}/og-image.png?v=2"><meta property="og:site_name" content="대한민국 패치노트">
+<meta property="og:image" content="{BASE}/og-image.png?v=3"><meta property="og:site_name" content="대한민국 패치노트">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <script type="application/ld+json">{crumb}</script>

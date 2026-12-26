@@ -134,9 +134,9 @@ function page(a) {
     '@context': 'https://schema.org', '@type': 'NewsArticle',
     headline: a.headline, description: desc, datePublished: PUB, dateModified: PUB, inLanguage: en ? 'en' : 'ko',
     publisher: { '@type': 'Organization', name: '대한민국 패치노트', alternateName: 'Korea Patch Notes', url: BASE,
-      logo: { '@type': 'ImageObject', url: `${BASE}/og-image.png?v=2`, width: 1200, height: 630 } },
+      logo: { '@type': 'ImageObject', url: `${BASE}/og-image.png?v=3`, width: 1200, height: 630 } },
     about: a.domain || 'Korea',
-    image: { '@type': 'ImageObject', url: `${BASE}/${en ? 'og-image-en.png?v=1' : 'og-image.png?v=2'}`, width: 1200, height: 630 },
+    image: { '@type': 'ImageObject', url: `${BASE}/${en ? 'og-image-en.png?v=2' : 'og-image.png?v=3'}`, width: 1200, height: 630 },
     author: { '@type': 'Organization', name: en ? 'Korea Patch Notes' : '대한민국 패치노트', url: BASE },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     isAccessibleForFree: true,
@@ -190,7 +190,7 @@ ${cav.map((c) => `<li style="margin:6px 0">${inline(c)}</li>`).join('\n')}
 <meta property="og:title" content="${esc(a.headline)}">
 <meta property="og:description" content="${esc(desc.slice(0, 180))}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}/${en ? 'og-image-en.png?v=1' : 'og-image.png?v=2'}"><meta property="og:site_name" content="${en ? 'Korea Patch Notes' : '대한민국 패치노트'}">
+<meta property="og:image" content="${BASE}/${en ? 'og-image-en.png?v=2' : 'og-image.png?v=3'}"><meta property="og:site_name" content="${en ? 'Korea Patch Notes' : '대한민국 패치노트'}">
 <meta property="og:locale" content="${en ? 'en_US' : 'ko_KR'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">

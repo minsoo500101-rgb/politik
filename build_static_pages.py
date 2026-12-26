@@ -128,7 +128,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://patchkr.com/{file}">
-<meta property="og:image" content="https://patchkr.com/og-image.png?v=2">
+<meta property="og:image" content="https://patchkr.com/og-image.png?v=3">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="대한민국 패치 노트">
 

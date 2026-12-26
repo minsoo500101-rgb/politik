@@ -224,7 +224,7 @@ function buildDomainPages(items, byTag, today) {
 <meta property="og:title" content="${esc(d.icon + ' ' + d.label)} — 곧 시행되는 법령 ${rows.length}건">
 <meta property="og:description" content="${esc(desc.slice(0, 180))}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://patchkr.com/og-law-radar.png?v=1"><meta property="og:site_name" content="대한민국 패치노트">
+<meta property="og:image" content="https://patchkr.com/og-law-radar.png?v=2"><meta property="og:site_name" content="대한민국 패치노트">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1352114558631968" crossorigin="anonymous"></script>

@@ -113,7 +113,7 @@ def main():
 <link rel="canonical" href="{BASE}/law-changes.html">
 <meta property="og:type" content="website"><meta property="og:title" content="🔥 2025년 가장 많이 바뀐 법 TOP 20 · 곧 시행되는 개정">
 <meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{BASE}/law-changes.html">
-<meta property="og:image" content="{BASE}/og-image.png?v=2"><meta property="og:site_name" content="대한민국 패치노트">
+<meta property="og:image" content="{BASE}/og-image.png?v=3"><meta property="og:site_name" content="대한민국 패치노트">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 <style>

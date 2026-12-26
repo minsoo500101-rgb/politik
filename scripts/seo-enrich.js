@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const OG = 'https://patchkr.com/og-image.png?v=2';
+const OG = 'https://patchkr.com/og-image.png?v=3';
 const IMG = { '@type': 'ImageObject', url: OG, width: 1200, height: 630 };
 
 // 파일: [빵부스러기 leaf 이름, canonical URL, 언어]
