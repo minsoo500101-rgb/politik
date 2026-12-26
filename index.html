@@ -545,7 +545,7 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:minsoo500101@gmail.com">minsoo500101@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.31</a>
+      <a href="/changelog" id="foot-year">V33.32</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -6690,8 +6690,8 @@ function renderBusinessPage() {
       </div>
 
       <div class="about-section">
-        <h2>📅 업무 분야별 법령 소식 (준비 중)</h2>
-        <p>인사·노무, 안전·보건, 환경처럼 업무 분야를 정하면 곧 시행되는 법령을 정기적으로 정리해 보내는 서비스를 준비하고 있습니다. 관심 있는 분야를 골라 무료로 신청할 수 있습니다.</p>
+        <h2>📅 업무 분야별 주간 법령 메일</h2>
+        <p>인사·노무, 안전·보건, 환경처럼 업무 분야를 고르면 30일 안에 시행되는 법령을 매주 월요일 아침 메일로 보내 드립니다. 무료이며 언제든 해지할 수 있습니다.</p>
         <p><a href="/law-radar.html#law-mail">분야 고르고 신청하기 →</a></p>
         <p class="about-note">무엇이 언제 바뀌는지를 알려 드리는 정보 제공이며, 법률 자문이 아닙니다.</p>
       </div>
@@ -7064,6 +7064,9 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.32', date: '2026-12-26', title: '주간 법령 메일 발송 시작', items: [
+    '업무 분야를 골라 신청하면 30일 안에 시행되는 법령을 매주 월요일 오전 8시에 메일로 보낸다. 신청 뒤 한 시간 안에 오는 확인 메일에서 버튼을 눌러야 시작되고, 메일마다 해지 링크가 있다.',
+  ] },
   { v: 'V33.31', date: '2026-12-26', title: '주간 법령 메일의 신청 확인·해지 화면 추가', items: [
     '메일 속 링크를 누르면 버튼 한 번으로 신청을 확인하거나 해지할 수 있는 화면을 만들었다. 메일 발송은 아직 시작하지 않았다.',
   ] },

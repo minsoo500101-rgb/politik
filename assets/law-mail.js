@@ -36,7 +36,7 @@
   document.head.appendChild(st);
 
   box.innerHTML = '<h2>분야별 법령 소식, 주간 메일로 받기</h2>' +
-    '<p>고른 분야에서 곧 시행되는 법령을 일주일에 한 번 정리해 보내는 무료 메일입니다. 지금은 신청만 받고 있으며, 준비가 끝나면 첫 메일로 주소를 확인한 뒤 시작합니다.</p>' +
+    '<p>고른 분야에서 30일 안에 시행되는 법령을 매주 월요일 아침에 정리해 보내는 무료 메일입니다. 신청하면 한 시간 안에 확인 메일이 가고, 메일 속 버튼을 눌러야 시작됩니다.</p>' +
     '<form novalidate>' +
     '<fieldset><legend>받을 분야 (여러 개 선택)</legend>' +
     TAGS.map(function (t) { return '<label class="lm-t"><input type="checkbox" name="tag" value="' + t[0] + '"' + (t[0] === box.dataset.tag ? ' checked' : '') + '><span>' + t[1] + '</span></label>'; }).join('') +
@@ -50,8 +50,8 @@
     '<details><summary>개인정보 수집·이용 안내</summary><ul>' +
     '<li>수집 항목: 이메일 주소, 고른 분야, 신청 시각</li>' +
     '<li>이용 목적: 주간 법령 메일 발송, 분야별 신청 수 파악</li>' +
-    '<li>보유 기간: 해지하면 바로 삭제합니다. 메일이 시작되지 않으면 신청 6개월 뒤 삭제합니다.</li>' +
-    '<li>메일 발송은 미국 회사 Resend(Plus Five Five, Inc.)에 맡깁니다. 발송을 시작하면 이메일 주소와 메일 내용이 미국에 있는 이 회사 서버로 전송되어 보관됩니다. 원하지 않으면 신청하지 않거나 해지하면 됩니다.</li>' +
+    '<li>보유 기간: 해지하면 바로 삭제합니다. 확인하지 않은 신청은 6개월 뒤 삭제합니다.</li>' +
+    '<li>메일 발송은 미국 회사 Resend(Plus Five Five, Inc.)에 맡깁니다. 메일을 보낼 때 이메일 주소와 메일 내용이 미국에 있는 이 회사 서버로 전송되어 보관됩니다. 원하지 않으면 신청하지 않거나 해지하면 됩니다.</li>' +
     '<li>동의하지 않아도 됩니다. 이 경우 메일은 받을 수 없지만 사이트는 그대로 이용할 수 있습니다.</li>' +
     '</ul><a href="/privacy">개인정보 처리방침</a></details>' +
     '<details><summary>신청 취소하기</summary><p style="margin:8px 0">신청한 주소를 위 이메일 칸에 적고 누르면 바로 삭제됩니다.</p><button class="lm-off" type="button">신청 취소</button></details>' +
@@ -81,7 +81,7 @@
     go.disabled = true; say('저장하는 중입니다.');
     call('law_mail_subscribe', { p_email: v, p_tags: tags, p_consent: CONSENT }).then(function (r) {
       if (!r.ok) return say(WHY[r.reason] || FAIL, true);
-      say('신청했습니다. 준비가 끝나면 첫 메일로 알려 드립니다.'); f.email.value = ''; f.ok.checked = false;
+      say('신청했습니다. 한 시간 안에 가는 확인 메일에서 버튼을 눌러 주세요. 안 보이면 스팸함도 확인해 주세요.'); f.email.value = ''; f.ok.checked = false;
     }).catch(function () { say(FAIL, true); }).then(function () { go.disabled = false; });
   });
   off.addEventListener('click', function () {

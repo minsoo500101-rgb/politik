@@ -71,3 +71,18 @@ $$;
 revoke all on function public.law_mail_purge(), public.law_mail_token(uuid, text), public.law_mail_check_key(text) from public, anon, authenticated;
 grant execute on function public.law_mail_token(uuid, text) to anon;
 grant execute on function public.law_mail_purge(), public.law_mail_check_key(text), public.law_mail_token(uuid, text) to service_role;
+
+-- 자동 발송(마이그레이션 law_mail_schedule, 2026-12-26 적용). 멈추려면: select cron.unschedule('law-mail-weekly'); select cron.unschedule('law-mail-confirm');
+create function public.law_mail_run(p_mode text) returns bigint
+language sql security definer set search_path to 'public' as $$
+  select net.http_post(
+    url := 'https://oaivxaniwvxclzigiswr.supabase.co/functions/v1/law-mail',
+    body := jsonb_build_object('mode', p_mode),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-run-key',
+      (select decrypted_secret from vault.decrypted_secrets where name = 'law_mail_run_key')),
+    timeout_milliseconds := 60000);
+$$;
+revoke all on function public.law_mail_run(text) from public, anon, authenticated;
+-- 확인 메일: 매시 5분 / 주간 메일: 월요일 08:00 KST(일요일 23:00 UTC)
+select cron.schedule('law-mail-confirm', '5 * * * *', $$select public.law_mail_run('confirm')$$);
+select cron.schedule('law-mail-weekly', '0 23 * * 0', $$select public.law_mail_run('weekly')$$);
