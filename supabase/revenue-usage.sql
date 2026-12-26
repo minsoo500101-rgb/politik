@@ -9,3 +9,6 @@ select page_id, count(distinct user_id) as visitors, count(*) as views from page
 select split_part(page_id, '>ad:', 2) as service, count(*) as clicks, count(distinct user_id) as visitors from page_views
  where page_type = 'article_next' and page_id like '%>ad:%' and viewed_at > now() - interval '30 days'
  group by 1 order by 2 desc;
+
+-- 주간 법령 메일 신청: 분야별 신청 수(기준: 8주 뒤 30명 이상이면 유료판 검토). 이메일은 뽑지 않는다.
+select tag, count(*) as subs, (select count(*) from law_mail_subs) as total from law_mail_subs, unnest(tags) tag group by 1 order by 2 desc;

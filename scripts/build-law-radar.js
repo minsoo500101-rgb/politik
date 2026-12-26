@@ -244,6 +244,8 @@ function buildDomainPages(items, byTag, today) {
 ${rows.map((it) => rowHtml(it, today)).join('\n')}
 </div>
 
+<div id="law-mail" data-tag="${d.id}"></div>
+
 <h2>다른 분야도 보기</h2>
 <div class="chips"><a class="chip" href="/law-radar.html">📡 전체 ${items.length}</a>${others}</div>
 
@@ -259,9 +261,9 @@ ${rows.map((it) => rowHtml(it, today)).join('\n')}
 대한민국 패치노트 · patchkr.com · 출처 <a href="https://www.law.go.kr" target="_blank" rel="noopener">법제처 국가법령정보센터</a> · 본 정리는 공식 기록에 근거한 정보 제공용이며 법률 자문이 아닙니다.<br>
 © 2026 대한민국 패치노트.<br>
 상호 한양텍(HYT) · 대표 차민수 · 사업자등록번호 555-46-01185 · 통신판매업 신고 2026-서울도봉-0358<br>
-사업장 서울특별시 도봉구 도봉로 110다길 38 · 전화 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a>
+사업장 서울특별시 도봉구 도봉로 110다길 38 · 전화 010-2320-8041 · <a href="mailto:minsoo500101@gmail.com">minsoo500101@gmail.com</a>
 </footer>
-</div></body></html>`;
+</div><script defer src="/assets/law-mail.js"></script></body></html>`;
     fs.writeFileSync(path.join(dir, d.id + '.html'), html, 'utf8');
     n++;
   }

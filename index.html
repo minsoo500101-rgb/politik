@@ -542,10 +542,10 @@ if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
       <span class="foot-brand">📋 대한민국 패치노트</span>
       <span class="foot-tag">객관 수치만 · 평가·해석·의견 없음 · 광고: 정치·종교·선거 차단</span>
       <span class="foot-tag">한양텍(HYT) · 대표 차민수 · 사업자등록번호 555-46-01185 · 통신판매업 신고 2026-서울도봉-0358</span>
-      <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:lyel1029@gmail.com">lyel1029@gmail.com</a></span>
+      <span class="foot-tag">서울특별시 도봉구 도봉로 110다길 38 · 010-2320-8041 · <a href="mailto:minsoo500101@gmail.com">minsoo500101@gmail.com</a></span>
     </div>
     <div class="foot-bottom-r">
-      <a href="/changelog" id="foot-year">V33.28</a>
+      <a href="/changelog" id="foot-year">V33.29</a>
       <span class="foot-dot">·</span>
       <a href="https://github.com/minsoo500101-rgb/politik" target="_blank" rel="noopener">MIT · GitHub</a>
       <span class="foot-dot">·</span>
@@ -6691,7 +6691,8 @@ function renderBusinessPage() {
 
       <div class="about-section">
         <h2>📅 업무 분야별 법령 소식 (준비 중)</h2>
-        <p>인사·노무, 안전·보건, 환경처럼 업무 분야를 정하면 곧 시행되는 법령을 정기적으로 정리해 보내는 서비스를 준비하고 있습니다. 관심 있는 회사·협회는 필요한 분야를 메일로 알려 주세요.</p>
+        <p>인사·노무, 안전·보건, 환경처럼 업무 분야를 정하면 곧 시행되는 법령을 정기적으로 정리해 보내는 서비스를 준비하고 있습니다. 관심 있는 분야를 골라 무료로 신청할 수 있습니다.</p>
+        <p><a href="/law-radar.html#law-mail">분야 고르고 신청하기 →</a></p>
         <p class="about-note">무엇이 언제 바뀌는지를 알려 드리는 정보 제공이며, 법률 자문이 아닙니다.</p>
       </div>
 
@@ -7063,6 +7064,10 @@ function renderDexCard(m, group) {
 // 변경 이력 (/changelog) — 투명성·신뢰
 // ============================================================
 const CHANGELOG = [
+  { v: 'V33.29', date: '2026-12-26', title: '분야별 법령 소식, 주간 메일 신청 시작', items: [
+    '곧 시행되는 법령 화면에서 업무 분야를 골라 주간 메일을 무료로 신청할 수 있다. 지금은 신청만 받고, 준비가 끝나면 첫 메일로 주소를 확인한 뒤 보낸다.',
+    '메일 신청에 쓰는 이메일 주소의 수집 목적과 보유 기간을 개인정보 처리방침에 적었다. 모든 화면의 문의 메일 주소도 하나로 맞췄다.',
+  ] },
   { v: 'V33.28', date: '2026-12-26', title: '광고·데이터 문의 안내 정리', items: [
     '광고·데이터 문의 화면에서 실제로 없는 광고 자리와 상품을 빼고, 지금 맡을 수 있는 일만 적었다. 정치·종교·선거 광고는 기간과 관계없이 받지 않는다.',
     '법령 페이지의 방문 수와 자체 광고 클릭 수를 익명으로 세기 시작했다.',
@@ -10001,83 +10006,6 @@ function renderInsightsPage() {
   `;
 }
 
-function renderPrivacyPage() {
-  return `
-    <div class="group-back" id="back-home">← 홈</div>
-    <div class="about-page">
-      <h1 class="about-h1">개인정보 처리방침</h1>
-      <p class="about-lead">대한민국 패치노트 (patchkr.com, 이하 "사이트")는 사용자의 개인정보를 중요하게 생각하며 다음 원칙에 따라 처리합니다.</p>
-
-      <div class="about-section">
-        <h2>1. 수집하는 정보</h2>
-        <p>사이트는 회원가입·로그인 기능이 없으며, 개인을 식별할 수 있는 정보를 직접 수집하지 않습니다.</p>
-        <ul class="about-ul">
-          <li><b>자동 수집 정보 (분석용)</b> — 방문 페이지·접속 시간·브라우저 종류·OS·기기 종류 (익명)</li>
-          <li><b>localStorage 캐시</b> — 사이트 데이터 빠른 재로드를 위해 브라우저에 저장 (서버 전송 X)</li>
-        </ul>
-      </div>
-
-      <div class="about-section">
-        <h2>2. 광고 (Google AdSense)</h2>
-        <p>사이트는 Google AdSense를 통해 광고를 게재합니다. Google은 다음 정보를 처리할 수 있습니다:</p>
-        <ul class="about-ul">
-          <li><b>쿠키</b> — Google·제3자 광고 파트너가 사용자의 이전 방문 정보를 기반으로 광고 게재</li>
-          <li><b>DoubleClick DART 쿠키</b> — Google이 사용자의 사이트 방문 기록을 기반으로 광고 게재</li>
-          <li>사용자는 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 개인 맞춤 광고를 비활성화할 수 있습니다.</li>
-          <li>사용자는 <a href="https://www.aboutads.info/" target="_blank" rel="noopener">aboutads.info</a>에서 제3자 광고 제공업체 쿠키를 비활성화할 수 있습니다.</li>
-        </ul>
-        <p>사이트는 정치·종교·선거 광고를 차단합니다.</p>
-      </div>
-
-      <div class="about-section">
-        <h2>3. 제3자 서비스</h2>
-        <p>사이트는 다음 외부 서비스의 API를 호출하여 데이터를 표시합니다. 이 과정에서 사용자의 IP 주소가 해당 서비스에 노출될 수 있습니다:</p>
-        <ul class="about-ul">
-          <li>대한민국 국회 OPEN API (open.assembly.go.kr)</li>
-          <li>중앙선거관리위원회 (data.go.kr) — Vercel Serverless 프록시 경유 (사용자 IP 미노출)</li>
-          <li>국가법령정보센터 (open.law.go.kr) — Vercel Serverless 프록시 경유</li>
-          <li>한국어 위키백과 (ko.wikipedia.org) — 브라우저 직접 요청</li>
-          <li>Wikimedia 페이지뷰 API (wikimedia.org) — 브라우저 직접 요청</li>
-          <li>네이버 검색 API (openapi.naver.com) — Vercel Serverless 프록시 경유</li>
-        </ul>
-      </div>
-
-      <div class="about-section">
-        <h2>4. 정보 보유 기간</h2>
-        <ul class="about-ul">
-          <li>사이트 서버는 사용자 식별 정보를 저장하지 않습니다.</li>
-          <li>브라우저 localStorage 캐시는 24시간 후 자동 갱신됩니다.</li>
-          <li>Google AdSense 쿠키는 Google 정책에 따릅니다 (보통 13개월).</li>
-        </ul>
-      </div>
-
-      <div class="about-section">
-        <h2>5. 사용자 권리</h2>
-        <ul class="about-ul">
-          <li>브라우저 설정에서 쿠키 차단 가능 (광고 일부 기능 제한될 수 있음)</li>
-          <li>브라우저 설정에서 localStorage 삭제 가능</li>
-          <li>Google 광고 설정에서 맞춤 광고 비활성화 가능</li>
-        </ul>
-      </div>
-
-      <div class="about-section">
-        <h2>6. 변경 사항</h2>
-        <p>본 방침은 법령·서비스 변경에 따라 수정될 수 있으며, 변경 시 본 페이지에 공지합니다.</p>
-        <p class="about-note">최종 업데이트: 2026년 5월 27일</p>
-      </div>
-
-      <div class="about-section">
-        <h2>7. 문의</h2>
-        <p>개인정보 관련 문의는 아래 채널 중 편하신 곳으로 남겨주세요.</p>
-        <ul class="about-ul">
-          <li>📧 이메일: <a href="mailto:minsoo500101@gmail.com?subject=%5B%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%5D">minsoo500101@gmail.com</a></li>
-          <li>🐙 GitHub 이슈: <a href="https://github.com/minsoo500101-rgb/politik/issues" target="_blank" rel="noopener">github.com/minsoo500101-rgb/politik/issues</a></li>
-        </ul>
-      </div>
-    </div>
-  `;
-}
-
 // AdSense 광고 슬롯 HTML 생성 헬퍼 (승인 후 ENABLE_ADS = true 로 활성화)
 // 주의: 템플릿 문자열 안에 닫는 스크립트 태그 직접 쓰지 말 것 (HTML 파서가 인라인 script 블록을 일찍 종료)
 const ADSENSE_CLIENT = 'ca-pub-1352114558631968';
@@ -12790,6 +12718,8 @@ function nav(target) {
   else if (!path.startsWith('/')) path = '/' + path;
   // V32.1 — 홈(/)은 다른 페이지(관제 화면)라 앱 안에서 그리지 않고 새로 연다
   if (path === '/') { location.assign('/'); return; }
+  // 개인정보 처리방침도 privacy.html 한 벌만 둔다(앱 화면용 사본이 따로 낡아 있었다)
+  if (path === '/privacy') { location.assign('/privacy.html'); return; }
   // 쿼리 분리
   let query = '';
   const qIdx = path.indexOf('?');
@@ -13145,10 +13075,7 @@ function route() {
   }
   // 개인정보 처리방침 (/privacy)
   if (hash === '#/privacy') {
-    view.innerHTML = renderPrivacyPage();
-    document.getElementById('back-home')?.addEventListener('click', () => { nav('/'); });
-    if (filterBar) filterBar.style.display = 'none';
-    window.scrollTo(0, 0);
+    location.replace('/privacy.html');
     return;
   }
   // 후원 페이지 (/donate)
@@ -14347,7 +14274,7 @@ document.addEventListener('click', (e) => {
   else if (target.startsWith('#')) return; // 페이지 내 앵커는 그대로
   else if (!target.startsWith('/')) return; // 상대 경로는 그대로
   // 정적 파일(.html 실제 페이지 — 예: /law-diff.html)·정적 데이터는 SPA 라우터 우회 → 브라우저 실제 이동
-  const _sp = target.split('?')[0];
+  const _sp = target.split(/[?#]/)[0]; // 'x.html#위치' 링크도 실제 이동
   if (_sp.endsWith('.html') || _sp.startsWith('/data/')) return;
   e.preventDefault();
   nav(target);
