@@ -91,4 +91,28 @@
       .catch(function () { say('취소하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true); }).then(function () { off.disabled = false; });
   });
   if (location.hash === '#law-mail') box.scrollIntoView();
+
+  // 메일 속 링크(#lm-ok=토큰 확인 / #lm-off=토큰 해지). 메일 보안 검사가 링크를 미리 열어도 처리되지 않게 버튼을 눌러야 한다.
+  function link() {
+    var h = location.hash.match(/^#lm-(ok|off)=([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/);
+    if (!h) return;
+    history.replaceState(null, '', location.pathname + location.search); // 토큰을 주소창·방문 기록에 남기지 않는다
+    var on = h[1] === 'ok', old = document.getElementById('lm-link'); if (old) old.remove();
+    var d = document.createElement('div'); d.id = 'lm-link'; d.setAttribute('role', 'region'); d.setAttribute('aria-labelledby', 'lm-lt');
+    d.style.cssText = 'border:1px solid var(--ac);border-radius:12px;background:var(--card);color:var(--tx);padding:18px;margin:16px 0;scroll-margin-top:16px';
+    d.innerHTML = '<h2 id="lm-lt" style="margin:0 0 6px;padding:0;border:0;font-size:18px;color:var(--tx)">' + (on ? '주간 법령 메일 신청 확인' : '주간 법령 메일 해지') + '</h2>' +
+      '<p role="status" aria-live="polite" style="margin:0 0 12px;font-size:14px;line-height:1.65">' + (on ? '아래 버튼을 누르면 신청이 확인됩니다.' : '아래 버튼을 누르면 메일이 중단되고 신청 정보가 바로 삭제됩니다.') + '</p>' +
+      '<button type="button" style="min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--brand,#5e6ad2);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer">' + (on ? '신청 확인하기' : '해지하기') + '</button>';
+    var top = document.querySelector('.wrap .top'); if (top) top.after(d); else box.before(d);
+    var p = d.querySelector('p'), b = d.querySelector('button');
+    b.addEventListener('click', function () {
+      b.disabled = true; p.textContent = '처리하는 중입니다.';
+      call('law_mail_token', { p_token: h[2], p_act: h[1] }).then(function (r) {
+        b.remove();
+        p.textContent = !r.ok ? '이미 해지했거나 만료된 링크입니다.' : on ? '신청이 확인됐습니다. 다음 주간 메일부터 보내 드립니다.' : '해지했습니다. 신청 정보도 삭제했습니다.';
+      }).catch(function () { b.disabled = false; p.textContent = '처리하지 못했습니다. 잠시 뒤 다시 눌러 주세요.'; });
+    });
+    d.scrollIntoView();
+  }
+  link(); window.addEventListener('hashchange', link);
 })();

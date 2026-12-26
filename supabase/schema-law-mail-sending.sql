@@ -1,4 +1,4 @@
--- 주간 법령 메일 발송용 변경(마이그레이션 law_mail_sending). ⚠ 2026-12-26 현재 아직 적용하지 않음 — 사용자 승인 뒤 적용.
+-- 주간 법령 메일 발송용 변경(마이그레이션 law_mail_sending). 2026-12-26 적용.
 -- 열 3개를 더하고 함수 5개를 만들거나 바꾼다. 기존 행을 지우는 문장은 law_mail_purge(6개월 지난 미확인 신청)와 해지 처리뿐이다.
 alter table public.law_mail_subs
   add column pending_tags text[],
