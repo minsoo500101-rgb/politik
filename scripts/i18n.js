@@ -50,6 +50,7 @@ if (cmd === 'todo') {
   const next = {}, common = { ...(old._common || {}), ...names, ...hand._common };
   for (const [p, v] of Object.entries(units)) { const f = file(p); next[f] = next[f] || {}; for (const s of v) { const t = known[s]; if (t === undefined) continue; if (uses[s].size > 1) common[s] = t; else if (common[s] === undefined) next[f][s] = t; } }
   for (const f of Object.keys(hand)) if (f !== '_common') next[f] = { ...(next[f] || old[f] || {}), ...hand[f] }; // 이번에 뽑지 않은 화면은 있던 번역을 지킨다
+  if (next._changelog) next._changelog = { ...next._changelog, ...old._changelog }; // 새 항목만 뽑아도 예전 번역을 지킨다
   next._common = common; let bytes = 0;
   for (const [f, o] of Object.entries(next)) { const s = JSON.stringify(o); bytes += s.length; fs.writeFileSync(path.join(DIR, f + '.json'), s); }
   console.log(`사전 ${Object.keys(next).length}개 · ${Math.round(bytes / 1024)}KB · 번역 빠짐 ${miss} · 한글 남음 ${han}`);

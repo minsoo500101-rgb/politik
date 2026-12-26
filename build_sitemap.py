@@ -20,6 +20,10 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # 색인 가능한 실제 페이지 (클린 경로). 구 #/그룹·#/history 도 클린으로 전환.
 STATIC_PAGES = [
+    {"path": "/korea-rules-changing-january-1-2027.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/lee-filibuster-withdrawal-request-ppp-rejects-dec-26-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/ppp-leadership-dispute-bae-hyunjin-ruling-dec-26-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/north-korea-party-plenary-nuclear-posture-dec-18-21-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/jindo-donggeochado-tanker-collision-oil-spill-dec-25-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/kim-myung-soo-jcs-first-trial-acquittal-dec-24-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/nec-special-counsel-warrants-14-of-16-rejected-dec-23-2026.html", "priority": "0.9", "freq": "weekly"},
