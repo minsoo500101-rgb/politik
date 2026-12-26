@@ -27,6 +27,9 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&f
 const THEME = "try{var d=document.documentElement;if(localStorage.getItem('politik:ui')==='light')d.removeAttribute('data-theme');else d.setAttribute('data-theme','dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}";
 const BLOCK = `<!--HUD--><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'"><link rel="stylesheet" href="/assets/hud.css?v=${ver}" id="hud"><script>${THEME}</script><script defer src="/assets/hud.js?v=${jver}"></script><script defer src="/assets/translate.js?v=${tver}"></script><!--/HUD-->`;
 const SKIP = new Set(['eye.html']);
+// 법령 쪽 방문 집계 — 기사는 build-lang-links.js 가 붙인다
+const TRACK = '<script defer src="/assets/track.js"></script>';
+const isLaw = (rel) => /^(law|law-radar)\//.test(rel) || /^(law-radar|law-changes|law-diff|business)\.html$/.test(rel);
 
 function* walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -42,8 +45,9 @@ for (const f of walk(ROOT)) {
   total++;
   const src = fs.readFileSync(f, 'utf8');
   let s = src;
-  if (/<!--HUD-->[\s\S]*?<!--\/HUD-->/.test(s)) s = s.replace(/<!--HUD-->[\s\S]*?<!--\/HUD-->/, BLOCK);
-  else if (s.includes('</head>')) s = s.replace('</head>', BLOCK + '</head>');
+  const block = isLaw(rel) ? BLOCK.replace('<!--/HUD-->', TRACK + '<!--/HUD-->') : BLOCK;
+  if (/<!--HUD-->[\s\S]*?<!--\/HUD-->/.test(s)) s = s.replace(/<!--HUD-->[\s\S]*?<!--\/HUD-->/, block);
+  else if (s.includes('</head>')) s = s.replace('</head>', block + '</head>');
   else { nohead.push(rel); continue; }
   // 🌓 버튼이 새 키에 쓰도록
   s = s.split("localStorage.setItem('politik:theme',n)").join("localStorage.setItem('politik:ui',n)");
