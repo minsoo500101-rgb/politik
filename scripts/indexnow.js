@@ -20,7 +20,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const HOST = 'patchkr.com';
@@ -30,6 +30,7 @@ const ENDPOINTS = [
   'https://api.indexnow.org/indexnow',
 ];
 const MAX_PER_CALL = 1000;
+const RETRY_MS = 30000;
 
 const args = process.argv.slice(2);
 const flag = (name) => {
@@ -60,8 +61,13 @@ function isIndexable(rel) {
 /** 배포 파이프라인이 아닌 파일(도구·목업·템플릿)은 제외 */
 const SKIP = /^(mockups|docs|scripts|node_modules|api|\.github)\//;
 
-function htmlFromGit(cmd) {
-  const out = execSync(cmd, { cwd: ROOT, encoding: 'utf8' });
+/**
+ * git 이 바뀐 파일 이름을 돌려준다.
+ *  - core.quotepath=off: 기본값이면 한글 파일명이 "law/\\353...html" 처럼 따옴표로 감싸여 나와 법령 페이지가 전부 빠졌다.
+ *  - maxBuffer: 기본 1MB 를 넘으면 ENOBUFS 로 죽는다(2026-12-25·26 정기 실행 실패 — 5천 쪽 일괄 변경).
+ */
+function htmlFromGit(gitArgs) {
+  const out = execFileSync('git', ['-c', 'core.quotepath=off', ...gitArgs], { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
   return [...new Set(out.split(/\r?\n/).map((s) => s.trim())
     .filter((s) => s.endsWith('.html') && !SKIP.test(s)))];
 }
@@ -93,10 +99,10 @@ async function waitLive(url) {
   const sitemap = flag('sitemap');
 
   if (changed) {
-    files = htmlFromGit(`git diff --name-only ${changed}`);
-    added = htmlFromGit(`git diff --name-only --diff-filter=A ${changed}`);
+    files = htmlFromGit(['diff', '--name-only', changed]);
+    added = htmlFromGit(['diff', '--name-only', '--diff-filter=A', changed]);
   }
-  else if (since) files = htmlFromGit(`git log --since="${since}" --name-only --pretty=format:`);
+  else if (since) files = htmlFromGit(['log', `--since=${since}`, '--name-only', '--pretty=format:']);
   // 템플릿 일괄 재생성(예: 법령 페이지 4,877개에 광고 코드 추가)은 내용 변경이 아니다.
   // 한 번에 수백 개가 바뀌면 법령 페이지는 통지하지 않는다 — 대량 재전송은 스팸 신호가 된다.
   const BULK = 150;
@@ -146,18 +152,20 @@ async function waitLive(url) {
     const batch = urls.slice(i, i + MAX_PER_CALL);
     const body = JSON.stringify({ host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: batch });
     for (const ep of ENDPOINTS) {
-      try {
+      // 상대 서버가 잠깐 거절하는 일이 있어 30초 뒤 한 번 더 보낸다. 두 번 다 안 되면 실패로 센다.
+      for (let attempt = 1; attempt <= 2; attempt++) try {
         const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body });
         // 200 = 수신, 202 = 수신·키 검증 대기. 그 외는 실패로 본다.
         const ok = r.status === 200 || r.status === 202;
-        if (!ok) failed++;
         console.log(`  ${ok ? '✅' : '❌'} ${new URL(ep).host} ← ${batch.length}개 · HTTP ${r.status}${ok ? '' : ' ' + (await r.text()).slice(0, 120)}`);
+        if (ok) break;
+        if (attempt === 2) failed++; else await new Promise((res) => setTimeout(res, RETRY_MS));
       } catch (e) {
-        failed++;
         console.log(`  ❌ ${new URL(ep).host} ← ${e.message}`);
+        if (attempt === 2) failed++; else await new Promise((res) => setTimeout(res, RETRY_MS));
       }
     }
   }
-  // 통지 실패는 사이트 동작과 무관하므로 CI 를 깨지 않는다(경고만). 로그로 추적한다.
-  if (failed) console.log(`::warning::IndexNow 전송 실패 ${failed}건`);
+  // 경고만 남기고 성공으로 끝내면 아무도 모른다 — 실패로 끝내야 sync-alert.yml 이 이슈를 연다.
+  if (failed) { console.log(`❌ IndexNow 전송 실패 ${failed}건`); process.exitCode = 1; }
 })();
