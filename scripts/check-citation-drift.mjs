@@ -42,6 +42,7 @@ for (const e of index.filter(e => e.kind === '법률' && e.ef > today && (!ONLY 
     if (best && best[0] !== k && best[1] > 0.75 && stay < 0.6) moved.push({ e, art, from: k, to: best[0], old: o[art][k], now: n[art][k] || '' });
   }
 }
+if (process.env.MOVED) { writeFileSync(process.env.MOVED, JSON.stringify(moved.map((m, i) => ({ i, law: m.e.name, lawMst: m.e.mst, ef: m.e.ef, art: m.art, from: m.from, to: m.to })))); process.exit(0); } // check-citation-wide.mjs 가 쓴다
 const laws = [...new Map(moved.map(m => [m.e.name, m.e])).values()];
 console.log(`시행 전 법률에서 밀리는 항 ${moved.length}개, 법률 ${laws.length}개${laws.length > LIMIT ? ` (이번에는 ${LIMIT}개만 대조)` : ''}`);
 

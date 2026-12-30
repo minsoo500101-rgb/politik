@@ -18,6 +18,19 @@ const jo = a => { const [n, g] = a.split('의'); return `제${n}조${g ? '의' +
 const key = i => i.key || `법 ${jo(i.art)}제${i.from}항`;
 const old = i => { const n = `${jo(i.art)}제${i.from}항`; return i.key?.endsWith(n) ? n : key(i); };
 
+// 사이트 법령 목록에 없는 것(대법원규칙 등)은 법제처 검색으로 최신 개정본을 찾는다
+async function latest(name) {
+  for (let a = 0; a < 3; a++) {
+    try {
+      const u = `https://www.law.go.kr/DRF/lawSearch.do?OC=${encodeURIComponent(OC)}&type=json&target=eflaw&display=100&query=${encodeURIComponent(name)}`;
+      const l = A(JSON.parse(await (await fetch(u, { headers: { Referer: 'https://patchkr.com' }, signal: AbortSignal.timeout(20000) })).text()).LawSearch?.law).filter(x => x.법령명한글 === name);
+      const x = l.sort((a, b) => (b.공포일자 + b.시행일자).localeCompare(a.공포일자 + a.시행일자))[0];
+      if (x) return { mst: x.법령일련번호, pubNo: x.공포번호, pub: x.공포일자, ef: x.시행일자 };
+    } catch { /* 재시도 */ }
+    await new Promise(r => setTimeout(r, 1500 * (a + 1)));
+  }
+  return null;
+}
 async function law(mst) {
   for (let a = 0; a < 4; a++) {
     try {
@@ -34,12 +47,13 @@ if (OC) {
   const open = db.items.filter(i => i.status === 'open');
   for (const sub of new Set(open.map(i => i.sub))) {
     const its = open.filter(i => i.sub === sub);
-    const newest = index.filter(e => e.name === sub).sort((a, b) => (b.pub + b.ef).localeCompare(a.pub + a.ef))[0];
-    if (!newest || its.every(i => i.subMst === String(newest.mst))) continue;
+    const newest = index.filter(e => e.name === sub).sort((a, b) => (b.pub + b.ef).localeCompare(a.pub + a.ef))[0] || await latest(sub);
+    if (!newest) { failed++; console.log('찾지 못함', sub); continue; }
+    if (its.every(i => i.subMst === String(newest.mst))) continue;
     const b = await law(newest.mst); if (!b) { failed++; console.log('받지 못함', sub); continue; }
     for (const i of its) {
       const a = A(b.법령.조문.조문단위).find(a => a.조문여부 === '조문' && a.조문번호 + (a.조문가지번호 ? '의' + a.조문가지번호 : '') === i.subArt);
-      const t = a ? JSON.stringify(a) : '';
+      const t = a ? JSON.stringify(a).replace(/\\"/g, '"').replace(/\s+/g, ' ') : '';
       if (!t.includes(old(i))) { i.status = 'fixed'; i.fixedNo = newest.pubNo; i.fixedPub = newest.pub; i.fixedEf = newest.ef; fixed++; console.log('고쳐짐', sub, jo(i.subArt)); }
       i.subMst = String(newest.mst);
     }
