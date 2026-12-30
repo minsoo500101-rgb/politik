@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+// law-citation.html(곧 어긋나는 법령 인용) 만들기.
+// 목록은 사람이 원문으로 확인한 data/law/citation-drift.json 이고, 여기서는 하위 법령에 새 개정본이 나왔을 때만
+// 본문을 받아 인용이 고쳐졌는지 본다(LAW_OC 가 없으면 상태 확인은 건너뛰고 화면만 만든다).
+// 새 후보 찾기는 check-citation-drift.mjs — 후보는 확인 전에 여기에 넣지 말 것. 신구표의 시행일은 번호가 밀리는 날보다
+// 늦을 수 있어(2028 이라던 종합부동산세법이 실제로는 2027-01-01) 시행 판본을 날짜순으로 열어 처음 밀리는 날을 써야 한다.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+const DB = 'data/law/citation-drift.json', PAGE = 'law-citation.html', OC = process.env.LAW_OC;
+const db = JSON.parse(readFileSync(DB, 'utf8'));
+const raw = JSON.parse(readFileSync('data/law/index.json', 'utf8'));
+const index = Array.isArray(raw) ? raw : Object.values(raw).find(Array.isArray);
+const A = x => Array.isArray(x) ? x : x == null ? [] : [x];
+const S = x => Array.isArray(x) ? x.map(S).join(' ') : String(x ?? '');
+const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
+const jo = a => { const [n, g] = a.split('의'); return `제${n}조${g ? '의' + g : ''}`; };
+
+async function law(mst) {
+  for (let a = 0; a < 4; a++) {
+    try {
+      const u = `https://www.law.go.kr/DRF/lawService.do?OC=${encodeURIComponent(OC)}&type=json&target=law&MST=${mst}`;
+      const t = await (await fetch(u, { headers: { Referer: 'https://patchkr.com', 'User-Agent': 'Mozilla/5.0 (compatible; patchkr/1.0)' }, signal: AbortSignal.timeout(20000) })).text();
+      const b = t.trim() && JSON.parse(t); if (b?.법령?.조문) return b;
+    } catch { /* 재시도 */ }
+    await new Promise(r => setTimeout(r, 1500 * (a + 1)));
+  }
+  return null;
+}
+let failed = 0, fixed = 0;
+if (OC) {
+  const open = db.items.filter(i => i.status === 'open');
+  for (const sub of new Set(open.map(i => i.sub))) {
+    const its = open.filter(i => i.sub === sub);
+    const newest = index.filter(e => e.name === sub).sort((a, b) => (b.pub + b.ef).localeCompare(a.pub + a.ef))[0];
+    if (!newest || its.every(i => i.subMst === String(newest.mst))) continue;
+    const b = await law(newest.mst); if (!b) { failed++; console.log('받지 못함', sub); continue; }
+    for (const i of its) {
+      const a = A(b.법령.조문.조문단위).find(a => a.조문여부 === '조문' && a.조문번호 + (a.조문가지번호 ? '의' + a.조문가지번호 : '') === i.subArt);
+      const t = a ? JSON.stringify(a) : '';
+      if (!t.includes(`법 ${jo(i.art)}제${i.from}항`)) { i.status = 'fixed'; i.fixedNo = newest.pubNo; i.fixedPub = newest.pub; i.fixedEf = newest.ef; fixed++; console.log('고쳐짐', sub, jo(i.subArt)); }
+      i.subMst = String(newest.mst);
+    }
+  }
+  if (!failed) db.checked = today;
+  writeFileSync(DB, JSON.stringify(db, null, 1) + '\n');
+}
+
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const d = y => { y = y.replace(/-/g, ''); return `${y.slice(0, 4)}년 ${+y.slice(4, 6)}월 ${+y.slice(6, 8)}일`; };
+const slug = n => n.replace(/[\\/:*?"<>|#%&\s]+/g, '');
+const open = db.items.filter(i => i.status === 'open'), done = db.items.filter(i => i.status === 'fixed');
+const by = (l, f) => { const m = new Map(); for (const x of l) { const k = f(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } return [...m.values()]; };
+const mark = i => { const k = `법 ${jo(i.art)}제${i.from}항`, [a, ...r] = i.quote.split(k); return `${esc(a)}<mark>${k}</mark>${esc(r.join(k))}`; };
+const card = g => {
+  const f = g[0], page = `law/${slug(f.law)}.html`, past = f.ef <= today.replace(/-/g, '');
+  return `<section class="row"><div class="meta">${d(f.ef)} 시행${past ? ' · 이미 시행됨' : ''} · 법률 제${f.lawNo}호</div><h3 class="nm">${esc(f.law)}</h3>
+${by(g, i => i.art + '/' + i.from).map(m => { const i = m[0]; return `<div class="mv"><p class="mvh"><b>${jo(i.art)}</b> 제${i.from}항 → <b>제${i.to}항</b></p>
+<ul class="ct">${m.map(c => `<li><span class="sb">${esc(c.sub.replace(c.law, '').trim())} ${jo(c.subArt)}${c.subTitle ? `(${esc(c.subTitle)})` : ''}</span><q>${mark(c)}</q></li>`).join('')}</ul>
+<details><summary>조문으로 비교하기</summary><dl><dt>지금 제${i.from}항</dt><dd>${esc(i.now)}</dd><dt>시행 뒤 제${i.from}항</dt><dd>${esc(i.same)}</dd></dl></details></div>`; }).join('\n')}
+<div class="acts">${existsSync(page) ? `<a href="/law/${encodeURIComponent(slug(f.law))}.html">바뀌는 조문 보기 →</a>` : ''}<a href="https://www.law.go.kr/lsSc.do?menuId=1&amp;query=${encodeURIComponent(f.law)}" target="_blank" rel="noopener">법제처 원문 ↗</a></div></section>`;
+};
+const next = open.filter(i => i.ef > today.replace(/-/g, ''))[0];
+const html = `<p class="sum"><b>${open.length}건</b> · 법률 ${new Set(open.map(i => i.law)).size}개${next ? ` · 가장 이른 날 ${d(next.ef)}` : ''}</p>
+${by(open, i => i.ef + i.law).map(card).join('\n')}
+${done.length ? `<h2>고쳐진 인용 ${done.length}건</h2><ul class="ok">${done.map(i => `<li>${esc(i.sub)} ${jo(i.subArt)} <span>제${i.fixedNo}호, ${d(i.fixedPub)} 공포</span></li>`).join('')}</ul>` : ''}`;
+const p = readFileSync(PAGE, 'utf8'), nl = p.includes('\r\n') ? '\r\n' : '\n';
+const put = (s, k, v) => { const re = new RegExp(`(<!-- ${k}:START -->)[\\s\\S]*?(<!-- ${k}:END -->)`); if (!re.test(s)) throw new Error(k + ' 표시가 없다'); return s.replace(re, (_, a, b) => a + v + b); };
+let out = put(p, 'CITE', '\n' + html + '\n'); out = put(out, 'CHECKED', d(db.checked));
+writeFileSync(PAGE, out.replace(/\r?\n/g, nl));
+console.log(`남은 인용 ${open.length}건, 고쳐진 인용 ${done.length}건(이번에 ${fixed}건), 받지 못한 법령 ${failed}개`);

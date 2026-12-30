@@ -29,7 +29,7 @@ const BLOCK = `<!--HUD--><link rel="preconnect" href="https://fonts.gstatic.com"
 const SKIP = new Set(['eye.html']);
 // 법령 쪽 방문 집계 — 기사는 build-lang-links.js 가 붙인다
 const TRACK = '<script defer src="/assets/track.js"></script>';
-const isLaw = (rel) => /^(law|law-radar)\//.test(rel) || /^(law-radar|law-changes|law-diff|business)\.html$/.test(rel);
+const isLaw = (rel) => /^(law|law-radar)\//.test(rel) || /^(law-radar|law-citation|law-changes|law-diff|business)\.html$/.test(rel);
 
 function* walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

@@ -1,7 +1,7 @@
 // 시행 전 법률 가운데 항 번호가 밀리는 개정을 찾아, 그 법의 시행령·시행규칙이 옛 번호를 인용하는지 대조한다.
 //   LAW_OC=... node scripts/check-citation-drift.mjs [법률 이름 | 상한(기본 100)]
 // 결과는 "확인할 후보"다. 하위 법령이 시행일 전에 따라 고쳐지는 것이 보통이므로 그 자체로 법령 오류라는 뜻이 아니다.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 const OC = process.env.LAW_OC, ARG = process.argv[2] || '100', ONLY = /^\d+$/.test(ARG) ? null : ARG, LIMIT = ONLY ? 1 : Number(ARG);
 if (!OC) { console.error('LAW_OC 필요'); process.exit(2); }
 const A = x => Array.isArray(x) ? x : x == null ? [] : [x];
@@ -56,6 +56,7 @@ async function api(p, q) {
   }
   return null;
 }
+const found = [];
 let hits = 0, unclear = 0, done = 0;
 let failed = 0, checked = 0; const queue = laws.slice(0, LIMIT);
 async function worker() {
@@ -79,6 +80,7 @@ async function worker() {
           if (a2 > a1) { done++; continue; }
           if (a1 - a2 < 0.15) { unclear++; continue; }
           hits++;
+          found.push({ law: m.e.name, lawMst: m.e.mst, ef: m.e.ef, pubNo: m.e.pubNo, art: m.art, from: m.from, to: m.to, old: m.old, now: m.now, sub: name, subMst: mst, subEf: S(b.법령.기본정보.시행일자), subArt: a.조문번호 + (a.조문가지번호 ? '의' + a.조문가지번호 : ''), subTitle: S(a.조문제목), cite: line });
           console.log(`\n· ${name} 제${a.조문번호}조${a.조문가지번호 ? '의' + a.조문가지번호 : ''}: "${c[0].trim()}"\n  ${law.name} 제${m.art.replace('의', '조의')}${m.art.includes('의') ? '' : '조'} 제${m.from}항 → 제${m.to}항 (시행 ${m.e.ef}) "${m.old.slice(0, 50)}…"`);
         }
       }
@@ -87,3 +89,4 @@ async function worker() {
 }
 await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
 console.log(`\n하위 법령 ${checked}개 대조, 옛 번호로 보이는 인용 ${hits}건, 판단 어려움 ${unclear}건, 이미 새 번호 ${done}건, 받지 못한 법령 ${failed}개`);
+if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify(found, null, 1));

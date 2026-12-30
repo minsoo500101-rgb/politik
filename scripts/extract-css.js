@@ -34,7 +34,7 @@ for (const d of ['.', 'law-radar', 'law', 'mp']) {
 }
 const STYLE_RE = /<style([^>]*)>([\s\S]*?)<\/style>/g;
 const idOf = (attr) => (attr.match(/id="([^"]+)"/) || [])[1] || '';
-const group = (f) => (f.startsWith('law/') ? 'law' : f.startsWith('mp') ? 'mp' : f.startsWith('law-radar') || f === 'law-radar.html' ? 'radar' : 'page');
+const group = (f) => (f.startsWith('law/') ? 'law' : f.startsWith('mp') ? 'mp' : f.startsWith('law-radar') || f === 'law-radar.html' || f === 'law-citation.html' ? 'radar' : 'page');
 
 // 1) 홈 앱 CSS — index.html 의 큰 블록
 let appChanged = false;

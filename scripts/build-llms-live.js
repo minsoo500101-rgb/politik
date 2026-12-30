@@ -79,6 +79,7 @@ function build() {
     '',
     '## 이 사이트가 특히 잘 답하는 질문',
     '',
+    '- "법률이 개정돼 항 번호가 밀리는데 시행령이 옛 번호를 인용하는 곳은?" → /law-citation.html',
     '- "다음 달(또는 이번 분기) 시행되는 노동법·안전 규정은?" → /law-radar/labor.html, /law-radar/safety.html',
     '- "○○법 개정으로 몇 조가 어떻게 바뀌었나?" → /law/<법령명>.html (개정 전·후 조문 원문)',
     '- "22대 국회 정당별 의석·여성 의원 수는?" → /assembly-22-composition.html',
