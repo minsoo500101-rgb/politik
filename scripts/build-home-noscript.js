@@ -68,7 +68,7 @@ function main() {
   const soon = radar.items.slice(0, 10).map((it) => {
     const ef = it.ef.slice(0, 4) + '-' + it.ef.slice(4, 6) + '-' + it.ef.slice(6, 8);
     const arts10 = (it.arts || []).slice(0, 3).join(' ');
-    return `    <li><b>${ef}</b> 시행 — <a href="https://patchkr.com/law-radar/${esc((it.tags || [])[0] || '')}.html">${esc(it.name)}</a>` +
+    return `    <li><b>${ef}</b> 시행 — <a href="https://patchkr.com/law-radar${(it.tags || [])[0] ? '/' + esc(it.tags[0]) : ''}.html">${esc(it.name)}</a>` +
            ` <span style="color:#6b7280">${esc(it.kind)}·${esc(it.dept)}${arts10 ? ' · ' + esc(arts10) : ''}</span></li>`;
   }).join(nl);
 
