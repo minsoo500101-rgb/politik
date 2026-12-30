@@ -149,7 +149,7 @@ html{{accent-color:#4F46E5;scrollbar-color:#d1cfc8 transparent}}
 <h1>🔥 법령 변경 추적 — 지금 가장 뜨거운 개정</h1>
 <div class="sub">2025년 이후 대한민국 법, 이렇게 바뀌고 있다 · <b>법제처 국가법령정보 공식 신구조문대비표</b> 기반 · 매일 자동 갱신</div>
 {''.join(sec)}
-<a class="cta" href="/law-diff.html">▶ 전체 법령 신구비교 검색·엑셀 다운로드</a>
+<a class="cta" href="/law-diff.html">▶ 전체 법령 신구비교 검색·엑셀 다운로드</a> <a class="cta" href="/law-citation.html">곧 어긋나는 법령 인용</a>
 <footer>본 자료는 정보 제공용이며 법률 자문이 아닙니다. 순위는 법제처 공식 신구조문대비표 데이터(2025년+ 시행 개정)를 집계한 것입니다. · 출처: 법제처 국가법령정보</footer>
 </div></body></html>"""
 

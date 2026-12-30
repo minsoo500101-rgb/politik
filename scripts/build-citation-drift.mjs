@@ -59,6 +59,7 @@ if (OC) {
     }
   }
   if (!failed) db.checked = today;
+  if (fixed) db.updated = today; // 검색엔진에 알리는 수정일은 내용이 바뀐 날만
   writeFileSync(DB, JSON.stringify(db, null, 1) + '\n');
 }
 
@@ -70,7 +71,7 @@ const by = (l, f) => { const m = new Map(); for (const x of l) { const k = f(x);
 const mark = i => { const k = key(i), [a, ...r] = i.quote.split(k); return `${esc(a)}<mark>${k}</mark>${esc(r.join(k))}`; };
 const card = g => {
   const f = g[0], page = `law/${slug(f.law)}.html`, past = f.ef <= today.replace(/-/g, '');
-  return `<section class="row"><div class="meta">${d(f.ef)} 시행${past ? ' · 이미 시행됨' : ''} · 법률 제${f.lawNo}호</div><h3 class="nm">${esc(f.law)}</h3>
+  return `<section class="row" id="${slug(f.law)}-${f.ef}"><div class="meta">${d(f.ef)} 시행${past ? ' · 이미 시행됨' : ''} · 법률 제${f.lawNo}호</div><h3 class="nm">${esc(f.law)}</h3>
 ${by(g, i => i.art + '/' + i.from).map(m => { const i = m[0]; return `<div class="mv"><p class="mvh"><b>${jo(i.art)}</b> 제${i.from}항 → <b>제${i.to}항</b></p>
 <ul class="ct">${m.map(c => `<li><span class="sb">${esc(c.sub.replace(c.law, '').trim())} ${jo(c.subArt)}${c.subTitle ? `(${esc(c.subTitle)})` : ''}</span><q>${mark(c)}</q></li>`).join('')}</ul>
 <details><summary>조문으로 비교하기</summary><dl><dt>지금 제${i.from}항</dt><dd>${esc(i.now)}</dd><dt>시행 뒤 제${i.from}항</dt><dd>${esc(i.same)}</dd></dl></details></div>`; }).join('\n')}
@@ -78,10 +79,17 @@ ${by(g, i => i.art + '/' + i.from).map(m => { const i = m[0]; return `<div class
 };
 const next = open.filter(i => i.ef > today.replace(/-/g, ''))[0];
 const html = `<p class="sum"><b>${open.length}건</b> · 법률 ${new Set(open.map(i => i.law)).size}개${next ? ` · 가장 이른 날 ${d(next.ef)}` : ''}</p>
+<details class="toc"><summary>법률별로 보기</summary><ul>${by(open, i => i.ef + i.law).map(g => `<li><a href="#${slug(g[0].law)}-${g[0].ef}">${esc(g[0].law)}</a> <span>${d(g[0].ef)} · ${g.length}건</span></li>`).join('')}</ul></details>
 ${by(open, i => i.ef + i.law).map(card).join('\n')}
 ${done.length ? `<h2>고쳐진 인용 ${done.length}건</h2><ul class="ok">${done.map(i => `<li>${esc(i.sub)} ${jo(i.subArt)} <span>제${i.fixedNo}호, ${d(i.fixedPub)} 공포</span></li>`).join('')}</ul>` : ''}`;
 const p = readFileSync(PAGE, 'utf8'), nl = p.includes('\r\n') ? '\r\n' : '\n';
 const put = (s, k, v) => { const re = new RegExp(`(<!-- ${k}:START -->)[\\s\\S]*?(<!-- ${k}:END -->)`); if (!re.test(s)) throw new Error(k + ' 표시가 없다'); return s.replace(re, (_, a, b) => a + v + b); };
-let out = put(p, 'CITE', '\n' + html + '\n'); out = put(out, 'CHECKED', d(db.checked));
+const text = s => s.replace(/<[^>]+>/g, '').trim();
+const faq = [...p.slice(p.indexOf('<div class="faq">')).matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map(m => ({ '@type': 'Question', name: text(m[1]), acceptedAnswer: { '@type': 'Answer', text: text(m[2]) } }));
+const URL0 = 'https://patchkr.com/law-citation.html';
+const ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '곧 어긋나는 법령 인용', description: `법률의 항 번호가 밀리는데 시행령이나 다른 법령이 아직 옛 번호를 인용하는 곳 ${open.length}건`, url: URL0, inLanguage: 'ko', datePublished: '2026-12-30', dateModified: db.updated, isBasedOn: 'https://www.law.go.kr', isPartOf: { '@type': 'WebSite', name: '대한민국 패치노트', url: 'https://patchkr.com' },
+  mainEntity: { '@type': 'ItemList', numberOfItems: by(open, i => i.ef + i.law).length, itemListElement: by(open, i => i.ef + i.law).map((g, n) => ({ '@type': 'ListItem', position: n + 1, name: `${g[0].law} (${d(g[0].ef)} 시행, ${g.length}건)`, url: `${URL0}#${encodeURIComponent(slug(g[0].law))}-${g[0].ef}` })) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ko', mainEntity: faq }];
+let out = put(p, 'LD', ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('')); out = put(out, 'CITE', '\n' + html + '\n'); out = put(out, 'CHECKED', d(db.checked));
 writeFileSync(PAGE, out.replace(/\r?\n/g, nl));
 console.log(`남은 인용 ${open.length}건, 고쳐진 인용 ${done.length}건(이번에 ${fixed}건), 받지 못한 법령 ${failed}개`);
