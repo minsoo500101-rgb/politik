@@ -20,6 +20,12 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # 색인 가능한 실제 페이지 (클린 경로). 구 #/그룹·#/history 도 클린으로 전환.
 STATIC_PAGES = [
+    {"path": "/martial-law-act-decree-changes-2025-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/plenary-three-sunset-bills-passed-five-filibuster-dec-29-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/chief-justice-cho-impeachment-first-hearing-2026-12-29.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/industrial-activity-nov-2026-production-up-retail-down-dec-30-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/jeju-air-muan-crash-second-anniversary-interim-report-dec-29-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/north-korea-supreme-peoples-assembly-dec-28-29-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/korea-rules-changing-january-1-2027.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/lee-filibuster-withdrawal-request-ppp-rejects-dec-26-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/ppp-leadership-dispute-bae-hyunjin-ruling-dec-26-2026.html", "priority": "0.9", "freq": "weekly"},

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/** data/univ-votes.json → 기사 스펙(content/specs/2026-12-23-univ.json + .home.json). 본문 숫자는 모두 데이터에서 계산한다. */
+/** data/univ-votes.json → 기사 스펙(content/specs/2026-12-23-univ.json + .home.json). 본문 숫자는 모두 데이터에서 계산한다.
+ *  주의: 12/30부터 본문을 손으로 고쳤다. 돌리면 그 본문을 덮어쓰고, 가결인데 표수가 없는 학교에서 멈춘다. 지도만 바꿀 때는 build-univ-map.js 를 쓴다. */
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '..'), D = JSON.parse(fs.readFileSync(path.join(R, 'data/univ-votes.json'), 'utf8'));
 const nf = (n) => Number(n).toLocaleString('ko-KR'), by = (s) => D.schools.filter((x) => x.status === s);

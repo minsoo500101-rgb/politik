@@ -112,12 +112,15 @@ def main():
     by_name = defaultdict(list)
     for e in idx:
         if e.get("name"):
-            by_name[e["name"]].append(e)
+            # 이름이 아니라 slug 로 묶는다 — 띄어쓰기만 바뀐 법령(계엄사령부직제 → 계엄사령부 직제)이
+            # 같은 파일을 두 번 쓰면서 옛 개정이 새 개정을 덮어쓰고 있었다(2026-12-30 발견, 3건).
+            by_name[slugify(e["name"])].append(e)
 
     urls, gen, skip, thin_n = [], 0, 0, 0
-    for name, ams in by_name.items():
+    for slug, ams in by_name.items():
         ams.sort(key=lambda x: str(x.get("ef") or ""), reverse=True)
-        main_am, arts = None, []
+        name = ams[0]["name"]
+        main_am, arts, prev_am, prev_arts = None, [], None, []
         for a in ams:
             p = Path(f"data/law/body/{a.get('mst')}.json")
             if not p.exists():
@@ -127,13 +130,17 @@ def main():
             except Exception:
                 continue
             ca = changed_articles(body)
-            if ca:
+            if ca and not main_am:
                 main_am, arts = a, ca
+                if a.get("rev") != "타법개정":
+                    break
+            elif ca and a.get("rev") == "일부개정" and str(a.get("ef") or "") >= "20250101":
+                # 최신이 '타법개정'(다른 법을 고치며 문구만 따라 바뀐 것)이면 정작 내용이 바뀐 개정이 가려진다.
+                prev_am, prev_arts = a, ca
                 break
         if not main_am:
             skip += 1
             continue
-        slug = slugify(name)
         art_names = ", ".join(a["title"] for a in arts[:8])
         title = f"{name} 신구조문대비표 — {fmt_date(main_am['ef'])} 시행 개정 신·구 비교 | 대한민국 패치노트"
         desc = (f"{name} {fmt_date(main_am['ef'])} 시행 개정의 신구조문대비표(개정 전·후 비교). "
@@ -149,7 +156,18 @@ def main():
         if len(arts) > 25:
             arts_html += (f'<p style="font-size:13px;color:var(--dim)">…외 {len(arts) - 25}개 조 변경. '
                           f'<a href="/law-diff.html">전체 신구비교는 도구에서 →</a></p>')
-        others = [a for a in ams if a is not main_am][:12]
+        if prev_am:
+            arts_html += (f'<h2 class="sec">그 앞의 내용 개정 — {esc(fmt_date(prev_am["ef"]))} 시행 (제{esc(prev_am.get("pubNo"))}호)</h2>'
+                          f'<p style="font-size:13px;color:var(--dim)">위 개정은 다른 법령을 고치면서 함께 바뀐 타법개정입니다. 이 법령 자체를 고친 직전 개정도 함께 싣습니다.</p>')
+            for a in prev_arts[:25]:
+                ov = esc(a["old"]) if a["old"] else "(신설)"
+                arts_html += (f'<section class="art"><h2>{esc(a["title"])}</h2>'
+                              f'<div class="ov"><b>구 (개정 전)</b><p>{ov}</p></div>'
+                              f'<div class="nv"><b>신 (개정 후)</b><p>{esc(a["new"])}</p></div></section>')
+            if len(prev_arts) > 25:
+                arts_html += (f'<p style="font-size:13px;color:var(--dim)">…외 {len(prev_arts) - 25}개 조 변경. '
+                              f'<a href="/law-diff.html">전체 신구비교는 도구에서 →</a></p>')
+        others = [a for a in ams if a is not main_am and a is not prev_am][:12]
         others_html = ""
         if others:
             lis = "".join(f'<li>{esc(fmt_date(a.get("ef")))} 시행 · 제{esc(a.get("pubNo"))}호 · {esc(a.get("rev"))}</li>' for a in others)
@@ -164,7 +182,7 @@ def main():
             "isBasedOn": "법제처 국가법령정보 (신구조문대비표)", "description": desc,
             "mainEntityOfPage": f"{BASE}/law/{slug}.html",
         }, ensure_ascii=False)
-        thin = len(arts) == 1 and sum(len(a["old"]) + len(a["new"]) for a in arts) < THIN_CHARS
+        thin = len(arts) == 1 and sum(len(a["old"]) + len(a["new"]) for a in arts) < THIN_CHARS and not prev_am
         pageHtml = TEMPLATE.format(
             ko_type=KO_TYPE_BLOCK,
             robots="noindex,follow" if thin else "index,follow",
