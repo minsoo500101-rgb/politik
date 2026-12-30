@@ -1,0 +1,36 @@
+name: Lean 내규 검증
+# 증명이 그대로 통과하는지, 옮겨 적은 조문에 안 읽은 개정이 생겼는지 본다.
+on:
+  push:
+    branches: [main]
+    paths: ['lean/**', 'scripts/check-lean-sources.js', '.github/workflows/lean.yml']
+  workflow_run:
+    workflows: ['law-singu']
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 옮긴 조문에 새 개정이 있는지
+        run: node scripts/check-lean-sources.js
+      - uses: leanprover/lean-action@v1
+        if: always()
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: false
+      - name: 견본 두 개로 확인
+        if: always()
+        working-directory: lean
+        run: |
+          if grep -rnE '\b(sorry|axiom|native_decide)\b' Naegyu; then echo "::error::증명을 건너뛴 곳이 있다"; exit 1; fi
+          lake env lean --run Main.lean samples/good.json
+          set +e; lake env lean --run Main.lean samples/bad.json; code=$?; set -e
+          [ "$code" = 1 ] || { echo "::error::어긋난 견본을 못 잡았다($code)"; exit 1; }

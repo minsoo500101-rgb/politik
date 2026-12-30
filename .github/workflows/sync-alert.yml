@@ -7,7 +7,7 @@ name: 자동 동기화 실패 알림
 on:
   workflow_run:
     # 각 워크플로의 name: 과 글자까지 같아야 한다. 이름을 바꾸면 여기도 바꿀 것.
-    workflows: ['Daily data sync', 'law-singu', 'Build Static SEO Pages', 'IndexNow']
+    workflows: ['Daily data sync', 'law-singu', 'Build Static SEO Pages', 'IndexNow', 'Lean 내규 검증']
     types: [completed]
   workflow_dispatch:
     inputs:
