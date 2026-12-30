@@ -14,6 +14,10 @@ const S = x => Array.isArray(x) ? x.map(S).join(' ') : String(x ?? '');
 const today = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
 const jo = a => { const [n, g] = a.split('의'); return `제${n}조${g ? '의' + g : ''}`; };
 
+// 묶어서 쓴 인용(법 제5조제1항 및 제6조제2항)은 key 에 원문 그대로 적는다. 고쳐졌는지는 어긋난 번호 부분만으로 본다.
+const key = i => i.key || `법 ${jo(i.art)}제${i.from}항`;
+const old = i => { const n = `${jo(i.art)}제${i.from}항`; return i.key?.endsWith(n) ? n : key(i); };
+
 async function law(mst) {
   for (let a = 0; a < 4; a++) {
     try {
@@ -36,7 +40,7 @@ if (OC) {
     for (const i of its) {
       const a = A(b.법령.조문.조문단위).find(a => a.조문여부 === '조문' && a.조문번호 + (a.조문가지번호 ? '의' + a.조문가지번호 : '') === i.subArt);
       const t = a ? JSON.stringify(a) : '';
-      if (!t.includes(`법 ${jo(i.art)}제${i.from}항`)) { i.status = 'fixed'; i.fixedNo = newest.pubNo; i.fixedPub = newest.pub; i.fixedEf = newest.ef; fixed++; console.log('고쳐짐', sub, jo(i.subArt)); }
+      if (!t.includes(old(i))) { i.status = 'fixed'; i.fixedNo = newest.pubNo; i.fixedPub = newest.pub; i.fixedEf = newest.ef; fixed++; console.log('고쳐짐', sub, jo(i.subArt)); }
       i.subMst = String(newest.mst);
     }
   }
@@ -49,7 +53,7 @@ const d = y => { y = y.replace(/-/g, ''); return `${y.slice(0, 4)}년 ${+y.slice
 const slug = n => n.replace(/[\\/:*?"<>|#%&\s]+/g, '');
 const open = db.items.filter(i => i.status === 'open'), done = db.items.filter(i => i.status === 'fixed');
 const by = (l, f) => { const m = new Map(); for (const x of l) { const k = f(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); } return [...m.values()]; };
-const mark = i => { const k = `법 ${jo(i.art)}제${i.from}항`, [a, ...r] = i.quote.split(k); return `${esc(a)}<mark>${k}</mark>${esc(r.join(k))}`; };
+const mark = i => { const k = key(i), [a, ...r] = i.quote.split(k); return `${esc(a)}<mark>${k}</mark>${esc(r.join(k))}`; };
 const card = g => {
   const f = g[0], page = `law/${slug(f.law)}.html`, past = f.ef <= today.replace(/-/g, '');
   return `<section class="row"><div class="meta">${d(f.ef)} 시행${past ? ' · 이미 시행됨' : ''} · 법률 제${f.lawNo}호</div><h3 class="nm">${esc(f.law)}</h3>

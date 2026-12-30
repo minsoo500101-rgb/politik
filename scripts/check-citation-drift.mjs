@@ -73,11 +73,14 @@ async function worker() {
       if (a.조문여부 !== '조문') continue;
       const t = [S(a.조문내용), ...A(a.항).flatMap(h => [S(h.항내용), ...A(h.호).map(x => S(x.호내용))])].join('\n');
       for (const m of moved.filter(m => m.e.name === law.name)) {
-        const re = new RegExp(`(?<![가-힣」])법 제${m.art.replace('의', '조의')}${m.art.includes('의') ? '' : '조'}제${m.from}항[^\\n]{0,45}`, 'g');
+        // 찾는 꼴: "법 제6조제2항" / 「법률 이름」(이하 "법"이라 한다) 제6조제2항 / "법 제5조제1항 및 제6조제2항" / "법 제6조제1항부터 제2항까지" / "법 제6조제1항 및 같은 조 제2항"
+        const jo = `제${m.art.replace('의', '조의')}${m.art.includes('의') ? '' : '조'}`, name1 = law.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const one = '제\\d+항(?:제\\d+호)?(?:[가-힣]목)?', sep = '\\s*(?:,|ㆍ|및|또는|과|와|부터)\\s*';
+        const re = new RegExp(`((?<![가-힣」])법 |「${name1}」\\s*(?:\\([^)]*\\)\\s*)?)((?:제\\d+조(?:의\\d+)?(?:${one}(?:${sep}${one})*)?(?:까지)?${sep})*?${jo}(?:${one}${sep}(?:같은 조 )?)*?제${m.from}항)[^\\n]{0,45}`, 'g');
         for (const c of t.matchAll(re)) {
           const line = t.slice(0, c.index).split('\n').pop().slice(-60) + t.slice(c.index).split('\n')[0].slice(0, 160);
           const a1 = fit(line, m.old), a2 = fit(line, m.now);
-          const row = { law: m.e.name, lawMst: m.e.mst, ef: m.e.ef, pubNo: m.e.pubNo, art: m.art, from: m.from, to: m.to, old: m.old, now: m.now, sub: name, subMst: mst, subEf: S(b.법령.기본정보.시행일자), subArt: a.조문번호 + (a.조문가지번호 ? '의' + a.조문가지번호 : ''), subTitle: S(a.조문제목), cite: line };
+          const row = { law: m.e.name, lawMst: m.e.mst, ef: m.e.ef, pubNo: m.e.pubNo, art: m.art, from: m.from, to: m.to, old: m.old, now: m.now, sub: name, subMst: mst, subEf: S(b.법령.기본정보.시행일자), subArt: a.조문번호 + (a.조문가지번호 ? '의' + a.조문가지번호 : ''), subTitle: S(a.조문제목), cite: line, ...(c[1] + c[2] === `법 ${jo}제${m.from}항` ? {} : { key: c[1] + c[2] }) };
           // 낱말이 새 번호와 더 맞아도 옛 번호를 쓰는 곳이 있었다(2026-12-30: 69건 중 10건) — 이것도 원문 확인 대상에 넣는다
           if (a2 > a1) { done++; vague.push({ ...row, guess: '이미 새 번호' }); continue; }
           if (a1 - a2 < 0.15) { unclear++; vague.push(row); continue; }
