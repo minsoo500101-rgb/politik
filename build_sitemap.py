@@ -20,6 +20,13 @@ TODAY = datetime.now().strftime("%Y-%m-%d")
 
 # 색인 가능한 실제 페이지 (클린 경로). 구 #/그룹·#/history 도 클린으로 전환.
 STATIC_PAGES = [
+    {"path": "/korea-laws-assembly-2026-in-numbers.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/sunset-laws-five-promulgated-three-unpassed-dec-31-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/korea-exports-inflation-2026-annual-results.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/party-leaders-new-year-impeachment-ppp-leadership-jan-1-2027.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/nec-special-counsel-warrants-16-of-18-rejected-dec-31-2026.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/kim-jong-un-new-year-speech-no-south-us-mention-jan-1-2027.html", "priority": "0.9", "freq": "weekly"},
+    {"path": "/new-year-cold-snap-crashes-charcoal-poisoning-jan-1-2027.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/martial-law-act-decree-changes-2025-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/plenary-three-sunset-bills-passed-five-filibuster-dec-29-2026.html", "priority": "0.9", "freq": "weekly"},
     {"path": "/chief-justice-cho-impeachment-first-hearing-2026-12-29.html", "priority": "0.9", "freq": "weekly"},
